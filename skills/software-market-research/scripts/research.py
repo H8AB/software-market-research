@@ -439,7 +439,7 @@ class Report:
         self.html.append(f"<h{level}>" + html.escape(value) + f"</h{level}>")
 
     def para(self, value, links=()):
-        self.markdown.append(md(value) + " " + " ".join(f"[{md(label)}](<{url}>)" for label, url in links) + "\n")
+        self.markdown.append((md(value) + " " + " ".join(f"[{md(label)}](<{url}>)" for label, url in links)).rstrip() + "\n")
         self.html.append("<p>" + html.escape(str(value)) + " " + " ".join(
             '<a rel="noreferrer" href="' + html.escape(url, quote=True) + '">' + html.escape(label) + "</a>"
             for label, url in links) + "</p>")
@@ -572,7 +572,7 @@ def render(data, out, source_dir=None):
         value = str(value)
         return "'" + value if value.lstrip().startswith(("=", "+", "-", "@")) or value.startswith(("\t", "\r", "\n")) else value
     with (out / "evidence.csv").open("w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.writer(f)
+        writer = csv.writer(f, lineterminator="\n")
         writer.writerow(["id", "kind", "dimension", "observation", "period", "limitations", "source_id", "source_url"])
         for e in data["evidence"]:
             writer.writerow([cell(e[k]) for k in ("id", "kind", "dimension", "observation", "period", "limitations", "source_id")] + [sources[e["source_id"]]["url"]])
