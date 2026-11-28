@@ -38,3 +38,29 @@ Top-down reports are a scale sanity check. Do not average incompatible definitio
 Start from customers the team can actually reach and serve. A qualified-account × response × trial × payment chain is useful only when each factor is explicit.
 
 Calculate CAC, payback, and LTV only with business-appropriate evidence. Without retention data, do not manufacture certainty using an infinite ARPU/churn formula.
+
+
+## Entry thresholds when market counts are unknown
+
+This is a separate model from TAM/SAM/SOM. It asks what must be true for a proposed business to work. Explicitly assumed inputs are legitimate for sensitivity analysis; they are not market observations.
+
+~~~text
+monthly_contribution_per_account = price * (1 - payment_fee_rate)
+                                  - variable_service_cost
+                                  - support_minutes / 60 * hourly_support_cost
+break_even_accounts = ceil(monthly_fixed_cost / monthly_contribution_per_account)
+support_capacity_accounts = floor(monthly_support_hours * 60 / support_minutes)
+minimum_price_at_capacity = (monthly_fixed_cost / support_capacity_accounts
+                             + variable_service_cost
+                             + support_minutes / 60 * hourly_support_cost)
+                            / (1 - payment_fee_rate)
+acquisition_spending_ceiling = payback_months * monthly_contribution_per_account
+                              - onboarding_hours * hourly_support_cost
+required_qualified_contacts = ceil(break_even_accounts / contact_to_paid_rate)
+~~~
+
+Non-positive contribution means no finite break-even under these assumptions. Capacity of zero means no feasible price at that capacity. A negative acquisition ceiling is shown as zero available budget, not evidence of free acquisition.
+
+The fixed budget must exclude per-account support already modeled. Capacity ignores onboarding time; simultaneous acquisition reduces available operating capacity. The acquisition ceiling assumes all modeled months are retained and paid, so it is an optimistic limit before refunds, bad debt or churn, not measured CAC, LTV or net profit. Do not relabel required contacts as reachable accounts.
+
+Vary price and support burden together. If break-even customers exceed support capacity, the team needs more contribution per customer, lower workload or more capacity—not a larger TAM slide. Keep input provenance and limits visible next to the chart.

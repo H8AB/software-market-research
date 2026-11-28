@@ -3,7 +3,9 @@
   "meta": {
     "topic": "New research",
     "stage": "idea",
-    "markets": ["Unspecified"],
+    "markets": [
+      "Unspecified"
+    ],
     "as_of": "2000-01-01",
     "language": "en",
     "status": "draft",
@@ -40,6 +42,9 @@
     "revisit_triggers": []
   },
   "experiments": [],
-  "gaps": ["Research scope, evidence collection and synthesis are pending."],
-  "search_log": []
+  "gaps": [
+    "Research scope, evidence collection and synthesis are pending."
+  ],
+  "search_log": [],
+  "analysis": null
 }

@@ -1,25 +1,25 @@
 {
   "schema_version": "1.0",
   "meta": {
-    "topic": "轻量网站监控与状态页：开发前快速扫描",
+    "topic": "网站监控市场：进入机会与生存门槛",
     "stage": "idea",
     "markets": [
       "全球英语开发者市场（未按国家细分）"
     ],
-    "as_of": "2026-11-28",
+    "as_of": "2026-11-29",
     "language": "zh",
     "status": "complete",
     "coverage": "live",
     "demo": true
   },
   "brief": {
-    "buyer": "独立开发者和 2–10 人软件团队的负责人（待访谈验证）",
+    "buyer": "独立开发者、小型 SaaS 团队及网站代管代理商；各段购买者不同（分析分组）",
     "job": "在服务故障时及时获知，并向客户解释服务状态",
-    "decision_question": "是否开发另一个通用监控工具，还是先验证更细的工作流？",
+    "decision_question": "两人团队能否切入通用监控、代理商监控或更窄的集成工作流？",
     "constraints": [
-      "快速扫描，只读取公开网页，不注册或试用产品，不访问私有经营数据。",
-      "4 个方案的定向样本，不是全市场排名；用户证据只读取 1 个公开讨论。",
-      "假设开发团队为两人，当前没有已确认的独有渠道或核心技术优势。"
+      "定向公开资料研究；未登录实测产品，未获取私人经营数据。",
+      "7 个产品、同一生态的 2 个社区讨论、1 个厂商发布的客户案例；不是市场普查。",
+      "假设两位创始人没有自有渠道；经济测算使用规划输入，不是已观测经营数据。"
     ],
     "assumptions": [
       "目标客群、团队规模和拟议切入点都是本示例的研究假设。"
@@ -43,7 +43,7 @@
       "url": "https://betterstack.com/pricing",
       "publisher": "Better Stack",
       "source_type": "official",
-      "accessed_at": "2026-11-28",
+      "accessed_at": "2026-11-29",
       "published_at": null,
       "note": "公开网页正文已读取；产品自述不代表独立体验评测。"
     },
@@ -53,7 +53,7 @@
       "url": "https://www.openstatus.dev/pricing",
       "publisher": "OpenStatus",
       "source_type": "official",
-      "accessed_at": "2026-11-28",
+      "accessed_at": "2026-11-29",
       "published_at": null,
       "note": "公开网页正文已读取；产品自述不代表独立体验评测。"
     },
@@ -63,7 +63,7 @@
       "url": "https://github.com/louislam/uptime-kuma",
       "publisher": "Uptime Kuma project",
       "source_type": "official",
-      "accessed_at": "2026-11-28",
+      "accessed_at": "2026-11-29",
       "published_at": null,
       "note": "读取项目说明及部署方式；没有部署测试，不由 stars 推导客户数。"
     },
@@ -73,9 +73,99 @@
       "url": "https://github.com/louislam/uptime-kuma/issues/128",
       "publisher": "Uptime Kuma community participants",
       "source_type": "customer",
-      "accessed_at": "2026-11-28",
+      "accessed_at": "2026-11-29",
       "published_at": "2021-07-30",
       "note": "历史功能请求及置顶维护者说明；只证明存在需求表达，不证明当前版本缺失或付费意愿。"
+    },
+    {
+      "id": "S6",
+      "title": "Oh Dear for web agencies",
+      "url": "https://ohdear.app/for/web-agencies",
+      "publisher": "Oh Dear",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": null,
+      "note": "已读取公开页面；厂商陈述不等于已实现的客户收益。"
+    },
+    {
+      "id": "S7",
+      "title": "Oh Dear client reporting",
+      "url": "https://ohdear.app/features/client-reporting",
+      "publisher": "Oh Dear",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": null,
+      "note": "已读取公开页面；厂商陈述不等于已实现的客户收益。"
+    },
+    {
+      "id": "S8",
+      "title": "UptimeRobot agency offering",
+      "url": "https://uptimerobot.com/agency/",
+      "publisher": "UptimeRobot",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": null,
+      "note": "已读取公开页面；厂商陈述不等于已实现的客户收益。"
+    },
+    {
+      "id": "S9",
+      "title": "Instatus pricing",
+      "url": "https://instatus.com/pricing",
+      "publisher": "Instatus",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": null,
+      "note": "功能文字可读；动态付费金额未可靠提取。"
+    },
+    {
+      "id": "S10",
+      "title": "Atlassian Statuspage pricing",
+      "url": "https://www.atlassian.com/software/statuspage/pricing",
+      "publisher": "Atlassian",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": null,
+      "note": "已读取公开页面；厂商陈述不等于已实现的客户收益。"
+    },
+    {
+      "id": "S11",
+      "title": "Uptime Kuma remote executors #84",
+      "url": "https://github.com/louislam/uptime-kuma/issues/84",
+      "publisher": "Uptime Kuma community participants",
+      "source_type": "customer",
+      "accessed_at": "2026-11-29",
+      "published_at": "2021-07-19",
+      "note": "自选历史诉求，与 S5 属于同一生态；互动数不是客户数。"
+    },
+    {
+      "id": "S12",
+      "title": "ClearMyInbox customer case",
+      "url": "https://betterstack.com/customers/clearmyinbox/",
+      "publisher": "Better Stack",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": "2026-08-10",
+      "note": "具名客户叙述，由厂商选取并发布；未经独立核验，未证明付费。"
+    },
+    {
+      "id": "S13",
+      "title": "Better Stack incident: single-region false notifications",
+      "url": "https://status.betterstack.com/incident/1097882",
+      "publisher": "Better Stack",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": "2026-10-21",
+      "note": "一次厂商公开事故记录；不是产品可靠性排名。"
+    },
+    {
+      "id": "S14",
+      "title": "Oh Dear plan structure",
+      "url": "https://ohdear.app/pricing",
+      "publisher": "Oh Dear",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": null,
+      "note": "已核实按网站数分档；未保留具体配置金额。"
     }
   ],
   "evidence": [
@@ -150,6 +240,132 @@
       "dimension": "competition",
       "period": "网页观察日 2026-11-28",
       "limitations": "公开套餐描述，不代表登录实测；与付费 Starter 的配额和功能不同。"
+    },
+    {
+      "id": "E9",
+      "source_id": "S6",
+      "observation": "代理商方案包括限定客户访问范围、网站分组与按客户路由告警。",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "2026-11-29",
+      "limitations": "公开描述；未验证体验质量、采用规模或实际经济价值。"
+    },
+    {
+      "id": "E10",
+      "source_id": "S7",
+      "observation": "客户月报可设置品牌样式与接收人；保留服务商品牌标记。",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "2026-11-29",
+      "limitations": "公开描述；未验证体验质量、采用规模或实际经济价值。"
+    },
+    {
+      "id": "E11",
+      "source_id": "S8",
+      "observation": "Team 宣传最多 100 个品牌状态页；Scale 宣传不限数量。",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "2026-11-29",
+      "limitations": "公开描述；未验证体验质量、采用规模或实际经济价值。"
+    },
+    {
+      "id": "E12",
+      "source_id": "S9",
+      "observation": "Starter 列出 15 个监控与 5 位成员；付费档增加配额、更短检测间隔和访问控制。",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "2026-11-29",
+      "limitations": "公开描述；未验证体验质量、采用规模或实际经济价值。"
+    },
+    {
+      "id": "E13",
+      "source_id": "S10",
+      "observation": "公开页 Hobby 为 29 美元/月；免费档含 100 订阅者、25 组件；更高档提供受众和治理功能。",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "2026-11-29",
+      "limitations": "公开描述；未验证体验质量、采用规模或实际经济价值。"
+    },
+    {
+      "id": "E14",
+      "source_id": "S11",
+      "observation": "用户提出由多地点远程执行器向中心汇总检测的诉求。",
+      "kind": "fact",
+      "dimension": "demand",
+      "period": "2021-07-19 request; accessed 2026-11-29",
+      "limitations": "与权限讨论来自同一生态的历史诉求；无法据此估计普及率或预算。"
+    },
+    {
+      "id": "E15",
+      "source_id": "S12",
+      "observation": "具名创始人描述未及时发现 API 故障后采用监控；其他创业产品的状态页影响了选择。",
+      "kind": "fact",
+      "dimension": "demand",
+      "period": "Case updated 2026-08-10; accessed 2026-11-29",
+      "limitations": "厂商选取的客户叙述，非独立收益核验或付费证明。"
+    },
+    {
+      "id": "E16",
+      "source_id": "S13",
+      "observation": "服务商披露网络事故引发单区域误报，并建议使用多区域监控。",
+      "kind": "fact",
+      "dimension": "risks",
+      "period": "Incident 2026-10-21; accessed 2026-11-29",
+      "limitations": "一次事故说明一种运行风险，不能代表该厂商整体误报率。"
+    },
+    {
+      "id": "E17",
+      "source_id": "S5",
+      "observation": "2026 年 1 月维护者说明正在考虑认证架构调整，并面临审核和维护约束。",
+      "kind": "fact",
+      "dimension": "risks",
+      "period": "Maintainer note 2026-01-13; accessed 2026-11-29",
+      "limitations": "路线意向不等于功能已交付，也不是可靠上线时间。"
+    },
+    {
+      "id": "E18",
+      "source_id": "S8",
+      "observation": "代理商 FAQ 区分为客户提供监控与通过合作模式转售监控平台。",
+      "kind": "fact",
+      "dimension": "risks",
+      "period": "2026-11-29",
+      "limitations": "产品定位说明，不是法律意见或已确认的集成协议。"
+    },
+    {
+      "id": "E19",
+      "source_id": "S2",
+      "observation": "响应者许可显示 34 与 29 美元月度金额及账期切换；页面另列附加收费。",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "2026-11-29",
+      "limitations": "不同账期的许可金额，不等于完整团队总报价。"
+    },
+    {
+      "id": "E20",
+      "source_id": "S3",
+      "observation": "付费套餐列出不限团队成员；高档提供私有检测点，另列去品牌选项费用。",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "2026-11-29",
+      "limitations": "公开描述；未验证体验质量、采用规模或实际经济价值。"
+    },
+    {
+      "id": "E21",
+      "source_id": "S4",
+      "observation": "当前仓库文档列出多个状态页与域名映射。",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "2026-11-29",
+      "limitations": "公开描述；未验证体验质量、采用规模或实际经济价值。"
+    },
+    {
+      "id": "E22",
+      "source_id": "S14",
+      "observation": "套餐按监控网站数分档，包含不限用户；功能组合覆盖代理商运营。",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "2026-11-29",
+      "limitations": "公开描述；未验证体验质量、采用规模或实际经济价值。"
     }
   ],
   "claims": [
@@ -231,25 +447,163 @@
       "confidence": "low",
       "confidence_reason": "本次采样未取得足够的规模输入。",
       "implication": "规模金额保留未知，不妨碍基于竞争格局给出当前方向建议。"
+    },
+    {
+      "id": "C8",
+      "text": "代理商权限、品牌状态页和报告已有明确供应商；仅贴上代理商标签不足以形成壁垒。",
+      "status": "supported",
+      "evidence_ids": [
+        "E9",
+        "E10",
+        "E11",
+        "E22"
+      ],
+      "confidence": "medium",
+      "confidence_reason": "公开观察支持有限范围陈述；商业含义属于分析推断。",
+      "implication": "据此选择范围与门槛，不推算市场份额或已证实的付费意愿。"
+    },
+    {
+      "id": "C9",
+      "text": "厂商客户案例显示具体采用触发：发现长期未察觉的故障；它不能证明用户愿意迁移或向新进入者付费。",
+      "status": "supported",
+      "evidence_ids": [
+        "E15"
+      ],
+      "confidence": "medium",
+      "confidence_reason": "公开观察支持有限范围陈述；商业含义属于分析推断。",
+      "implication": "据此选择范围与门槛，不推算市场份额或已证实的付费意愿。"
+    },
+    {
+      "id": "C10",
+      "text": "公开讨论存在集中汇总和访问管理诉求，但样本集中在同一开源生态。",
+      "status": "supported",
+      "evidence_ids": [
+        "E5",
+        "E14"
+      ],
+      "confidence": "medium",
+      "confidence_reason": "公开观察支持有限范围陈述；商业含义属于分析推断。",
+      "implication": "据此选择范围与门槛，不推算市场份额或已证实的付费意愿。"
+    },
+    {
+      "id": "C11",
+      "text": "监控需要持续可靠性运维、告警质量管理和认证维护；投入超出一个仪表盘原型。",
+      "status": "supported",
+      "evidence_ids": [
+        "E16",
+        "E17"
+      ],
+      "confidence": "medium",
+      "confidence_reason": "公开观察支持有限范围陈述；商业含义属于分析推断。",
+      "implication": "据此选择范围与门槛，不推算市场份额或已证实的付费意愿。"
+    },
+    {
+      "id": "C12",
+      "text": "定价单位包括网站、响应者许可和受众配额；只比每监控单价会遗漏客户真实账单。",
+      "status": "supported",
+      "evidence_ids": [
+        "E13",
+        "E19",
+        "E22"
+      ],
+      "confidence": "medium",
+      "confidence_reason": "公开观察支持有限范围陈述；商业含义属于分析推断。",
+      "implication": "据此选择范围与门槛，不推算市场份额或已证实的付费意愿。"
+    },
+    {
+      "id": "C13",
+      "text": "公开状态页可能带来品牌发现，代理商落地页说明现有厂商已主动覆盖该人群；渠道转化尚未量化。",
+      "status": "supported",
+      "evidence_ids": [
+        "E15",
+        "E11",
+        "E9"
+      ],
+      "confidence": "medium",
+      "confidence_reason": "公开观察支持有限范围陈述；商业含义属于分析推断。",
+      "implication": "据此选择范围与门槛，不推算市场份额或已证实的付费意愿。"
+    },
+    {
+      "id": "C14",
+      "text": "为已使用多套监控的团队提供只读集成，是可能更窄的任务，但尚未证明是市场空白。",
+      "status": "hypothesis",
+      "evidence_ids": [
+        "E14",
+        "E9",
+        "E20",
+        "E21"
+      ],
+      "confidence": "low",
+      "confidence_reason": "公开观察支持有限范围陈述；商业含义属于分析推断。",
+      "implication": "据此选择范围与门槛，不推算市场份额或已证实的付费意愿。"
+    },
+    {
+      "id": "C15",
+      "text": "上游新功能或套装供应商可能抹平薄层附加功能优势；不宜仅靠权限功能立项。",
+      "status": "hypothesis",
+      "evidence_ids": [
+        "E17",
+        "E9",
+        "E20"
+      ],
+      "confidence": "low",
+      "confidence_reason": "公开观察支持有限范围陈述；商业含义属于分析推断。",
+      "implication": "据此选择范围与门槛，不推算市场份额或已证实的付费意愿。"
+    },
+    {
+      "id": "C16",
+      "text": "对于缺少渠道优势的两人团队，公开证据更支持停止通用复制品，只进一步审查边界明确的集成机会。",
+      "status": "hypothesis",
+      "evidence_ids": [
+        "E1",
+        "E4",
+        "E9",
+        "E11",
+        "E16"
+      ],
+      "confidence": "low",
+      "confidence_reason": "公开观察支持有限范围陈述；商业含义属于分析推断。",
+      "implication": "据此选择范围与门槛，不推算市场份额或已证实的付费意愿。"
+    },
+    {
+      "id": "C17",
+      "text": "Instatus 提供组合替代及免费团队访问；增加团队功能本身不构成差异化。",
+      "status": "supported",
+      "evidence_ids": [
+        "E12"
+      ],
+      "confidence": "medium",
+      "confidence_reason": "公开观察支持有限范围陈述；商业含义属于分析推断。",
+      "implication": "据此选择范围与门槛，不推算市场份额或已证实的付费意愿。"
     }
   ],
   "sections": {
     "demand": [
-      "C1"
+      "C1",
+      "C9",
+      "C10"
     ],
     "competition": [
-      "C2"
+      "C2",
+      "C8",
+      "C16",
+      "C17"
     ],
     "potential": [
       "C3",
-      "C7"
+      "C7",
+      "C12",
+      "C14"
     ],
     "distribution": [
-      "C4"
+      "C4",
+      "C13"
     ],
     "risks": [
       "C5",
-      "C6"
+      "C6",
+      "C11",
+      "C15"
     ]
   },
   "competitors": [
@@ -260,7 +614,9 @@
       "pricing": "2026-11-28：免费 USD 0；Solo 同页年费对比为 USD 108/年。动态套餐可能变更，未核实税费。",
       "evidence_ids": [
         "E1",
-        "E6"
+        "E6",
+        "E7",
+        "E11"
       ],
       "unknowns": [
         "免费 SSL 的页面口径冲突待确认；未进行登录试用或可靠性测试。"
@@ -270,9 +626,10 @@
       "name": "Better Stack",
       "relationship": "adjacent",
       "positioning": "包含监控与事件处理的更广平台",
-      "pricing": "2026-11-28：个人项目免费档 USD 0/月；付费许可和附加项不与纯监控套餐直接等价。",
+      "pricing": "个人免费档；响应者按账期显示每许可每月 34/29 美元；监控与附加项需要按配置汇总。",
       "evidence_ids": [
-        "E2"
+        "E2",
+        "E19"
       ],
       "unknowns": [
         "未计算特定团队配置的完整成本。"
@@ -284,7 +641,8 @@
       "positioning": "监控与状态页",
       "pricing": "2026-11-28：Starter USD 30/月（月付）或 USD 300/年（年付）。不含未核实税费和附加费用。",
       "evidence_ids": [
-        "E3"
+        "E3",
+        "E20"
       ],
       "unknowns": [
         "实际告警质量、支持响应和目标客户留存未知。"
@@ -296,10 +654,49 @@
       "positioning": "自行部署的开源监控替代方案",
       "pricing": "2026-11-28：开源软件；自有基础设施和运维总成本未知，不能视为零总成本。",
       "evidence_ids": [
-        "E4"
+        "E4",
+        "E21"
       ],
       "unknowns": [
         "没有部署；历史功能请求不能证明当前版本缺少该功能。"
+      ]
+    },
+    {
+      "name": "Oh Dear",
+      "relationship": "direct",
+      "positioning": "代理商运营：网站健康、客户访问和报告。",
+      "pricing": "按网站数分档；本次未核实具体配置的金额。",
+      "evidence_ids": [
+        "E9",
+        "E10",
+        "E22"
+      ],
+      "unknowns": [
+        "未验证混合供应商汇总能力和实现质量。"
+      ]
+    },
+    {
+      "name": "Instatus",
+      "relationship": "direct",
+      "positioning": "监控、状态页和值班组合。",
+      "pricing": "已观察免费 Starter；动态付费基础金额未可靠提取。",
+      "evidence_ids": [
+        "E12"
+      ],
+      "unknowns": [
+        "不把搜索标题中的价格当作已核实报价。"
+      ]
+    },
+    {
+      "name": "Atlassian Statuspage",
+      "relationship": "adjacent",
+      "positioning": "事故沟通和受众控制。",
+      "pricing": "公开页 Hobby 为 29 美元/月，观察于 2026-11-29；不是等价监控套装。",
+      "evidence_ids": [
+        "E13"
+      ],
+      "unknowns": [
+        "未测试订阅者迁移和完整配置费用。"
       ]
     }
   ],
@@ -307,20 +704,23 @@
   "build_plan": null,
   "decision": {
     "recommendation": "stop",
-    "rationale": "不建议两人团队再做同质化的通用监控产品。公开样本已显示免费 SaaS、自托管替代和分层付费套餐，当前方案尚未形成可解释的差异或获客优势。共管工作流可以另作更窄的方向研究，但本次不据此建议开发。",
+    "rationale": "在两人且无渠道优势的假设下，不开发通用监控。免费替代覆盖入门任务，现有厂商也覆盖明显的代理商切口。只有发现明确未满足任务且交付成本可控，才考虑只读的多工具工作流。这里否定的是当前进入方案，并非整个市场。",
     "claim_ids": [
-      "C1",
       "C2",
-      "C3",
-      "C4",
-      "C5"
+      "C8",
+      "C9",
+      "C11",
+      "C14",
+      "C16"
     ],
     "counterarguments": [
-      "如果团队已有集中客户渠道或特殊部署需求，通用市场的替代压力未必决定该细分不可做。",
-      "现有付费套餐说明存在商业供给，但不能直接推算新进入者收入。"
+      "故障后的采用案例说明新增需求仍会出现；竞争激烈不意味着所有进入都不合理。",
+      "已有代理商客户群或有价值集成的团队，获客成本和结论可能不同。",
+      "公开功能页可能夸大实际适配；列有某功能仍可能无法解决特定流程。"
     ],
     "revisit_triggers": [
-      "当发现现有方案反复不能解决的具体工作流，且能接触对应买家时，重新评估窄切入点。"
+      "公开演示/文档显示反复出现的混合工具任务，现有流程确实无法满足；否则放弃附加工具假设。",
+      "用有范围依据的支持/托管估算和具体合格客户入口替换假设，重算服务能力与获客预算。"
     ]
   },
   "experiments": [
@@ -340,11 +740,14 @@
     }
   ],
   "gaps": [
-    "本示例为快速扫描，4 个方案并非全市场抽样。",
+    "7 个定向选择的产品并非代表性市场抽样。",
     "没有执行用户访谈、付费试验、渠道投放或产品试用。",
-    "没有目标付费账户规模、转化、留存、CAC 与团队交付成本，本次未做金额估算。",
-    "只读取一个历史社区讨论，缺少当前买家的独立需求和反证样本。",
-    "价格仅为访问时网页快照，不保证结账总价；未保留网页原文镜像。"
+    "目标付费账户规模、转化、留存、CAC 与真实交付成本未知；未估市场总额，仅做显式假设的运营门槛测算。",
+    "两个社区讨论来自同一开源生态，另有一个厂商客户案例，仍缺独立的广泛需求样本。",
+    "价格仅为访问时网页快照，不保证结账总价；未保留网页原文镜像。",
+    "证据仍偏供给侧：两个历史讨论来自同一生态，客户案例由厂商选取。付费、留存、合格客户数量与真实 CAC 仍未知。报告能否定当前复制方案，不能保证另一方向盈利。",
+    "Oh Dear 营销复盘返回 HTTP 410，未作为证据。UptimeRobot 客户服务文章未能可靠再次提取，仅使用可读代理商 FAQ 的有限合作模式说明。",
+    "保留的 2026-11-28 价格为带日期参照，并非 2026-11-29 结算报价；未取得搜索量、CPC 或市场份额数据集。"
   ],
   "search_log": [
     {
@@ -370,11 +773,59 @@
       "channel": "public web search + page read",
       "outcome": "read",
       "note": "打开项目说明与 issue #128；不由 issue 状态断言当前功能。"
+    },
+    {
+      "query": "site.ohdear.app agencies monitoring client sites reporting",
+      "channel": "public web search + opened source body",
+      "outcome": "read",
+      "note": "发现现有代理商功能，反驳该切口为空白。"
+    },
+    {
+      "query": "site.uptimerobot.com agency client monitoring multi user",
+      "channel": "public web search + opened source body",
+      "outcome": "read",
+      "note": "读取代理商 FAQ；区分品牌页与平台转售。"
+    },
+    {
+      "query": "site.instatus.com pricing status page teammates",
+      "channel": "public web search + opened source body",
+      "outcome": "read",
+      "note": "读取功能配额；动态基础金额仍未知。"
+    },
+    {
+      "query": "Atlassian Statuspage pricing / Uptime Kuma remote executors #84",
+      "channel": "public web search + opened source body",
+      "outcome": "read",
+      "note": "读取官方价格和原始社区诉求。"
+    },
+    {
+      "query": "site.betterstack.com customers incident monitoring case study",
+      "channel": "public web search + opened source body",
+      "outcome": "read",
+      "note": "读取厂商选取的客户案例，仅作为采用叙述。"
+    },
+    {
+      "query": "site.github.com uptime monitoring false positives status issue",
+      "channel": "public web search + opened source body",
+      "outcome": "read",
+      "note": "跟进至 Better Stack 官方事故，不推算相对故障率。"
+    },
+    {
+      "query": "Oh Dear marketing retrospective URL",
+      "channel": "public web search + opened source body",
+      "outcome": "blocked",
+      "note": "HTTP 410；排除于事实综合。"
+    },
+    {
+      "query": "Oh Dear pricing / OpenStatus pricing / Better Stack pricing / Uptime Kuma repository",
+      "channel": "public web search + opened source body",
+      "outcome": "read",
+      "note": "读取当前定价单位和项目文档。"
     }
   ],
   "visuals": {
-    "headline": "轻量监控软件，还值得做吗？",
-    "summary": "对没有独特渠道或技术优势的两人团队：免费服务与自托管替代已覆盖基础需求，当前不建议再做通用监控。",
+    "headline": "需求存在，当前进入方案不成立",
+    "summary": "不立项通用复制品；代理商功能也已有供给。更窄的流程机会，仍需跨过迁移、获客和支持成本三道门槛。",
     "hero_image": null,
     "journey": [
       {
@@ -413,44 +864,43 @@
     "highlights": [
       {
         "dimension": "demand",
-        "title": "有具体问题表达",
-        "caption": "历史权限请求；付费意愿仍未知",
+        "title": "有明确采用触发",
+        "caption": "未察觉故障促成采用；向新进入者付费尚未证明。",
         "claim_ids": [
-          "C1"
+          "C9"
         ]
       },
       {
         "dimension": "competition",
-        "title": "免费 + 自托管",
-        "caption": "基础监控已有成熟替代路径",
+        "title": "代理商切口已有供给",
+        "caption": "现有厂商覆盖客户访问、品牌与报告。",
         "claim_ids": [
-          "C2"
+          "C8"
         ]
       },
       {
         "dimension": "potential",
-        "title": "能分层收费 ≠ 能获客",
-        "caption": "看得到套餐；新进入者规模未知",
+        "title": "先看生存门槛",
+        "caption": "所需客户数可能超过支持容量；TAM 基数仍缺失。",
         "claim_ids": [
-          "C3",
-          "C7"
+          "C7",
+          "C12"
         ]
       },
       {
         "dimension": "distribution",
-        "title": "渠道优势未建立",
-        "caption": "社区与集成路线目前只是推断",
+        "title": "被发现不等于获客",
+        "caption": "公开页面显示渠道路径；自有触达与转化未知。",
         "claim_ids": [
-          "C4"
+          "C13"
         ]
       },
       {
         "dimension": "risks",
-        "title": "差异与迁移成本",
-        "caption": "低价未必足以让用户换工具",
+        "title": "持续运维决定交付",
+        "caption": "误报处理与认证维护会持续占用团队。",
         "claim_ids": [
-          "C5",
-          "C6"
+          "C11"
         ]
       }
     ],
@@ -542,7 +992,7 @@
         "name": "UptimeRobot Solo",
         "amount": 9,
         "currency": "USD",
-        "unit": "月（年付折算）",
+        "unit": "月度参照（账期见注释）",
         "billing_note": "Solo：$108/年 ÷ 12 = $9/月；基础档 10 个监控。",
         "evidence_ids": [
           "E7"
@@ -552,41 +1002,53 @@
         "name": "OpenStatus Starter",
         "amount": 25,
         "currency": "USD",
-        "unit": "月（年付折算）",
+        "unit": "月度参照（账期见注释）",
         "billing_note": "Starter：$300/年 ÷ 12 = $25/月；配额不同，不能等价比价。",
         "evidence_ids": [
           "E3"
+        ]
+      },
+      {
+        "name": "Statuspage Hobby",
+        "amount": 29,
+        "currency": "USD",
+        "unit": "月度参照（账期见注释）",
+        "billing_note": "Statuspage 公开页 Hobby：29 美元/月，观察于 2026-11-29；事故沟通产品，不是等价监控套装。",
+        "evidence_ids": [
+          "E13"
         ]
       }
     ],
     "comparison": {
       "columns": [
-        "免费入口",
-        "年付套餐参照",
-        "自行部署"
+        "入门替代",
+        "团队 / 客户流程",
+        "收费单位"
       ],
       "rows": [
         {
           "name": "UptimeRobot",
           "cells": [
             {
-              "label": "50 个监控",
+              "label": "50 个免费监控",
               "state": "observed",
               "evidence_ids": [
                 "E1"
               ]
             },
             {
-              "label": "Solo：$108/年",
+              "label": "代理商品牌页",
+              "state": "observed",
+              "evidence_ids": [
+                "E11"
+              ]
+            },
+            {
+              "label": "监控数与档位",
               "state": "observed",
               "evidence_ids": [
                 "E7"
               ]
-            },
-            {
-              "label": "未核实",
-              "state": "unknown",
-              "evidence_ids": []
             }
           ]
         },
@@ -594,21 +1056,25 @@
           "name": "Better Stack",
           "cells": [
             {
-              "label": "个人项目：10 个监控",
-              "state": "limited",
+              "label": "个人免费档",
+              "state": "observed",
               "evidence_ids": [
                 "E2"
               ]
             },
             {
-              "label": "未采集完整报价",
-              "state": "unknown",
-              "evidence_ids": []
+              "label": "响应者工作流",
+              "state": "observed",
+              "evidence_ids": [
+                "E19"
+              ]
             },
             {
-              "label": "未核实",
-              "state": "unknown",
-              "evidence_ids": []
+              "label": "许可与附加项",
+              "state": "observed",
+              "evidence_ids": [
+                "E19"
+              ]
             }
           ]
         },
@@ -623,16 +1089,19 @@
               ]
             },
             {
-              "label": "Starter：$300/年",
+              "label": "付费成员不限",
               "state": "observed",
               "evidence_ids": [
-                "E3"
+                "E20"
               ]
             },
             {
-              "label": "未核实",
-              "state": "unknown",
-              "evidence_ids": []
+              "label": "套餐与选项",
+              "state": "observed",
+              "evidence_ids": [
+                "E3",
+                "E20"
+              ]
             }
           ]
         },
@@ -640,26 +1109,372 @@
           "name": "Uptime Kuma",
           "cells": [
             {
-              "label": "开源；运维另计",
-              "state": "limited",
+              "label": "自托管",
+              "state": "observed",
               "evidence_ids": [
                 "E4"
               ]
             },
             {
-              "label": "不适用此订阅口径",
-              "state": "unknown",
-              "evidence_ids": []
+              "label": "多页与域名",
+              "state": "observed",
+              "evidence_ids": [
+                "E21"
+              ]
             },
             {
-              "label": "支持自行部署",
-              "state": "observed",
+              "label": "另计运维成本",
+              "state": "limited",
               "evidence_ids": [
                 "E4"
               ]
             }
           ]
+        },
+        {
+          "name": "Oh Dear",
+          "cells": [
+            {
+              "label": "需按配置报价",
+              "state": "unknown",
+              "evidence_ids": []
+            },
+            {
+              "label": "客户访问与报告",
+              "state": "observed",
+              "evidence_ids": [
+                "E9",
+                "E10"
+              ]
+            },
+            {
+              "label": "网站数；不按席位",
+              "state": "observed",
+              "evidence_ids": [
+                "E22"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Instatus",
+          "cells": [
+            {
+              "label": "15 个免费监控",
+              "state": "observed",
+              "evidence_ids": [
+                "E12"
+              ]
+            },
+            {
+              "label": "Starter：5 成员",
+              "state": "observed",
+              "evidence_ids": [
+                "E12"
+              ]
+            },
+            {
+              "label": "付费金额未核实",
+              "state": "unknown",
+              "evidence_ids": []
+            }
+          ]
+        },
+        {
+          "name": "Atlassian Statuspage",
+          "cells": [
+            {
+              "label": "免费公开页",
+              "state": "observed",
+              "evidence_ids": [
+                "E13"
+              ]
+            },
+            {
+              "label": "受众与治理",
+              "state": "observed",
+              "evidence_ids": [
+                "E13"
+              ]
+            },
+            {
+              "label": "页面类型与配额",
+              "state": "observed",
+              "evidence_ids": [
+                "E13"
+              ]
+            }
+          ]
         }
+      ]
+    }
+  },
+  "analysis": {
+    "synthesis": "关键修正：客户权限和品牌报告已有成熟供给。细分人群只有在任务、迁移理由、获客路径确实不同的情况下才构成机会。",
+    "segments": [
+      {
+        "name": "个人 / 兴趣项目",
+        "buyer": "使用者即维护者；预算未核实",
+        "trigger": "故障被发现得太晚",
+        "workaround": "免费 SaaS 或自托管检测",
+        "paid_switch": "需要证明基础告警之外有高代价未满足任务",
+        "verdict": "不靠更低价格进入：现金价格下限已为零。",
+        "claim_ids": [
+          "C2",
+          "C9"
+        ]
+      },
+      {
+        "name": "小型 SaaS 团队",
+        "buyer": "研发负责人；预算审批人可能不同",
+        "trigger": "面向客户的故障与协作负担",
+        "workaround": "监控、事故平台与状态页组合",
+        "paid_switch": "减少漏报或操作负担，收益覆盖迁移成本",
+        "verdict": "仅功能齐平不足：还需迁移信任、历史和告警路由。",
+        "claim_ids": [
+          "C9",
+          "C11",
+          "C12"
+        ]
+      },
+      {
+        "name": "代理商 / 代管客户",
+        "buyer": "负责人采购；员工与客户使用",
+        "trigger": "客户组合增长，权限与报告工作重复",
+        "workaround": "Oh Dear、UptimeRobot 代理商流程",
+        "paid_switch": "不同的混合工具任务，而非一般品牌或权限功能",
+        "verdict": "仅定位代理商不够；窄集成方向仍是假设。",
+        "claim_ids": [
+          "C8",
+          "C14"
+        ]
+      }
+    ],
+    "positions": [
+      {
+        "name": "UptimeRobot",
+        "wins_on": "免费入口与代理商升级",
+        "switching_cost": "监控、告警路由、页面链接",
+        "entrant_response": "降价本身缺少迁移收益",
+        "claim_ids": [
+          "C2",
+          "C8"
+        ]
+      },
+      {
+        "name": "Better Stack",
+        "wins_on": "监控与事故响应相连",
+        "switching_cost": "值班规则与事故处理流程",
+        "entrant_response": "避免替换整套运行体系",
+        "claim_ids": [
+          "C11",
+          "C12"
+        ]
+      },
+      {
+        "name": "OpenStatus",
+        "wins_on": "团队协作与地区检测选项",
+        "switching_cost": "通知配置与历史数据",
+        "entrant_response": "仅团队或私有检测不新颖",
+        "claim_ids": [
+          "C14",
+          "C15"
+        ]
+      },
+      {
+        "name": "Uptime Kuma",
+        "wins_on": "自托管控制与开源入口",
+        "switching_cost": "本地数据与维护偏好",
+        "entrant_response": "汇总需求不等于 SaaS 付费需求",
+        "claim_ids": [
+          "C2",
+          "C10",
+          "C15"
+        ]
+      },
+      {
+        "name": "Oh Dear",
+        "wins_on": "代理商报告与客户隔离组合",
+        "switching_cost": "客户设置、报告历史与信任",
+        "entrant_response": "直接削弱最直观的代理商切口",
+        "claim_ids": [
+          "C8"
+        ]
+      },
+      {
+        "name": "Instatus",
+        "wins_on": "监控、沟通、值班组合",
+        "switching_cost": "公开页、订阅者、通知路径",
+        "entrant_response": "更轻界面须带来具体流程收益",
+        "claim_ids": [
+          "C17"
+        ]
+      },
+      {
+        "name": "Atlassian Statuspage",
+        "wins_on": "受众控制与分档治理",
+        "switching_cost": "订阅列表、域名与流程",
+        "entrant_response": "状态页的替换成本不止界面",
+        "claim_ids": [
+          "C12"
+        ]
+      }
+    ],
+    "channels": [
+      {
+        "name": "高意图搜索",
+        "entry": "代理商监控、客户报告相关搜索",
+        "incumbent_advantage": "现有厂商已有专门人群页面",
+        "constraint": "未采集搜索量、排名与点击成本",
+        "next_move": "只继续研究具体任务词；缺 CPC 依据时不估通用投放预算",
+        "claim_ids": [
+          "C8",
+          "C13"
+        ]
+      },
+      {
+        "name": "公开页 / 集成",
+        "entry": "页面来源标识与特定任务适配器",
+        "incumbent_advantage": "已安装工具持续向同行展示",
+        "constraint": "可见性未量化转化；集成依赖稳定接口",
+        "next_move": "先检查连接器和导出格式，不把生态用户当作可触达客户",
+        "claim_ids": [
+          "C13",
+          "C14"
+        ]
+      },
+      {
+        "name": "现有代理商关系",
+        "entry": "已有客户网站代管业务的伙伴",
+        "incumbent_advantage": "服务商已有客户信任",
+        "constraint": "本团队未提供伙伴或合格客户清单",
+        "next_move": "该路径保留条件性；所需触达是门槛，不是销售管道预测",
+        "claim_ids": [
+          "C8",
+          "C13",
+          "C16"
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "thesis": "“竞争多，所以整个市场不值得做”",
+        "support": "免费与组合替代压缩通用功能议价",
+        "counterevidence": "仍有客户在未察觉故障后采用产品",
+        "resolution": "否定本团队通用复制方案，不否定所有进入者",
+        "reversal": "若具备明确自有渠道或未满足高价值任务，则重评",
+        "claim_ids": [
+          "C2",
+          "C9",
+          "C16"
+        ]
+      },
+      {
+        "thesis": "“代理商协作是市场空白”",
+        "support": "公开诉求存在访问与汇总问题",
+        "counterevidence": "具名厂商已有客户隔离与报告",
+        "resolution": "否定宽泛代理商切口；只审查具体混合工具任务",
+        "reversal": "核查当前文档和演示：只有具体流程仍无法解决才继续",
+        "claim_ids": [
+          "C8",
+          "C10",
+          "C14"
+        ]
+      },
+      {
+        "thesis": "“功能少，所以运营成本低”",
+        "support": "复用已有监控可减少检测网络开发",
+        "counterevidence": "认证、数据过期、误报与支持仍持续耗时",
+        "resolution": "从只读和有限连接器开始；无交付证据不许诺可靠性",
+        "reversal": "按范围重算成本；可行价格超出客户收益或容量时停止",
+        "claim_ids": [
+          "C11",
+          "C14",
+          "C15"
+        ]
+      }
+    ],
+    "execution": [
+      {
+        "stage": "明确具体任务",
+        "deliverable": "将一个混合工具报告任务对照原生功能、API、导出流程",
+        "effort": "2–3 人天，估计",
+        "dependency": "当前公开文档与带版本示例；不假定可访问",
+        "gate": "原生流程已解决则停止；否则明确剩余操作成本",
+        "claim_ids": [
+          "C8",
+          "C14"
+        ]
+      },
+      {
+        "stage": "限定只读最小范围",
+        "deliverable": "两个获授权连接器 → 租户映射 → 过期标记 → 可审阅报告导出",
+        "effort": "8–12 人天，估计",
+        "dependency": "稳定文档接口、凭据隔离；此范围不含自建探针、短信、SSO",
+        "gate": "不得串租户，来源与时间可追溯；凭据或接口不可靠则停止或缩小",
+        "claim_ids": [
+          "C11",
+          "C14",
+          "C15"
+        ]
+      },
+      {
+        "stage": "应用商业门槛",
+        "deliverable": "替换支持成本假设；明确首批客户入口和可接受价格",
+        "effort": "成本整理 2–3 人天，估计",
+        "dependency": "尚无付费或留存验证；工时不包含销售周期",
+        "gate": "贡献、服务容量与客户收益匹配前不扩大开发；证据可来自公开资料或可选试点",
+        "claim_ids": [
+          "C7",
+          "C11",
+          "C12",
+          "C14"
+        ]
+      }
+    ],
+    "limits": "证据仍偏供给侧：两个历史讨论来自同一生态，客户案例由厂商选取。付费、留存、合格客户数量与真实 CAC 仍未知。报告能否定当前复制方案，不能保证另一方向盈利。",
+    "economics": {
+      "currency": "USD",
+      "paying_unit": "一个付费组织",
+      "monthly_prices": [
+        9,
+        29,
+        79
+      ],
+      "base_price": 29,
+      "monthly_fixed_cost": 6000,
+      "variable_cost_per_account": 4,
+      "payment_fee_rate": 0.03,
+      "hourly_support_cost": 30,
+      "support_minutes": [
+        10,
+        30,
+        60
+      ],
+      "base_support_minutes": 10,
+      "monthly_support_hours": 40,
+      "onboarding_hours": 2,
+      "payback_months": 6,
+      "acquisition_rates": [
+        0.01,
+        0.03,
+        0.05
+      ],
+      "claim_ids": [
+        "C7",
+        "C11",
+        "C12"
+      ],
+      "assumptions": [
+        "本节数字均为分析者选取的规划输入；价格梯度不代表已证明付费意愿。",
+        "每月 6,000 美元固定预算包含非客服研发与固定运营；排除另行计算的每账户支持人工，避免重复计费。",
+        "每账户月变动服务成本 4 美元、支付费率 3% 为占位假设，不是供应商报价；支持与上手人工按 30 美元/小时计。",
+        "每月支持容量 40 小时；新客户上手 2 小时。六个月获客预算假定六个月全部留存且正常回款。"
+      ],
+      "limitations": [
+        "这是贡献口径的运营门槛，不是净利润、收入预测或市场规模；未计税、退款、坏账、流失、扩展和阶梯式基础设施增长。",
+        "支持容量未扣除新客上手时间；同时获客会进一步压低实际容量，固定研发预算还需要具体架构估算。",
+        "1%、3%、5% 触达到付费率仅用于敏感性测算，不是已测转化；真实可触达客户与 CAC 未知。"
       ]
     }
   }

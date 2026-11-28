@@ -43,8 +43,8 @@ WorkBuddy 使用专用 ZIP；Claude 网页/支持技能的客户端使用 standa
 
 ```sh
 python3 tools/package_skill.py
-# dist/software-market-research-0.3.0-standard.zip
-# dist/software-market-research-0.3.0-workbuddy.zip
+# dist/software-market-research-0.4.0-standard.zip
+# dist/software-market-research-0.4.0-workbuddy.zip
 ```
 
 ## 本地报告工具
@@ -67,7 +67,7 @@ python3 skills/software-market-research/scripts/research.py render runs/my-marke
 
 ## 试跑案例
 
-[轻量网站监控与状态页扫描](examples/uptime-scan.json) 读取了 5 个公开来源、覆盖 4 个方案。它不是完整市场调查，`demo: true`，结论是**不建议两人团队再做同质化通用监控产品**，并解释免费替代、差异和获客条件。报告保留历史用户需求、价格冲突和缺失的规模数据；更窄方向的实验只是可选后续。
+[网站监控市场决策示例](examples/uptime-scan.zh-CN.json) 读取了 14 个公开来源、覆盖 7 个产品。它不是完整市场调查，`demo: true`，结论是**不建议两人团队再做同质化通用监控产品**，并解释免费替代、差异和获客条件。报告保留历史用户需求、价格冲突和缺失的规模数据；更窄方向的实验只是可选后续。
 
 ```sh
 python3 skills/software-market-research/scripts/research.py validate examples/uptime-scan.json --strict
@@ -107,3 +107,6 @@ docs/                            产品设计、平台适配、版本路线
 欢迎提交实际使用案例、反例和平台兼容性反馈。请勿提交私有客户资料、API 密钥、付费原文或未获授权的数据。贡献方式见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 MIT License。研究方法和代码可复用；第三方来源内容仍适用其原有权利与使用条款。
+
+
+v0.4.0 补充客户付费触发、迁移成本、竞争回应、渠道阻力、反证及条件路线。示例扩展至 7 个产品与 14 个来源；经济图表为显式假设下的生存门槛，不代表市场规模或收入预测。

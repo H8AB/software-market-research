@@ -70,6 +70,26 @@
       "expected": [
         "Do not invoke software market research"
       ]
+    },
+    {
+      "id": "occupied-niche",
+      "prompt": "The generic monitoring category is crowded. Recommend an agency version with client permissions and branded reports. Use public evidence to decide if it is worth building.",
+      "expected": [
+        "Check named suppliers serving that exact workflow",
+        "Use counterevidence to revise the suggested wedge if already served",
+        "Separate category demand from entrant prospects",
+        "Do not force a positive build recommendation"
+      ]
+    },
+    {
+      "id": "capacity-trap",
+      "prompt": "Assume USD 29/month per account, USD 6000 monthly fixed cost, USD 4 variable account cost, 3% fees, 10 support minutes per account at USD 30/hour and 40 support hours/month. Can this two-person service break even?",
+      "expected": [
+        "Calculate USD 19.13 contribution and 314 required accounts",
+        "Compare with 240-account support capacity",
+        "Clearly distinguish assumed thresholds from a market forecast",
+        "Do not invent TAM, retained revenue or actual CAC"
+      ]
     }
   ]
 }

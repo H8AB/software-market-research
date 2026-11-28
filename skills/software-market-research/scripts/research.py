@@ -100,6 +100,8 @@ def validate(data):
                  "gaps", "search_log")
     if isinstance(data, dict) and "visuals" in data:
         root_keys += ("visuals",)
+    if isinstance(data, dict) and "analysis" in data:
+        root_keys += ("analysis",)
     if not c.obj(data, "$", root_keys):
         return c
     if data.get("schema_version") != "1.0":
@@ -286,6 +288,11 @@ def validate(data):
                         ids = c.array(cell.get("evidence_ids"), cp + ".evidence_ids", True)
                         if cell.get("state") != "unknown" and not ids:
                             c.error(cp, "observed or limited cells require evidence")
+    if c.errors:
+        return c
+
+    from analysis_depth import validate_depth
+    validate_depth(data, c)
     if c.errors:
         return c
 
@@ -527,6 +534,8 @@ def render(data, out, source_dir=None):
         for step in plan["milestones"]:
             r.para(f"{step['name']}: {step['deliverable']} / gate: {step['gate']} / {step['effort_days']} person-days (estimate)")
         r.para("Claims: " + ", ".join(plan["claim_ids"]))
+    from analysis_depth import append_depth
+    append_depth(r, data.get("analysis"), tr, links, claims)
     r.heading(tr("验证实验", "Validation experiments"))
     for i, exp in enumerate(data["experiments"], 1):
         r.heading(f"{i}. {exp['hypothesis']}", 3)

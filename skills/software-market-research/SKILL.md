@@ -3,7 +3,7 @@ name: software-market-research
 description: Research software markets for developers deciding what to build, whether to enter a category, or how to reposition an existing product. Analyze public evidence on demand, competition, market potential, distribution, and implementation constraints, then produce a visual HTML build-decision report.
 license: MIT
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
 ---
 
 # Software Market Research
@@ -24,7 +24,7 @@ If browsing is unavailable, use provided materials, mark offline, and list what 
 
 ## Research workflow
 
-Read [research methods](references/research-playbook.md) and the [evidence contract](references/evidence-contract.md) before collection. Read [market sizing](references/market-sizing.md) only when quantitative sizing is useful.
+Read [research methods](references/research-playbook.md) and the [evidence contract](references/evidence-contract.md) before collection. For standard or deep work, also read [decision depth](references/decision-depth.md): explain switching, incumbent responses, entry economics and the strongest countercase. Read [market sizing](references/market-sizing.md) when quantitative sizing or break-even analysis is useful.
 
 1. Define scope, assumptions, exclusions, and a source plan. For existing products, inspect current positioning, pricing, documentation, and authorized business context. For ideas, start from the problem and current alternatives rather than a proposed feature list.
 2. Identify the customer job, trigger, existing workaround, loss, frequency, buyer, budget signals, and reasons the problem remains unsolved. Look for both favorable and unfavorable evidence.
@@ -32,6 +32,14 @@ Read [research methods](references/research-playbook.md) and the [evidence contr
 4. Connect unmet jobs, gaps, reachable customers, team advantages, and implementation costs. Search volume, traffic, stars, downloads, and comments only describe their own signals—not revenue or willingness to pay.
 5. Prefer bottom-up sizing with explicit units, geography, date, assumptions, and low/base/high scenarios. Keep unknown baselines unknown. Separate a market's annual value from the team's reachable ARR.
 6. Recommend proceed, validate, pivot, stop, or inconclusive. Explain the conditions, counterarguments, missing evidence, and what would change the recommendation. Missing interviews or exact TAM alone do not justify withholding a directional judgment. A proceed recommendation requires a build plan: first customer, wedge, minimum scope, pricing hypothesis, acquisition route, milestones, and gates. Follow-up experiments are optional.
+
+## Depth before presentation
+
+For standard and deep reports, populate `analysis`: segment-specific buying triggers, incumbent advantages and switching costs, concrete acquisition paths, thesis/counterevidence pairs, and a conditional execution path. Use economics only when inputs can be observed or explicitly assumed; a null model with a decision-relevant explanation is better than invented market size.
+
+Before settling on a niche, search for competitors already serving that exact workflow. Revise the recommendation if they do. Separate category demand from the proposed product and this team’s ability to enter. Surface the strongest objection and an observable condition that reverses your conclusion. Source counts and diagrams are not substitutes for these inferences.
+
+The example includes a threshold model, not a revenue forecast: required customers are compared with support capacity, and prices/support load are varied. Choose a different model when the business requires it.
 
 ## Evidence rules
 
@@ -49,7 +57,7 @@ The primary artifact is a **chart-led HTML analytical report**, not an essay wit
 
 - Show the version, decision, and a short qualifier at the top.
 - Use a decision-reasoning flowchart, opportunity/constraints mind map, and sourced competitor matrix as primary analytical views. Add price/scenario charts only when compatible data exists.
-- Explain how the team should start with a delivery/gate flow when a build plan is justified.
+- Expose buyer switching paths, competitive structure, economic thresholds, distribution bottlenecks and counterevidence in the main views. Explain conditional execution with bounded scope and continuation/stop gates.
 - Give every chart a self-contained title, units where quantitative, source references, and assumptions. Connectors in qualitative diagrams do not imply causality, weights, or probabilities.
 - Use one-line annotations. Put complete prose, source ledgers, conflicts, and counterarguments in an expandable appendix. Screenshots and illustrations are supporting evidence, not substitutes for analytical diagrams.
 - Never fabricate scores, coordinate rankings, market sizes, or trends to fill a chart. Use a qualitative relationship diagram where numbers are unavailable.

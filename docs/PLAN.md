@@ -53,3 +53,8 @@ v0.3 makes analytical diagrams primary, adds a sourced comparison matrix and exp
 ## Next
 
 Complete real idea/existing-product tasks in each host and evaluate reasoning, counterevidence, visual clarity, and practical recommendations. Extend billing/cohort models only where actual cases require them. Consider a separate agent/MCP layer only for demonstrated needs such as batch research, durable state, or shared connectors.
+
+
+## Decision depth in v0.4.0
+
+The optional analysis object preserves old schema readability while making missing standard-report depth visible as a strict-check warning. Separate modules validate depth records, calculate planning thresholds and render comparative decision views. The public-source example tests an agency wedge against actual suppliers rather than inferring opportunity from a feature request. Price/support sensitivity and capacity bounds replace unsupported market-size dollars. Semantic review remains a researcher responsibility.

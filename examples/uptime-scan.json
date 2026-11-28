@@ -1,25 +1,25 @@
 {
   "schema_version": "1.0",
   "meta": {
-    "topic": "Website monitoring: build decision",
+    "topic": "Website monitoring: the economics of entry",
     "stage": "idea",
     "markets": [
       "Global English-speaking developer market (not country-segmented)"
     ],
-    "as_of": "2026-11-28",
+    "as_of": "2026-11-29",
     "language": "en",
     "status": "complete",
     "coverage": "live",
     "demo": true
   },
   "brief": {
-    "buyer": "Independent developers and leads of 2–10-person software teams (segment assumption).",
+    "buyer": "Solo developers, small SaaS teams and web agencies; buying roles differ by segment (analytical grouping).",
     "job": "Notice service failures and explain service status to customers.",
-    "decision_question": "Should a two-person team build another general monitoring product?",
+    "decision_question": "Can a two-person entrant win in generic monitoring, agency monitoring, or a narrow integration workflow?",
     "constraints": [
-      "Targeted public-source scan: no account registration, hands-on product tests, or private business data.",
-      "Four deliberately selected alternatives; one historical community discussion, not a market census.",
-      "Assume a two-person team without an established exclusive channel or technical advantage."
+      "Targeted public-source research; no logged-in product tests or private financial records.",
+      "Seven named products, two community threads from one ecosystem, and one vendor-published customer case; not a market census.",
+      "Assume two founders without an owned distribution channel. Economics use stated planning inputs, not observed operating results."
     ],
     "assumptions": [
       "The initial segment, team size, and possible workflow wedge are research assumptions."
@@ -43,7 +43,7 @@
       "url": "https://betterstack.com/pricing",
       "publisher": "Better Stack",
       "source_type": "official",
-      "accessed_at": "2026-11-28",
+      "accessed_at": "2026-11-29",
       "published_at": null,
       "note": "Official product description, not an independent usability or reliability test."
     },
@@ -53,7 +53,7 @@
       "url": "https://www.openstatus.dev/pricing",
       "publisher": "OpenStatus",
       "source_type": "official",
-      "accessed_at": "2026-11-28",
+      "accessed_at": "2026-11-29",
       "published_at": null,
       "note": "Official product description, not an independent usability or reliability test."
     },
@@ -63,7 +63,7 @@
       "url": "https://github.com/louislam/uptime-kuma",
       "publisher": "Uptime Kuma project",
       "source_type": "official",
-      "accessed_at": "2026-11-28",
+      "accessed_at": "2026-11-29",
       "published_at": null,
       "note": "Project documentation and installation approaches were inspected; no deployment was tested and stars are not treated as customers."
     },
@@ -73,9 +73,99 @@
       "url": "https://github.com/louislam/uptime-kuma/issues/128",
       "publisher": "Uptime Kuma community participants",
       "source_type": "customer",
-      "accessed_at": "2026-11-28",
+      "accessed_at": "2026-11-29",
       "published_at": "2021-07-30",
       "note": "Historical feature request and maintainer context. It supports expressed demand, not current feature absence or willingness to pay."
+    },
+    {
+      "id": "S6",
+      "title": "Oh Dear for web agencies",
+      "url": "https://ohdear.app/for/web-agencies",
+      "publisher": "Oh Dear",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": null,
+      "note": "Public page read; vendor statements do not establish realized buyer outcomes."
+    },
+    {
+      "id": "S7",
+      "title": "Oh Dear client reporting",
+      "url": "https://ohdear.app/features/client-reporting",
+      "publisher": "Oh Dear",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": null,
+      "note": "Public page read; vendor statements do not establish realized buyer outcomes."
+    },
+    {
+      "id": "S8",
+      "title": "UptimeRobot agency offering",
+      "url": "https://uptimerobot.com/agency/",
+      "publisher": "UptimeRobot",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": null,
+      "note": "Public page read; vendor statements do not establish realized buyer outcomes."
+    },
+    {
+      "id": "S9",
+      "title": "Instatus pricing",
+      "url": "https://instatus.com/pricing",
+      "publisher": "Instatus",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": null,
+      "note": "Feature text readable; dynamic paid price not extracted reliably."
+    },
+    {
+      "id": "S10",
+      "title": "Atlassian Statuspage pricing",
+      "url": "https://www.atlassian.com/software/statuspage/pricing",
+      "publisher": "Atlassian",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": null,
+      "note": "Public page read; vendor statements do not establish realized buyer outcomes."
+    },
+    {
+      "id": "S11",
+      "title": "Uptime Kuma remote executors #84",
+      "url": "https://github.com/louislam/uptime-kuma/issues/84",
+      "publisher": "Uptime Kuma community participants",
+      "source_type": "customer",
+      "accessed_at": "2026-11-29",
+      "published_at": "2021-07-19",
+      "note": "Self-selected historical request, same ecosystem as S5; reactions are not customer counts."
+    },
+    {
+      "id": "S12",
+      "title": "ClearMyInbox customer case",
+      "url": "https://betterstack.com/customers/clearmyinbox/",
+      "publisher": "Better Stack",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": "2026-08-10",
+      "note": "Named customer story selected and published by the vendor; not independent verification or proof of payment."
+    },
+    {
+      "id": "S13",
+      "title": "Better Stack incident: single-region false notifications",
+      "url": "https://status.betterstack.com/incident/1097882",
+      "publisher": "Better Stack",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": "2026-10-21",
+      "note": "One vendor-reported incident; not a comparative reliability statistic."
+    },
+    {
+      "id": "S14",
+      "title": "Oh Dear plan structure",
+      "url": "https://ohdear.app/pricing",
+      "publisher": "Oh Dear",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": null,
+      "note": "Per-site plan structure verified; configured numeric quote not retained."
     }
   ],
   "evidence": [
@@ -150,6 +240,132 @@
       "dimension": "competition",
       "period": "Page observed 2026-11-28",
       "limitations": "Public plan description, not hands-on testing; quotas differ from paid Starter."
+    },
+    {
+      "id": "E9",
+      "source_id": "S6",
+      "observation": "Agency offering includes restricted client access, site grouping and per-client routing.",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "2026-11-29",
+      "limitations": "Public description; usage quality, adoption and realized economic value were not tested."
+    },
+    {
+      "id": "E10",
+      "source_id": "S7",
+      "observation": "Monthly client reports support brand styling and selected recipients; a powered-by mark remains.",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "2026-11-29",
+      "limitations": "Public description; usage quality, adoption and realized economic value were not tested."
+    },
+    {
+      "id": "E11",
+      "source_id": "S8",
+      "observation": "Team advertises up to 100 branded status pages; Scale advertises unlimited pages.",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "2026-11-29",
+      "limitations": "Public description; usage quality, adoption and realized economic value were not tested."
+    },
+    {
+      "id": "E12",
+      "source_id": "S9",
+      "observation": "Starter lists 15 monitors and 5 team members; paid tiers add quotas, shorter checks and access controls.",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "2026-11-29",
+      "limitations": "Public description; usage quality, adoption and realized economic value were not tested."
+    },
+    {
+      "id": "E13",
+      "source_id": "S10",
+      "observation": "Public Hobby is USD 29/month; free includes 100 subscribers and 25 components. Higher tiers add audience and governance features.",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "2026-11-29",
+      "limitations": "Public description; usage quality, adoption and realized economic value were not tested."
+    },
+    {
+      "id": "E14",
+      "source_id": "S11",
+      "observation": "A user requests centrally aggregated checks from remote executors in different locations.",
+      "kind": "fact",
+      "dimension": "demand",
+      "period": "2021-07-19 request; accessed 2026-11-29",
+      "limitations": "A historical request from the same ecosystem as the permissions issue; no prevalence or budget estimate."
+    },
+    {
+      "id": "E15",
+      "source_id": "S12",
+      "observation": "A named founder describes an unnoticed API outage followed by monitoring adoption; other startups’ status pages influenced the choice.",
+      "kind": "fact",
+      "dimension": "demand",
+      "period": "Case updated 2026-08-10; accessed 2026-11-29",
+      "limitations": "Vendor-selected testimonial, not independent outcome or payment verification."
+    },
+    {
+      "id": "E16",
+      "source_id": "S13",
+      "observation": "The provider reported erroneous single-region downtime notifications and recommended multi-region monitoring after a network incident.",
+      "kind": "fact",
+      "dimension": "risks",
+      "period": "Incident 2026-10-21; accessed 2026-11-29",
+      "limitations": "One incident establishes an operational failure mode, not a vendor-wide error rate."
+    },
+    {
+      "id": "E17",
+      "source_id": "S5",
+      "observation": "A January 2026 maintainer note points to auth redesign and review/maintenance constraints.",
+      "kind": "fact",
+      "dimension": "risks",
+      "period": "Maintainer note 2026-01-13; accessed 2026-11-29",
+      "limitations": "Roadmap intent is not a delivered feature or a dependable implementation date."
+    },
+    {
+      "id": "E18",
+      "source_id": "S8",
+      "observation": "The agency FAQ distinguishes monitoring clients from reselling a monitoring platform under a partnership model.",
+      "kind": "fact",
+      "dimension": "risks",
+      "period": "2026-11-29",
+      "limitations": "Product positioning, not a legal interpretation or a confirmed integration agreement."
+    },
+    {
+      "id": "E19",
+      "source_id": "S2",
+      "observation": "Responder licenses show USD 34 and USD 29 monthly figures alongside billing toggles, with add-ons elsewhere on the page.",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "2026-11-29",
+      "limitations": "Cadence-dependent license display is not a configured all-in team quote."
+    },
+    {
+      "id": "E20",
+      "source_id": "S3",
+      "observation": "Paid plans list unlimited team members, private locations at higher tiers and separately priced white-label options.",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "2026-11-29",
+      "limitations": "Public description; usage quality, adoption and realized economic value were not tested."
+    },
+    {
+      "id": "E21",
+      "source_id": "S4",
+      "observation": "The current repository documents multiple status pages and domain mapping.",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "2026-11-29",
+      "limitations": "Public description; usage quality, adoption and realized economic value were not tested."
+    },
+    {
+      "id": "E22",
+      "source_id": "S14",
+      "observation": "Plans scale with monitored sites and include unlimited users; feature bundles target agency operations.",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "2026-11-29",
+      "limitations": "Public description; usage quality, adoption and realized economic value were not tested."
     }
   ],
   "claims": [
@@ -231,25 +447,163 @@
       "confidence": "low",
       "confidence_reason": "The targeted collection did not establish the required scale inputs.",
       "implication": "Keep market-size dollars unknown while still giving a conditional directional recommendation."
+    },
+    {
+      "id": "C8",
+      "text": "Agency permissions, branded pages and reporting already have named suppliers; an agency label alone is not a defensible wedge.",
+      "status": "supported",
+      "evidence_ids": [
+        "E9",
+        "E10",
+        "E11",
+        "E22"
+      ],
+      "confidence": "medium",
+      "confidence_reason": "Linked public observations support the bounded statement; the commercial implication is an analytical inference.",
+      "implication": "Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay."
+    },
+    {
+      "id": "C9",
+      "text": "A vendor-selected case supports a concrete adoption trigger: discovering an unnoticed failure. It does not establish willingness to switch or pay a new entrant.",
+      "status": "supported",
+      "evidence_ids": [
+        "E15"
+      ],
+      "confidence": "medium",
+      "confidence_reason": "Linked public observations support the bounded statement; the commercial implication is an analytical inference.",
+      "implication": "Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay."
+    },
+    {
+      "id": "C10",
+      "text": "Central aggregation and access control appear in public requests, but the sample is concentrated in one open-source ecosystem.",
+      "status": "supported",
+      "evidence_ids": [
+        "E5",
+        "E14"
+      ],
+      "confidence": "medium",
+      "confidence_reason": "Linked public observations support the bounded statement; the commercial implication is an analytical inference.",
+      "implication": "Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay."
+    },
+    {
+      "id": "C11",
+      "text": "Monitoring requires reliability operations, alert quality and auth maintenance; the operational commitment exceeds a dashboard MVP.",
+      "status": "supported",
+      "evidence_ids": [
+        "E16",
+        "E17"
+      ],
+      "confidence": "medium",
+      "confidence_reason": "Linked public observations support the bounded statement; the commercial implication is an analytical inference.",
+      "implication": "Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay."
+    },
+    {
+      "id": "C12",
+      "text": "Pricing units vary across sites, responder licenses and audience quotas; generic per-monitor comparison misses the buyer’s actual bill.",
+      "status": "supported",
+      "evidence_ids": [
+        "E13",
+        "E19",
+        "E22"
+      ],
+      "confidence": "medium",
+      "confidence_reason": "Linked public observations support the bounded statement; the commercial implication is an analytical inference.",
+      "implication": "Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay."
+    },
+    {
+      "id": "C13",
+      "text": "Public status pages can expose a vendor to prospects, while agency landing pages show incumbents already pursue that segment. Channel yield is unmeasured.",
+      "status": "supported",
+      "evidence_ids": [
+        "E15",
+        "E11",
+        "E9"
+      ],
+      "confidence": "medium",
+      "confidence_reason": "Linked public observations support the bounded statement; the commercial implication is an analytical inference.",
+      "implication": "Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay."
+    },
+    {
+      "id": "C14",
+      "text": "A read-only integration for teams already running several monitoring stacks is a possible narrower job, not a demonstrated market gap.",
+      "status": "hypothesis",
+      "evidence_ids": [
+        "E14",
+        "E9",
+        "E20",
+        "E21"
+      ],
+      "confidence": "low",
+      "confidence_reason": "Linked public observations support the bounded statement; the commercial implication is an analytical inference.",
+      "implication": "Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay."
+    },
+    {
+      "id": "C15",
+      "text": "An upstream feature or bundled provider can erase a thin add-on advantage; permissions alone should not anchor a new company.",
+      "status": "hypothesis",
+      "evidence_ids": [
+        "E17",
+        "E9",
+        "E20"
+      ],
+      "confidence": "low",
+      "confidence_reason": "Linked public observations support the bounded statement; the commercial implication is an analytical inference.",
+      "implication": "Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay."
+    },
+    {
+      "id": "C16",
+      "text": "For a two-person team without a distribution advantage, the public evidence favors stopping a generic clone and investigating only a bounded integration opportunity.",
+      "status": "hypothesis",
+      "evidence_ids": [
+        "E1",
+        "E4",
+        "E9",
+        "E11",
+        "E16"
+      ],
+      "confidence": "low",
+      "confidence_reason": "Linked public observations support the bounded statement; the commercial implication is an analytical inference.",
+      "implication": "Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay."
+    },
+    {
+      "id": "C17",
+      "text": "Instatus supplies a bundled alternative with free team access; adding a team feature alone does not establish differentiation.",
+      "status": "supported",
+      "evidence_ids": [
+        "E12"
+      ],
+      "confidence": "medium",
+      "confidence_reason": "Linked public observations support the bounded statement; the commercial implication is an analytical inference.",
+      "implication": "Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay."
     }
   ],
   "sections": {
     "demand": [
-      "C1"
+      "C1",
+      "C9",
+      "C10"
     ],
     "competition": [
-      "C2"
+      "C2",
+      "C8",
+      "C16",
+      "C17"
     ],
     "potential": [
       "C3",
-      "C7"
+      "C7",
+      "C12",
+      "C14"
     ],
     "distribution": [
-      "C4"
+      "C4",
+      "C13"
     ],
     "risks": [
       "C5",
-      "C6"
+      "C6",
+      "C11",
+      "C15"
     ]
   },
   "competitors": [
@@ -260,7 +614,9 @@
       "pricing": "Observed 2026-11-28: free USD 0; Solo annual comparison starts at USD 108/year. Dynamic configuration and taxes were not verified.",
       "evidence_ids": [
         "E1",
-        "E6"
+        "E6",
+        "E7",
+        "E11"
       ],
       "unknowns": [
         "Conflicting free SSL wording; no logged-in or reliability test."
@@ -270,9 +626,10 @@
       "name": "Better Stack",
       "relationship": "adjacent",
       "positioning": "Broader platform combining monitoring with incident management.",
-      "pricing": "Observed 2026-11-28: personal-project free tier USD 0/month; paid licenses and add-ons are not equivalent to a monitoring-only plan.",
+      "pricing": "Personal free tier; responder display USD 34/29 per license/month depending on cadence; monitoring/add-ons require a configured total.",
       "evidence_ids": [
-        "E2"
+        "E2",
+        "E19"
       ],
       "unknowns": [
         "Complete cost for a configured team was not calculated."
@@ -284,7 +641,8 @@
       "positioning": "Monitoring and status pages.",
       "pricing": "Observed 2026-11-28: Starter USD 30/month or USD 300/year. Taxes and add-on costs were not verified.",
       "evidence_ids": [
-        "E3"
+        "E3",
+        "E20"
       ],
       "unknowns": [
         "Alert quality, support response, and target-customer retention are unknown."
@@ -296,10 +654,49 @@
       "positioning": "Self-hosted open-source monitoring alternative.",
       "pricing": "Observed 2026-11-28: open-source software; infrastructure and maintenance cost is unknown, not zero total cost.",
       "evidence_ids": [
-        "E4"
+        "E4",
+        "E21"
       ],
       "unknowns": [
         "No deployment test; a historical feature request does not prove current feature absence."
+      ]
+    },
+    {
+      "name": "Oh Dear",
+      "relationship": "direct",
+      "positioning": "Agency operations: site health, client access and reporting.",
+      "pricing": "Per monitored-site tiers; numeric configured quote not established in this scan.",
+      "evidence_ids": [
+        "E9",
+        "E10",
+        "E22"
+      ],
+      "unknowns": [
+        "Native mixed-provider aggregation and implementation quality not verified."
+      ]
+    },
+    {
+      "name": "Instatus",
+      "relationship": "direct",
+      "positioning": "Bundled monitoring, status pages and on-call.",
+      "pricing": "Free Starter observed; dynamic paid base price not reliably extracted.",
+      "evidence_ids": [
+        "E12"
+      ],
+      "unknowns": [
+        "Do not use a search-title price as a verified quote."
+      ]
+    },
+    {
+      "name": "Atlassian Statuspage",
+      "relationship": "adjacent",
+      "positioning": "Incident communication and controlled audiences.",
+      "pricing": "Public Hobby USD 29/month, observed 2026-11-29; not an equivalent monitor bundle.",
+      "evidence_ids": [
+        "E13"
+      ],
+      "unknowns": [
+        "Subscriber migration and full configured cost not tested."
       ]
     }
   ],
@@ -307,20 +704,23 @@
   "build_plan": null,
   "decision": {
     "recommendation": "stop",
-    "rationale": "Do not build an undifferentiated general monitoring product under the two-person-team assumptions. Free SaaS, self-hosting, and tiered paid supply already exist, while no specific wedge or distribution advantage has been established. A shared-operations workflow merits separate assessment, not a build recommendation from this scan.",
+    "rationale": "Do not build the generic monitor under the stated two-person/no-channel assumptions. Free substitutes cover entry needs; incumbents also cover the obvious agency wedge. Consider a read-only mixed-stack workflow only if a specific unsatisfied job and economical delivery are established. The evidence supports conditional rejection, not the claim that this entire market is unattractive.",
     "claim_ids": [
-      "C1",
       "C2",
-      "C3",
-      "C4",
-      "C5"
+      "C8",
+      "C9",
+      "C11",
+      "C14",
+      "C16"
     ],
     "counterarguments": [
-      "An existing concentrated customer channel or specialized deployment need could change the segment-level case.",
-      "Published paid plans demonstrate commercial supply, not a new entrant’s achievable revenue."
+      "Observed adoption after an outage shows that new demand still occurs; competition does not make every entry irrational.",
+      "A team with an owned agency customer base or a valuable existing integration could have a different acquisition cost and recommendation.",
+      "A public feature page can overstate practical fit. A narrow workflow may remain underserved even when a feature is listed."
     ],
     "revisit_triggers": [
-      "Reassess if an underserved recurring job and an accessible buyer segment can be established."
+      "Public demos/docs reveal a repeated mixed-stack task with no adequate current workflow; otherwise abandon the proposed add-on.",
+      "Replace assumed economics with a scoped support/hosting estimate and a concrete qualified-account access route; recompute capacity and acquisition budget."
     ]
   },
   "experiments": [
@@ -340,11 +740,14 @@
     }
   ],
   "gaps": [
-    "Four selected alternatives are not a representative market sample.",
+    "Seven deliberately selected products are not a representative market sample.",
     "No interviews, paid experiments, campaigns, or hands-on product tests were performed.",
     "No qualified-account, conversion, retention, CAC, or delivery-cost baseline; no market-size dollars were fabricated.",
-    "One historical discussion is insufficient for current buyer-demand prevalence or independent counterevidence.",
-    "Prices are public-page observations, not guaranteed checkout totals; no original-page archive is included."
+    "Two discussions come from one ecosystem plus one vendor-selected customer story; independent demand coverage is still limited.",
+    "Prices are public-page observations, not guaranteed checkout totals; no original-page archive is included.",
+    "Coverage is still supply-heavy: two historical discussions share an ecosystem; one customer story is vendor-selected. Payment, retention, qualified-account counts and actual CAC remain unknown. The report can reject the scoped clone, but cannot certify a profitable alternative.",
+    "Oh Dear marketing retrospective returned HTTP 410 and was not used as evidence. UptimeRobot client-work article could not be re-extracted reliably; the readable agency FAQ supports only the limited partnership distinction.",
+    "Base-case prices retained from 2026-11-28 are dated references, not verified checkout offers on 2026-11-29. No search-volume/CPC/market-share dataset was obtained."
   ],
   "search_log": [
     {
@@ -370,11 +773,59 @@
       "channel": "public web search + page read",
       "outcome": "read",
       "note": "Read repository and issue #128; do not infer current feature absence."
+    },
+    {
+      "query": "site.ohdear.app agencies monitoring client sites reporting",
+      "channel": "public web search + opened source body",
+      "outcome": "read",
+      "note": "Found existing agency features; refutes an unoccupied agency wedge."
+    },
+    {
+      "query": "site.uptimerobot.com agency client monitoring multi user",
+      "channel": "public web search + opened source body",
+      "outcome": "read",
+      "note": "Read agency FAQ; differentiate brand pages from platform resale."
+    },
+    {
+      "query": "site.instatus.com pricing status page teammates",
+      "channel": "public web search + opened source body",
+      "outcome": "read",
+      "note": "Read feature limits; dynamic base price remains unknown."
+    },
+    {
+      "query": "Atlassian Statuspage pricing / Uptime Kuma remote executors #84",
+      "channel": "public web search + opened source body",
+      "outcome": "read",
+      "note": "Read official price page and original community request."
+    },
+    {
+      "query": "site.betterstack.com customers incident monitoring case study",
+      "channel": "public web search + opened source body",
+      "outcome": "read",
+      "note": "Read vendor-selected ClearMyInbox case; treat as reported adoption."
+    },
+    {
+      "query": "site.github.com uptime monitoring false positives status issue",
+      "channel": "public web search + opened source body",
+      "outcome": "read",
+      "note": "Followed discovery to official Better Stack incident; no comparative failure rate."
+    },
+    {
+      "query": "Oh Dear marketing retrospective URL",
+      "channel": "public web search + opened source body",
+      "outcome": "blocked",
+      "note": "HTTP 410; excluded from factual synthesis."
+    },
+    {
+      "query": "Oh Dear pricing / OpenStatus pricing / Better Stack pricing / Uptime Kuma repository",
+      "channel": "public web search + opened source body",
+      "outcome": "read",
+      "note": "Read current plan units and maintained project docs."
     }
   ],
   "visuals": {
-    "headline": "Is another monitoring product worth building?",
-    "summary": "Skip a generic monitoring clone for a two-person team without a unique channel or technical edge. Free SaaS and self-hosted alternatives already cover the basic job.",
+    "headline": "Demand is real. The entry case is weak.",
+    "summary": "Reject the generic clone; agency features are already supplied. Any narrower workflow must clear switching, distribution and support-cost hurdles.",
     "hero_image": null,
     "journey": [
       {
@@ -413,44 +864,43 @@
     "highlights": [
       {
         "dimension": "demand",
-        "title": "A concrete problem exists",
-        "caption": "One historical request; payment remains unknown.",
+        "title": "A real adoption trigger",
+        "caption": "An unnoticed outage prompted adoption; payment to a new entrant is unproven.",
         "claim_ids": [
-          "C1"
+          "C9"
         ]
       },
       {
         "dimension": "competition",
-        "title": "Free and self-hosted substitutes",
-        "caption": "Basic monitoring already has alternative paths.",
+        "title": "Agency wedge is occupied",
+        "caption": "Named vendors already cover client access, branding and reports.",
         "claim_ids": [
-          "C2"
+          "C8"
         ]
       },
       {
         "dimension": "potential",
-        "title": "Pricing is not customer access",
-        "caption": "Paid supply is visible; entrant scale is unknown.",
+        "title": "Economics before TAM",
+        "caption": "Required customers and support capacity can conflict; no defensible TAM baseline.",
         "claim_ids": [
-          "C3",
-          "C7"
+          "C7",
+          "C12"
         ]
       },
       {
         "dimension": "distribution",
-        "title": "No established channel edge",
-        "caption": "Community and integration routes remain hypotheses.",
+        "title": "Discovery is not acquisition",
+        "caption": "Public pages show a route; owned reach and conversion remain unknown.",
         "claim_ids": [
-          "C4"
+          "C13"
         ]
       },
       {
         "dimension": "risks",
-        "title": "Differentiation and switching cost",
-        "caption": "Low price may not persuade users to migrate.",
+        "title": "Operations are the product",
+        "caption": "False alerts and auth maintenance outlast the dashboard build.",
         "claim_ids": [
-          "C5",
-          "C6"
+          "C11"
         ]
       }
     ],
@@ -542,7 +992,7 @@
         "name": "UptimeRobot Solo",
         "amount": 9,
         "currency": "USD",
-        "unit": "month (annual billing)",
+        "unit": "month reference (billing cadence below)",
         "billing_note": "Solo: USD 108/year / 12 = USD 9/month; entry tier: 10 monitors.",
         "evidence_ids": [
           "E7"
@@ -552,41 +1002,53 @@
         "name": "OpenStatus Starter",
         "amount": 25,
         "currency": "USD",
-        "unit": "month (annual billing)",
+        "unit": "month reference (billing cadence below)",
         "billing_note": "Starter: USD 300/year / 12 = USD 25/month; quotas differ, so not equivalent value.",
         "evidence_ids": [
           "E3"
+        ]
+      },
+      {
+        "name": "Statuspage Hobby",
+        "amount": 29,
+        "currency": "USD",
+        "unit": "month reference (billing cadence below)",
+        "billing_note": "Statuspage: USD 29/month on public Hobby, observed 2026-11-29; communications product, not an equivalent monitoring bundle.",
+        "evidence_ids": [
+          "E13"
         ]
       }
     ],
     "comparison": {
       "columns": [
-        "Free entry",
-        "Annual paid reference",
-        "Self-hosted availability"
+        "Entry alternative",
+        "Team / client workflow",
+        "Charging basis"
       ],
       "rows": [
         {
           "name": "UptimeRobot",
           "cells": [
             {
-              "label": "50 monitors",
+              "label": "50 free monitors",
               "state": "observed",
               "evidence_ids": [
                 "E1"
               ]
             },
             {
-              "label": "Solo: USD 108/year",
+              "label": "Agency branded pages",
+              "state": "observed",
+              "evidence_ids": [
+                "E11"
+              ]
+            },
+            {
+              "label": "Monitors + tier",
               "state": "observed",
               "evidence_ids": [
                 "E7"
               ]
-            },
-            {
-              "label": "Unverified",
-              "state": "unknown",
-              "evidence_ids": []
             }
           ]
         },
@@ -594,21 +1056,25 @@
           "name": "Better Stack",
           "cells": [
             {
-              "label": "Personal: 10 monitors",
-              "state": "limited",
+              "label": "Personal free tier",
+              "state": "observed",
               "evidence_ids": [
                 "E2"
               ]
             },
             {
-              "label": "Full quote not collected",
-              "state": "unknown",
-              "evidence_ids": []
+              "label": "Responder workflow",
+              "state": "observed",
+              "evidence_ids": [
+                "E19"
+              ]
             },
             {
-              "label": "Unverified",
-              "state": "unknown",
-              "evidence_ids": []
+              "label": "License + add-ons",
+              "state": "observed",
+              "evidence_ids": [
+                "E19"
+              ]
             }
           ]
         },
@@ -623,16 +1089,19 @@
               ]
             },
             {
-              "label": "Starter: USD 300/year",
+              "label": "Unlimited paid members",
               "state": "observed",
               "evidence_ids": [
-                "E3"
+                "E20"
               ]
             },
             {
-              "label": "Unverified",
-              "state": "unknown",
-              "evidence_ids": []
+              "label": "Plan + options",
+              "state": "observed",
+              "evidence_ids": [
+                "E3",
+                "E20"
+              ]
             }
           ]
         },
@@ -640,26 +1109,372 @@
           "name": "Uptime Kuma",
           "cells": [
             {
-              "label": "Open source; operations extra",
-              "state": "limited",
+              "label": "Self-hosted",
+              "state": "observed",
               "evidence_ids": [
                 "E4"
               ]
             },
             {
-              "label": "Different billing basis",
-              "state": "unknown",
-              "evidence_ids": []
+              "label": "Multi-page / domains",
+              "state": "observed",
+              "evidence_ids": [
+                "E21"
+              ]
             },
             {
-              "label": "Documented deployment",
-              "state": "observed",
+              "label": "Operations cost extra",
+              "state": "limited",
               "evidence_ids": [
                 "E4"
               ]
             }
           ]
+        },
+        {
+          "name": "Oh Dear",
+          "cells": [
+            {
+              "label": "Configured quote needed",
+              "state": "unknown",
+              "evidence_ids": []
+            },
+            {
+              "label": "Client access + reports",
+              "state": "observed",
+              "evidence_ids": [
+                "E9",
+                "E10"
+              ]
+            },
+            {
+              "label": "Sites; no seat fee",
+              "state": "observed",
+              "evidence_ids": [
+                "E22"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Instatus",
+          "cells": [
+            {
+              "label": "15 free monitors",
+              "state": "observed",
+              "evidence_ids": [
+                "E12"
+              ]
+            },
+            {
+              "label": "5 Starter teammates",
+              "state": "observed",
+              "evidence_ids": [
+                "E12"
+              ]
+            },
+            {
+              "label": "Paid price unverified",
+              "state": "unknown",
+              "evidence_ids": []
+            }
+          ]
+        },
+        {
+          "name": "Atlassian Statuspage",
+          "cells": [
+            {
+              "label": "Free public page",
+              "state": "observed",
+              "evidence_ids": [
+                "E13"
+              ]
+            },
+            {
+              "label": "Audience / governance",
+              "state": "observed",
+              "evidence_ids": [
+                "E13"
+              ]
+            },
+            {
+              "label": "Page type + quotas",
+              "state": "observed",
+              "evidence_ids": [
+                "E13"
+              ]
+            }
+          ]
         }
+      ]
+    }
+  },
+  "analysis": {
+    "synthesis": "The decisive update: client permissions and branded reports are already supplied. A smaller segment only helps if its job, switching reason and acquisition route are different.",
+    "segments": [
+      {
+        "name": "Solo / hobby",
+        "buyer": "User = operator; budget unverified",
+        "trigger": "An incident is discovered too late",
+        "workaround": "Free SaaS or self-hosted checks",
+        "paid_switch": "Would need a costly unmet task beyond uptime alerts",
+        "verdict": "Do not enter with lower price: the cash-price floor is already zero.",
+        "claim_ids": [
+          "C2",
+          "C9"
+        ]
+      },
+      {
+        "name": "Small SaaS team",
+        "buyer": "Engineering lead; budget owner may differ",
+        "trigger": "Customer-facing outage; coordination overhead",
+        "workaround": "Monitor + incident platform + status page",
+        "paid_switch": "Fewer missed incidents or less work, enough to justify migration",
+        "verdict": "Feature parity is weak: trust, history and notification routing must also move.",
+        "claim_ids": [
+          "C9",
+          "C11",
+          "C12"
+        ]
+      },
+      {
+        "name": "Agency / managed clients",
+        "buyer": "Agency owner buys; staff and clients use",
+        "trigger": "Portfolio grows; access and reporting repeat",
+        "workaround": "Oh Dear and UptimeRobot agency workflows",
+        "paid_switch": "A distinct mixed-stack job, not ordinary branding or permissions",
+        "verdict": "Agency-only positioning is insufficient. A narrow integration remains a hypothesis.",
+        "claim_ids": [
+          "C8",
+          "C14"
+        ]
+      }
+    ],
+    "positions": [
+      {
+        "name": "UptimeRobot",
+        "wins_on": "Free entry plus agency upsell",
+        "switching_cost": "Monitors, alert routes and page URLs",
+        "entrant_response": "Price cuts alone lack a switching benefit",
+        "claim_ids": [
+          "C2",
+          "C8"
+        ]
+      },
+      {
+        "name": "Better Stack",
+        "wins_on": "Monitoring connected to incident response",
+        "switching_cost": "On-call rules and incident workflow",
+        "entrant_response": "Avoid replacing the full operational stack",
+        "claim_ids": [
+          "C11",
+          "C12"
+        ]
+      },
+      {
+        "name": "OpenStatus",
+        "wins_on": "Team collaboration and regional options",
+        "switching_cost": "Notification configuration and retained history",
+        "entrant_response": "“Team” or “private checks” alone is not novel",
+        "claim_ids": [
+          "C14",
+          "C15"
+        ]
+      },
+      {
+        "name": "Uptime Kuma",
+        "wins_on": "Self-hosted control; open-source entry",
+        "switching_cost": "Local data and maintenance preferences",
+        "entrant_response": "Aggregation demand does not prove SaaS demand",
+        "claim_ids": [
+          "C2",
+          "C10",
+          "C15"
+        ]
+      },
+      {
+        "name": "Oh Dear",
+        "wins_on": "Agency reports and client scoping bundled",
+        "switching_cost": "Client setup, historical reports and trust",
+        "entrant_response": "Directly challenges the obvious agency wedge",
+        "claim_ids": [
+          "C8"
+        ]
+      },
+      {
+        "name": "Instatus",
+        "wins_on": "Monitor / communication / on-call bundle",
+        "switching_cost": "Public page, subscribers and notification paths",
+        "entrant_response": "A lighter UI needs a specific workflow gain",
+        "claim_ids": [
+          "C17"
+        ]
+      },
+      {
+        "name": "Atlassian Statuspage",
+        "wins_on": "Audience controls and tiered governance",
+        "switching_cost": "Subscriber lists, custom domains and processes",
+        "entrant_response": "A status page is not just a page to clone",
+        "claim_ids": [
+          "C12"
+        ]
+      }
+    ],
+    "channels": [
+      {
+        "name": "High-intent search",
+        "entry": "Agency monitoring and client-reporting queries",
+        "incumbent_advantage": "Incumbents have dedicated segment pages",
+        "constraint": "Search volume, rankings and CPC not collected",
+        "next_move": "Investigate job-specific terms only; do not budget generic ads from absent CPC data",
+        "claim_ids": [
+          "C8",
+          "C13"
+        ]
+      },
+      {
+        "name": "Public pages / integrations",
+        "entry": "Vendor attribution and a task-specific adapter",
+        "incumbent_advantage": "Existing installed tools already appear to peers",
+        "constraint": "Visibility does not quantify conversion; integrations need stable interfaces",
+        "next_move": "Check the chosen connector and export format before assuming access to its users",
+        "claim_ids": [
+          "C13",
+          "C14"
+        ]
+      },
+      {
+        "name": "Existing agency relationships",
+        "entry": "A partner that already operates client sites",
+        "incumbent_advantage": "Service providers already have account trust",
+        "constraint": "This team has no stated partner or qualified account list",
+        "next_move": "Keep this route conditional; required contacts are a threshold, not a pipeline forecast",
+        "claim_ids": [
+          "C8",
+          "C13",
+          "C16"
+        ]
+      }
+    ],
+    "tests": [
+      {
+        "thesis": "“The category is too crowded to enter”",
+        "support": "Free and bundled substitutes reduce generic pricing power",
+        "counterevidence": "An observed customer still adopted after a costly unnoticed failure",
+        "resolution": "Reject this team’s generic clone, not all future entrants",
+        "reversal": "A documented owned channel or unmet high-value job changes the case",
+        "claim_ids": [
+          "C2",
+          "C9",
+          "C16"
+        ]
+      },
+      {
+        "thesis": "“Agency collaboration is the gap”",
+        "support": "Public requests show access and aggregation problems",
+        "counterevidence": "Named vendors already provide client scoping and reports",
+        "resolution": "Reject the broad agency wedge; investigate a specific mixed-stack task",
+        "reversal": "Read current docs and demos: continue only if the exact workflow remains unsolved",
+        "claim_ids": [
+          "C8",
+          "C10",
+          "C14"
+        ]
+      },
+      {
+        "thesis": "“Small scope means low operating cost”",
+        "support": "Reusing existing monitors avoids building a probe network",
+        "counterevidence": "Auth, stale data, false alerts and support still create ongoing work",
+        "resolution": "Start read-only with bounded connectors; no reliability promise without delivery evidence",
+        "reversal": "Recompute using scoped costs; halt if viable pricing exceeds buyer value or capacity",
+        "claim_ids": [
+          "C11",
+          "C14",
+          "C15"
+        ]
+      }
+    ],
+    "execution": [
+      {
+        "stage": "Resolve the exact job",
+        "deliverable": "Map one mixed-stack reporting task against native features, APIs and export workflows",
+        "effort": "2–3 person-days, estimate",
+        "dependency": "Current public docs and versioned examples; access not assumed",
+        "gate": "Stop if a native workflow already solves it; record remaining cost if it does not",
+        "claim_ids": [
+          "C8",
+          "C14"
+        ]
+      },
+      {
+        "stage": "Bound a read-only slice",
+        "deliverable": "Two authorized connectors → tenant mapping → stale-data flag → reviewable report export",
+        "effort": "8–12 person-days, estimate",
+        "dependency": "Stable documented interfaces; isolated credentials; no custom probes, SMS or SSO in this slice",
+        "gate": "No tenant leakage; source/time traceable; if credentials or APIs are unreliable, stop or narrow",
+        "claim_ids": [
+          "C11",
+          "C14",
+          "C15"
+        ]
+      },
+      {
+        "stage": "Apply the commercial gate",
+        "deliverable": "Replace support-cost assumptions; identify a concrete first-account route and acceptable price",
+        "effort": "2–3 person-days for costing, estimate",
+        "dependency": "No validated payment or retention yet; sales cycle excluded from effort estimate",
+        "gate": "No broader build until contribution, service capacity and buyer value fit; evidence may come from public material or optional pilots",
+        "claim_ids": [
+          "C7",
+          "C11",
+          "C12",
+          "C14"
+        ]
+      }
+    ],
+    "limits": "Coverage is still supply-heavy: two historical discussions share an ecosystem; one customer story is vendor-selected. Payment, retention, qualified-account counts and actual CAC remain unknown. The report can reject the scoped clone, but cannot certify a profitable alternative.",
+    "economics": {
+      "currency": "USD",
+      "paying_unit": "One paying organization",
+      "monthly_prices": [
+        9,
+        29,
+        79
+      ],
+      "base_price": 29,
+      "monthly_fixed_cost": 6000,
+      "variable_cost_per_account": 4,
+      "payment_fee_rate": 0.03,
+      "hourly_support_cost": 30,
+      "support_minutes": [
+        10,
+        30,
+        60
+      ],
+      "base_support_minutes": 10,
+      "monthly_support_hours": 40,
+      "onboarding_hours": 2,
+      "payback_months": 6,
+      "acquisition_rates": [
+        0.01,
+        0.03,
+        0.05
+      ],
+      "claim_ids": [
+        "C7",
+        "C11",
+        "C12"
+      ],
+      "assumptions": [
+        "All numbers here are analyst-selected planning inputs; the price ladder is not evidence of willingness to pay.",
+        "USD 6,000 monthly fixed budget covers non-support engineering and fixed operations; per-account support labor is excluded to avoid double-counting.",
+        "USD 4 variable service cost per account-month and 3% payment fee are placeholders, not vendor quotes. USD 30/hour values support and onboarding labor.",
+        "Support capacity is 40 hours/month; onboarding is 2 hours/new account. Six-month acquisition budget assumes full retention and collection for all six months."
+      ],
+      "limitations": [
+        "This is a contribution-based operating threshold, not net profit, a revenue forecast or a market-size estimate. No taxes, refunds, bad debt, churn, expansion or stepwise infrastructure growth are modeled.",
+        "Support capacity excludes onboarding time. Concurrent acquisition would reduce actual capacity; fixed engineering estimates need a scoped architecture.",
+        "Contact-to-paid rates of 1%, 3% and 5% are sensitivity assumptions, not measured conversion. Actual reachable accounts and CAC are unknown."
       ]
     }
   }

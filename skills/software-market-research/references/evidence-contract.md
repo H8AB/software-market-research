@@ -19,6 +19,7 @@ Use assets/research-template.json. String values follow the requested report lan
 - gaps: missing data, failed access, conflicts, and sampling limitations as strings.
 - search_log: query, channel, outcome (read/blocked/no_results/not_run), note.
 - visuals: optional object or null, as below. Older files remain supported.
+- analysis: optional object or null; required by the standard/deep research workflow. Complete reports without it remain structurally valid but receive a quick-scan warning, so strict validation flags the missing depth.
 
 ## Analytical visuals
 
@@ -63,3 +64,34 @@ Demonstrations and synthetic data stay demo: true. Never fabricate evidence to s
 
 The exporter produces report.html plus report-v<version>.<locale>.html. The page title, metadata, and visible badge all show the renderer version. A separately versioned filename is the recommended download/share link.
 
+
+## Decision-depth analysis
+
+`analysis` contains `synthesis` (the decision-changing insight), `limits` (material evidence limitations), five arrays below, and `economics` (object or null). Use concise, self-contained text. The researcher, not the validator, evaluates the reasoning.
+
+Every record in these arrays includes `claim_ids` (existing claim IDs). Link the evidence for factual premises; label the resulting commercial judgments as inferences in the linked claims and text.
+
+- `segments`: `name`, `buyer`, `trigger`, `workaround`, `paid_switch`, `verdict`.
+- `positions`: `name` (must match a competitor), `wins_on`, `switching_cost`, `entrant_response`.
+- `channels`: `name`, `entry`, `incumbent_advantage`, `constraint`, `next_move`.
+- `tests`: `thesis`, `support`, `counterevidence`, `resolution`, `reversal`. Counterevidence should challenge the thesis, not repeat a generic caution.
+- `execution`: `stage`, `deliverable`, `effort` (label estimates and exclusions), `dependency`, `gate`.
+
+`economics` is a planning-threshold model. All inputs are displayed as assumptions; observed inputs can be documented in `assumptions` with linked claims, but results are still conditional, not a forecast. For unsupported or inappropriate modeling use null and explain the decision-relevant cost uncertainty in `limits`.
+
+Fields:
+
+- `currency`: uppercase three-letter currency; `paying_unit`: explicit unit such as one paying organization.
+- `monthly_prices`: positive price sensitivity values; `base_price`: one of those values.
+- `monthly_fixed_cost`: nonnegative, same currency/month; exclude costs counted per account.
+- `variable_cost_per_account`: nonnegative currency/account/month, excluding support and payment fees below.
+- `payment_fee_rate`: 0 to less than 1; `hourly_support_cost`: nonnegative currency/hour.
+- `support_minutes`: positive minutes/account/month sensitivity values; `base_support_minutes`: one of those values.
+- `monthly_support_hours`: nonnegative hours/month available for recurring support.
+- `onboarding_hours`: nonnegative hours/new account, valued at the support hourly rate.
+- `payback_months`: positive fully-retained months used for a contribution spending ceiling, not observed payback.
+- `acquisition_rates`: values greater than 0 and at most 1, defined as qualified-contact-to-paid conversion assumptions.
+- `assumptions` and `limitations`: nonempty lists of strings, stating input provenance and omissions.
+- `claim_ids`: existing claims supporting the context; an empty list is allowed for an entirely assumed illustrative model.
+
+See market-sizing.md for arithmetic and interpretation. Non-positive contribution has no finite break-even; zero support capacity has no feasible price within that capacity. The exporter distinguishes these from zero required customers.

@@ -51,7 +51,7 @@ class ResearchTests(unittest.TestCase):
         self.assertTrue(research.validate(self.data).errors)
 
     def test_dates_follow_snapshot_boundary(self):
-        self.data['sources'][0]['accessed_at'] = '2026-11-29'
+        self.data['sources'][0]['accessed_at'] = '2026-11-30'
         self.assertTrue(research.validate(self.data).errors)
         self.data['sources'][0]['accessed_at'] = '2026-02-30'
         self.assertTrue(research.validate(self.data).errors)

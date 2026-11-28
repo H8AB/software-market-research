@@ -6,11 +6,11 @@ A portable Agent Skill for Codex, Claude Code / Claude, and WorkBuddy. It resear
 
 [中文](README.zh-CN.md) · [Install](docs/INSTALL.md) · [Design](docs/PLAN.md) · [Releases](https://github.com/H8AB/software-market-research/releases/latest)
 
-![Analytical report preview](examples/report-preview.png)
+![Decision economics: required accounts versus support capacity](examples/entry-economics.svg)
 
 ## Visual analysis, short annotations
 
-The primary report consists of a decision flowchart, an opportunity mind map, a sourced competitor matrix, and a published-price chart. A delivery roadmap appears when a build plan is justified. Screenshots and full prose are expandable supporting material.
+The primary report exposes buyer switching paths, competitive structure, unit-economics thresholds, acquisition bottlenecks and thesis/counterevidence pairs alongside decision flowcharts and evidence matrices. Short annotations explain the mechanism; screenshots and complete source ledgers stay expandable.
 
 Every report displays its version in the page title and header. The exporter creates both a convenience report.html and an explicitly versioned filename, so an older downloaded copy is easy to distinguish.
 
@@ -21,6 +21,12 @@ Every report displays its version in the page title and header. The exporter cre
 - Use numerical charts only when inputs exist. Do not fabricate market size, scores, or success probabilities.
 
 Interviews, private metrics, and paid databases are optional follow-ups, not prerequisites for delivering an analysis.
+
+## Analysis that changes the decision
+
+A standard report must explain why a buyer would switch, how incumbents already serve the proposed niche, what the team must earn and deliver, and what evidence would reverse the recommendation. It must distinguish category demand from this entrant’s prospects. See the [decision-depth guide](skills/software-market-research/references/decision-depth.md).
+
+Unknown market counts stay unknown. A planning model can still show whether required customers exceed support capacity, how price and workload affect break-even, and the acquisition budget left after onboarding. Assumptions, units and omitted costs are visible. Legacy reports without this analysis remain readable and receive a quick-scan warning.
 
 ## Quick start
 
@@ -57,7 +63,7 @@ python3 skills/software-market-research/scripts/research.py validate examples/up
 python3 skills/software-market-research/scripts/research.py render examples/uptime-scan.json --out runs/monitoring
 ~~~
 
-Open runs/monitoring/report-v0.3.0.en.html. The [public-source example](examples/uptime-scan.json) covers four monitoring alternatives. It recommends against an undifferentiated general monitoring product under the stated two-person-team assumptions. This is a targeted demonstration, not a full market census.
+Open runs/monitoring/report-v0.4.0.en.html. The [public-source example](examples/uptime-scan.json) compares seven monitoring alternatives across solo developers, small SaaS teams and agencies. It recommends against an undifferentiated general monitoring product under the stated two-person-team assumptions. The deeper sample also finds that the obvious agency wedge already has suppliers. A transparent assumed-cost model compares required customers with service capacity; it is not a revenue forecast. This is a targeted demonstration, not a full market census.
 
 For Chinese, render examples/uptime-scan.zh-CN.json into a different directory. The generated filename ends in .zh-CN.html.
 

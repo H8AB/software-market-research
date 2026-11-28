@@ -12,6 +12,6 @@ python3 tools/package_skill.py
 
 For report changes, render to a fresh output directory and inspect desktop and mobile. Verify charts, flow/mind-map connections, labels, source links, quantitative units, the version badge, and expandable details. Do not treat added decorative icons or screenshots as analytical coverage.
 
-For behavior changes, provide the request, raw sources, host/version/tools, observed result, and expected behavior. Passing structural tests is not a completed model evaluation.
+For behavior changes, provide the request, raw sources, host/version/tools, observed result, and expected behavior. Passing structural tests is not a completed model evaluation. For research-depth changes, check buyer switching, the closest incumbent response, economics/capacity, and a countercase capable of changing the recommendation.
 
 Share only material you may publish. Exclude credentials, personal customer data, private metrics, and complete copyrighted articles. Label synthetic data and demonstrations; preserve screenshot sources and dates. Third-party sources retain their rights.
