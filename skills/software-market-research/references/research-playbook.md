@@ -1,58 +1,54 @@
-# 调研方法
+# Research methods
 
-默认执行公开信息案头研究并给出结论和分析详情。私人数据、用户访谈和实验可以提高后续判断质量，但不是交付前置。不能因为没有精确市场规模或尚未访谈就自动输出 inconclusive；可基于竞争格局、任务证据、差异与获客条件给出有依据的方向性建议。
+Default to public-source desk research and a direct recommendation. Interviews, private analytics, and experiments may improve later decisions, but are not delivery prerequisites. Competition, customer jobs, differentiation, and distribution can support a conditional directional judgment even when exact market size is unavailable.
 
-## 分清两种任务
+## Two entry points
 
-新产品：先验证问题，比较现有行为，判断付费和触达，再提出最小产品。不要由功能清单倒推市场。
-已有产品：先理解当前定位、官网承诺、价格和版本，再分开看新增客户、留存、扩张收入。用户未提供内部指标时，不推测真实收入、CAC、LTV 或流失率。公开评价无法替代产品分析数据。
+For an idea, start from the problem, current behavior, buyer, and reachable customers before proposing features.
 
-## 采集顺序与查询
+For an existing product, inspect current positioning, pricing, versions, and documentation. Separate acquisition, retention, and expansion. Without authorized internal data, do not invent revenue, CAC, LTV, churn, or usage. Public reviews do not replace product analytics.
 
-先建立客群 × 任务 × 地区的查询表，保留实际执行记录。按信息价值调整，不必穷举。
+## Source plan
 
-1. 官网、定价、文档、更新日志：验证产品事实和口径。
-2. 用户论坛、GitHub issues、应用商店或评价平台、社区：找问题、替代行为、失败体验；记录样本偏差。
-3. 公开采购、招聘、行业统计、监管披露：观察预算、工作量和潜在账户数量。
-4. 搜索与流量工具：补充发现和触达信号。只有实际调用才报告数据；不要假装拥有 Semrush、Similarweb 等订阅数据。
-5. 用户授权的访谈、支持工单、产品指标：验证任务和商业结果；公开报告只保留脱敏汇总。
+Build queries around customer × job × geography and retain the queries actually executed. Adjust by information value:
 
-查询示例（替换为实际类别和语言）：
+1. Official sites, pricing, documentation, and changelogs establish product claims and units.
+2. Forums, GitHub issues, app stores, review platforms, and communities reveal problem language and workarounds; record selection bias.
+3. Public procurement, hiring, official statistics, and regulatory filings may reveal budgets, workload, and account baselines.
+4. Search/traffic tools support discovery and distribution signals. Report tool data only after actually accessing it.
+5. Authorized interviews, support tickets, and product metrics can test commercial outcomes; public outputs use de-identified summaries.
 
-- `"[job]" "spreadsheet" / "manual" / "workaround"`
-- `"[category]" pricing / alternatives / cancellation / migration`
-- `"[competitor]" "too expensive" / "missing" / "switch"`
-- `site:github.com [category] issues [pain]`
-- `[目标地区] [付费组织类型] 数量 统计 [数据年份]`
+Query patterns:
+- "[job]" "spreadsheet" / "manual" / "workaround"
+- "[category]" pricing / alternatives / cancellation / migration
+- "[competitor]" "too expensive" / "missing" / "switch"
+- site:github.com [category] issues [pain]
+- [region] [buyer organization type] official count [data year]
 
-每轮记录 query、channel、outcome、note；失败和零结果同样保留。不以查询数充当覆盖率。
-给每个关键需求至少寻找一种不利解释，例如低频、无需购买、现有套件已包含、采购权限不在使用者手中。
+Log query, channel, outcome, and note, including failures and zero results. Query count is not coverage. Seek an unfavorable explanation for each important demand claim: low frequency, no need to buy, bundled alternatives, or procurement outside the user's authority.
 
-## 需求
+## Demand
 
-写出可证伪陈述：哪类人在什么情境重复遇到什么损失，现有方式为什么不够，以及谁为改善结果付钱。
-把“有人感兴趣”“有人在使用”“有人愿付钱”“已付费”分成不同证据。点赞和下载量不能跨级。
-区分使用者、决策者、采购者；对 B2B 说明采购周期、集成与合规门槛，对 B2C 说明频率、替代品和分发成本。
+Form a falsifiable statement: who repeatedly experiences what loss, under which trigger, why current solutions fall short, and who pays.
 
-## 竞争
+Distinguish interest, usage, willingness to pay, and actual payment. Separate user, decision maker, and procurement owner. For B2B, consider procurement, integration, trust, and compliance. For B2C, consider frequency, substitutes, and distribution costs.
 
-选择逻辑先于采样量：覆盖一个头部、一种新路线、一个垂直切入、一个免费/开源方案以及手工替代，若该类确实存在。
-记录 relationship、目标客户、核心价值、价格口径、关键差异、信任和分发优势、切换门槛及 unknowns。
-“官网没有写”只能记未知；不登录付费版就不要断言实际体验。比较 AI 软件时补充推理成本、结果可靠性、数据处理方式与人工复核需求。
-若是开源项目，区分社区使用者和商业买家；stars、forks、提交频率仅说明各自的生态信号。
+## Competition
 
-## 渠道与落地
+Choose a representative spread of approaches before setting sample size: an established product, a newer approach, a vertical wedge, a free/open-source option, and manual work where applicable.
 
-说明具体获客路径：买家在哪里、采用何种查询或集成、竞争者为何能触达、团队有什么分发优势。
-将触达账户数、购买转化和交付容量作为可检验的限制。没有渠道证据时，渠道仍是假设。
-建议的 MVP 只保留一个客群、一个主要任务和一个结果指标。估计工程难度要注明架构、集成、运维和数据约束，不把想象中的开发天数写成事实。
+Record relationship, customer, value proposition, comparable pricing basis, limits, trust/distribution advantages, switching costs, and unknowns. No mention on a website means unknown, not unsupported. Do not claim hands-on experience without testing.
 
-## 决策
+For AI software, include inference costs, reliability, human review, and data handling when they matter. For open source, distinguish community users from commercial buyers; stars, forks, and activity describe ecosystem signals only.
 
-- proceed：有理由进入下一阶段验证或实现，写明仍需验证的条件。
-- validate：值得做更小、更便宜的需求或渠道实验。
-- pivot：更换客群、任务或商业路径，并说明触发证据。
-- stop：明确反证超过机会，列出重新考虑条件。
-- inconclusive：当前资料不足以支持方向判断。
+## Distribution and implementation
 
-不给“成功概率 87%”或来源不明的综合分。若用户要求评分，先给权重、证据依据和缺失值规则，标为辅助判断；不要将未知记作零分。
+Specify where the buyer can be reached, the queries or integrations involved, why incumbents can reach them, and the team's actual advantage. Treat unmeasured reach and conversion as hypotheses.
+
+Keep the minimum product focused on one initial customer, one job, and one outcome. Label engineering effort as an estimate with architecture, integrations, operations, and data constraints.
+
+## Recommendation
+
+Proceed means justified investment in the next stage; validate means a cheaper targeted test; pivot means changing the segment, job, or route; stop means the current case is unattractive under stated assumptions; inconclusive means evidence cannot support even a conditional direction.
+
+Do not invent success percentages or composite scores. If the user requests scoring, specify weights, evidence, missing-value handling, and its limited role. Unknown is not zero.

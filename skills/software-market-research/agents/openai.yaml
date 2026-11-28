@@ -1,4 +1,4 @@
 interface:
   display_name: "Software Market Research"
   short_description: "Evidence-based software market research for developer decisions"
-  default_prompt: "使用 $software-market-research 调研我描述的软件市场，分析需求、竞争和潜力，并提出下一步验证实验。"
+  default_prompt: "Use $software-market-research to research this software market and deliver a visual build-decision report with charts, a flowchart, and a mind map."

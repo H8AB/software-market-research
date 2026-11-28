@@ -8,7 +8,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills" / "software-market-research"
-VERSION = "0.2.0"
+VERSION = json.loads((SKILL / "assets" / "version.json").read_text(encoding="utf-8"))["version"]
 
 
 def build(out):
@@ -42,7 +42,7 @@ def build(out):
                     extra = "\n".join(key + ": " + json.dumps(value, ensure_ascii=False) for key, value in metadata.items())
                     references = sorted(set(re.findall(r"\((references/[^)]+)\)", body)))
                     content = "---\n" + header + "\n" + extra + "\n---\n" + body
-                    content += "\n## WorkBuddy 参考资料入口\n\n" + "\n".join("- @" + ref for ref in references) + "\n"
+                    content += "\n## WorkBuddy reference entry points\n\n" + "\n".join("- @" + ref for ref in references) + "\n"
                     data = content.encode("utf-8")
                 # Stable timestamps make release packages reproducible.
                 info = zipfile.ZipInfo("software-market-research/" + path.relative_to(SKILL).as_posix(), (2026, 1, 1, 0, 0, 0))

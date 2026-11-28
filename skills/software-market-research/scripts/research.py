@@ -212,7 +212,10 @@ def validate(data):
             if not c.array(s.get("assumptions"), p + ".assumptions", True):
                 c.error(p + ".assumptions", "input provenance or assumptions are required")
     visuals = data.get("visuals")
-    if visuals is not None and c.obj(visuals, "visuals", ("headline", "summary", "hero_image", "journey", "highlights", "competitor_cards", "pricing_points")):
+    visual_keys = ("headline", "summary", "hero_image", "journey", "highlights", "competitor_cards", "pricing_points")
+    if isinstance(visuals, dict) and "comparison" in visuals:
+        visual_keys += ("comparison",)
+    if visuals is not None and c.obj(visuals, "visuals", visual_keys):
         for key, limit in (("headline", 60), ("summary", 180)):
             c.text(visuals.get(key), "visuals." + key)
             if isinstance(visuals.get(key), str) and len(visuals[key]) > limit:
@@ -262,6 +265,27 @@ def validate(data):
                 asset = Path(image["path"])
                 if asset.is_absolute() or ".." in asset.parts or "\\" in image["path"] or re.match(r"^[A-Za-z]:", image["path"]):
                     c.error(path + ".path", "must stay relative to the research JSON directory")
+        comparison = visuals.get("comparison")
+        if comparison is not None and c.obj(comparison, "visuals.comparison", ("columns", "rows")):
+            columns = c.array(comparison.get("columns"), "visuals.comparison.columns", True)
+            if not 1 <= len(columns) <= 5:
+                c.error("visuals.comparison.columns", "use 1 to 5 concise evidence dimensions")
+            for i, row in enumerate(c.array(comparison.get("rows"), "visuals.comparison.rows")):
+                path = f"visuals.comparison.rows[{i}]"
+                if not c.obj(row, path, ("name", "cells")):
+                    continue
+                c.text(row.get("name"), path + ".name")
+                cells = c.array(row.get("cells"), path + ".cells")
+                if len(cells) != len(columns):
+                    c.error(path, "each row needs exactly one cell per column")
+                for j, cell in enumerate(cells):
+                    cp = path + f".cells[{j}]"
+                    if c.obj(cell, cp, ("label", "state", "evidence_ids")):
+                        c.text(cell.get("label"), cp + ".label")
+                        c.choice(cell.get("state"), cp + ".state", ("observed", "limited", "unknown"))
+                        ids = c.array(cell.get("evidence_ids"), cp + ".evidence_ids", True)
+                        if cell.get("state") != "unknown" and not ids:
+                            c.error(cp, "observed or limited cells require evidence")
     if c.errors:
         return c
 
@@ -318,6 +342,12 @@ def validate(data):
                 c.error(f"visuals.competitor_cards[{i}].image", "capture date is after research as_of")
         for i, point in enumerate(visuals["pricing_points"]):
             refs(point["evidence_ids"], "evidence", f"visuals.pricing_points[{i}]")
+        if visuals.get("comparison"):
+            for i, row in enumerate(visuals["comparison"]["rows"]):
+                if row["name"] not in competitor_names:
+                    c.error(f"visuals.comparison.rows[{i}]", "unknown competitor")
+                for j, cell in enumerate(row["cells"]):
+                    refs(cell["evidence_ids"], "evidence", f"visuals.comparison.rows[{i}].cells[{j}]")
     if plan is not None:
         refs(plan["claim_ids"], "claims", "build_plan")
     if decision["recommendation"] == "proceed" and plan is None:
@@ -421,7 +451,10 @@ class Report:
 
 def render(data, out, source_dir=None):
     out = Path(out)
-    names = ("report.md", "report.html", "evidence.csv")
+    from report_html import REPORT_VERSION
+    locale = "zh-CN" if data["meta"]["language"] == "zh" else "en"
+    versioned_html = f"report-v{REPORT_VERSION}.{locale}.html"
+    names = ("report.md", "report.html", "evidence.csv", versioned_html)
     if any((out / name).exists() for name in names):
         raise ValueError("Output files already exist; use a fresh --out directory")
     from report_html import load_media, decision_html
@@ -525,6 +558,7 @@ def render(data, out, source_dir=None):
     # Keep the primary HTML concise; the complete audit trail stays expandable.
     page = decision_html(data, "\n".join(r.html), checks.warnings, media)
     (out / "report.html").write_text(page, encoding="utf-8")
+    (out / versioned_html).write_text(page, encoding="utf-8")
     def cell(value):
         value = str(value)
         return "'" + value if value.lstrip().startswith(("=", "+", "-", "@")) or value.startswith(("\t", "\r", "\n")) else value
@@ -545,7 +579,7 @@ def main(argv=None):
     init.add_argument("--stage", choices=("idea", "existing"), default="idea")
     init.add_argument("--market", action="append", required=True)
     init.add_argument("--as-of", default=dt.date.today().isoformat(), help="Date in the user's timezone (YYYY-MM-DD)")
-    init.add_argument("--language", choices=("zh", "en"), default="zh")
+    init.add_argument("--language", choices=("zh", "en"), default="en")
     for command in ("validate", "render"):
         p = sub.add_parser(command)
         p.add_argument("file")

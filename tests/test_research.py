@@ -150,7 +150,7 @@ class ResearchTests(unittest.TestCase):
             page = (Path(directory) / 'report.html').read_text(encoding='utf-8')
             self.assertNotIn('<script>', page)
             self.assertNotIn('<img src=x', page)
-            self.assertIn('data:image/png;base64,', page)
+            self.assertTrue('data:image/jpeg;base64,' in page, 'Screenshots must be embedded offline')
             self.assertIn('&lt;script&gt;', page)
             self.assertIn('<svg role="img"', page)
             self.assertTrue('<details' in page, 'Full analysis must remain expandable')
@@ -223,7 +223,7 @@ class ResearchTests(unittest.TestCase):
             page = (Path(directory) / 'report.html').read_text(encoding='utf-8')
             parsed = Images()
             parsed.feed(page)
-            self.assertEqual(len(parsed.images), 5)
+            self.assertEqual(len(parsed.images), 4)
             self.assertEqual(parsed.scripts, 0)
             self.assertTrue(all(i.get('src', '').startswith('data:image/') and i.get('alt') for i in parsed.images))
             for card in self.data['visuals']['competitor_cards']:
@@ -250,12 +250,39 @@ class ResearchTests(unittest.TestCase):
         self.data['visuals']['pricing_points'][0]['evidence_ids'] = ['missing']
         self.assertTrue(research.validate(self.data).errors)
 
-    def test_old_research_gets_default_illustration(self):
+    def test_old_research_gets_analytical_diagrams(self):
         self.data.pop('visuals')
         with tempfile.TemporaryDirectory() as directory:
             research.render(self.data, directory)
             page = (Path(directory) / 'report.html').read_text(encoding='utf-8')
-            self.assertTrue('data:image/png;base64,' in page, 'Old files should still get an illustrated cover')
+            self.assertTrue('data-diagram="opportunity-mindmap"' in page, 'Old files should get a qualitative mind map')
+            self.assertTrue('data-diagram="decision-flow"' in page, 'Old files should get a reasoning flow')
+
+    def test_versioned_reports_expose_renderer_identity(self):
+        import report_html
+        with tempfile.TemporaryDirectory() as directory:
+            outputs = research.render(self.data, directory, ROOT / 'examples')
+            versioned = Path(directory) / ('report-v' + report_html.REPORT_VERSION + '.en.html')
+            self.assertTrue(versioned.exists())
+            self.assertIn(str(versioned), outputs)
+            page = versioned.read_text(encoding='utf-8')
+            self.assertTrue('content="' + report_html.REPORT_VERSION + '"' in page)
+            self.assertTrue('v' + report_html.REPORT_VERSION in page.split('</header>')[0])
+
+    def test_matrix_cells_require_evidence_and_column_alignment(self):
+        self.data['visuals']['comparison']['rows'][0]['cells'][0]['evidence_ids'] = []
+        self.assertTrue(research.validate(self.data).errors)
+        self.data['visuals']['comparison']['rows'][0]['cells'][0]['evidence_ids'] = ['E1']
+        self.data['visuals']['comparison']['rows'][0]['cells'].pop()
+        self.assertTrue(research.validate(self.data).errors)
+
+    def test_primary_report_contains_real_diagrams_before_screenshots(self):
+        with tempfile.TemporaryDirectory() as directory:
+            research.render(self.data, directory, ROOT / 'examples')
+            page = (Path(directory) / 'report.html').read_text(encoding='utf-8')
+            gallery = page.index('id="source-gallery"')
+            for diagram in ('decision-flow', 'opportunity-mindmap', 'competitor-matrix'):
+                self.assertLess(page.index('data-diagram="' + diagram + '"'), gallery)
 
     def test_package_handles_crlf_checkouts_reproducibly(self):
         with tempfile.TemporaryDirectory() as directory:

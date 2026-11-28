@@ -1,28 +1,28 @@
 {
   "schema_version": "1.0",
   "meta": {
-    "topic": "轻量网站监控与状态页：开发前快速扫描",
+    "topic": "Website monitoring: build decision",
     "stage": "idea",
     "markets": [
-      "全球英语开发者市场（未按国家细分）"
+      "Global English-speaking developer market (not country-segmented)"
     ],
     "as_of": "2026-11-28",
-    "language": "zh",
+    "language": "en",
     "status": "complete",
     "coverage": "live",
     "demo": true
   },
   "brief": {
-    "buyer": "独立开发者和 2–10 人软件团队的负责人（待访谈验证）",
-    "job": "在服务故障时及时获知，并向客户解释服务状态",
-    "decision_question": "是否开发另一个通用监控工具，还是先验证更细的工作流？",
+    "buyer": "Independent developers and leads of 2–10-person software teams (segment assumption).",
+    "job": "Notice service failures and explain service status to customers.",
+    "decision_question": "Should a two-person team build another general monitoring product?",
     "constraints": [
-      "快速扫描，只读取公开网页，不注册或试用产品，不访问私有经营数据。",
-      "4 个方案的定向样本，不是全市场排名；用户证据只读取 1 个公开讨论。",
-      "假设开发团队为两人，当前没有已确认的独有渠道或核心技术优势。"
+      "Targeted public-source scan: no account registration, hands-on product tests, or private business data.",
+      "Four deliberately selected alternatives; one historical community discussion, not a market census.",
+      "Assume a two-person team without an established exclusive channel or technical advantage."
     ],
     "assumptions": [
-      "目标客群、团队规模和拟议切入点都是本示例的研究假设。"
+      "The initial segment, team size, and possible workflow wedge are research assumptions."
     ],
     "product_url": null
   },
@@ -35,7 +35,7 @@
       "source_type": "official",
       "accessed_at": "2026-11-28",
       "published_at": null,
-      "note": "动态套餐和计费切换可能影响展示。同页部分功能口径存在冲突，未用结账页验证。"
+      "note": "Dynamic plan configuration and billing toggles may change display. Conflicting SSL descriptions remain unresolved; checkout was not verified."
     },
     {
       "id": "S2",
@@ -45,7 +45,7 @@
       "source_type": "official",
       "accessed_at": "2026-11-28",
       "published_at": null,
-      "note": "公开网页正文已读取；产品自述不代表独立体验评测。"
+      "note": "Official product description, not an independent usability or reliability test."
     },
     {
       "id": "S3",
@@ -55,7 +55,7 @@
       "source_type": "official",
       "accessed_at": "2026-11-28",
       "published_at": null,
-      "note": "公开网页正文已读取；产品自述不代表独立体验评测。"
+      "note": "Official product description, not an independent usability or reliability test."
     },
     {
       "id": "S4",
@@ -65,7 +65,7 @@
       "source_type": "official",
       "accessed_at": "2026-11-28",
       "published_at": null,
-      "note": "读取项目说明及部署方式；没有部署测试，不由 stars 推导客户数。"
+      "note": "Project documentation and installation approaches were inspected; no deployment was tested and stars are not treated as customers."
     },
     {
       "id": "S5",
@@ -75,89 +75,98 @@
       "source_type": "customer",
       "accessed_at": "2026-11-28",
       "published_at": "2021-07-30",
-      "note": "历史功能请求及置顶维护者说明；只证明存在需求表达，不证明当前版本缺失或付费意愿。"
+      "note": "Historical feature request and maintainer context. It supports expressed demand, not current feature absence or willingness to pay."
     }
   ],
   "evidence": [
     {
       "id": "E1",
       "source_id": "S1",
-      "observation": "免费套餐列有 50 个监控与 5 分钟间隔；付费 Solo 提供更短间隔。",
+      "observation": "The free plan lists 50 monitors and a five-minute interval; paid Solo offers a shorter interval.",
       "kind": "fact",
       "dimension": "competition",
-      "period": "网页观察日 2026-11-28",
-      "limitations": "以套餐页为准；不据此判断告警准确率。"
+      "period": "Page observed 2026-11-28",
+      "limitations": "Plan-page claims only; alert accuracy was not tested."
     },
     {
       "id": "E2",
       "source_id": "S2",
-      "observation": "个人项目免费档列出 10 个监控/心跳和 1 个状态页。",
+      "observation": "The personal-project free tier lists 10 monitors/heartbeats and one status page.",
       "kind": "fact",
       "dimension": "competition",
-      "period": "网页观察日 2026-11-28",
-      "limitations": "免费资格按厂商表述；不是使用或付费规模证据。"
+      "period": "Page observed 2026-11-28",
+      "limitations": "Vendor-defined free-tier eligibility is not evidence of customer or revenue scale."
     },
     {
       "id": "E3",
       "source_id": "S3",
-      "observation": "Starter 标价 USD 30/月；年付 USD 300/年，折合 25/月。",
+      "observation": "Starter lists USD 30/month or USD 300/year, equivalent to USD 25/month on annual billing.",
       "kind": "fact",
       "dimension": "competition",
-      "period": "网页观察日 2026-11-28",
-      "limitations": "两种计费方式分开记录；税费和额外功能费用未在结账页验证。"
+      "period": "Page observed 2026-11-28",
+      "limitations": "Billing cadences are separate; taxes, add-ons, and checkout totals were not verified."
     },
     {
       "id": "E4",
       "source_id": "S4",
-      "observation": "项目提供可自行部署的监控工具与 Docker 部署说明。",
+      "observation": "The open-source project documents a self-hosted monitoring tool and Docker deployment.",
       "kind": "fact",
       "dimension": "competition",
-      "period": "网页观察日 2026-11-28",
-      "limitations": "自托管仍需承担服务器、升级、备份与维护成本，未量化。"
+      "period": "Page observed 2026-11-28",
+      "limitations": "Self-hosting still entails infrastructure, upgrades, backups, and maintenance; total cost is unmeasured."
     },
     {
       "id": "E5",
       "source_id": "S5",
-      "observation": "请求者描述与朋友共管服务时，希望限制其他人的监控和通知修改权限。",
+      "observation": "A user co-hosting services with friends asked to restrict edits to other users’ monitors and notification settings.",
       "kind": "fact",
       "dimension": "demand",
-      "period": "2021-07-30 原始请求；2026-01-13 置顶维护说明；2026-11-28 访问",
-      "limitations": "这是 2021 年起的公开请求，有明显自选择偏差；不能推出当下目标客群占比或付费需求。"
+      "period": "Original request: 2021-07-30; pinned maintainer note: 2026-01-13; accessed: 2026-11-28",
+      "limitations": "A self-selected historical request does not establish current segment prevalence or willingness to pay."
     },
     {
       "id": "E6",
       "source_id": "S1",
-      "observation": "同页免费功能列表与后面的 SSL 付费说明出现口径差异。",
+      "observation": "The same pricing page contains conflicting descriptions of free SSL eligibility.",
       "kind": "fact",
       "dimension": "risks",
-      "period": "网页观察日 2026-11-28",
-      "limitations": "未对登录后功能和套餐配置做验证，应在采购或对比前再核实。"
+      "period": "Page observed 2026-11-28",
+      "limitations": "Current logged-in functionality and plan configuration were not tested."
     },
     {
       "id": "E7",
       "source_id": "S1",
-      "observation": "访问时套餐对比表列出 Solo 起价 USD 108/年；页面基础 Solo 档含 10 个监控。",
+      "observation": "The observed annual comparison lists Solo from USD 108/year; the entry Solo tier lists 10 monitors.",
       "kind": "fact",
       "dimension": "competition",
-      "period": "网页观察日 2026-11-28",
-      "limitations": "年付折算为 USD 9/月；与其他产品的配额不同，税费与结账总价未核实。"
+      "period": "Page observed 2026-11-28",
+      "limitations": "USD 108/12 = USD 9/month on annual billing. Other products have different quotas; checkout totals were not verified."
+    },
+    {
+      "id": "E8",
+      "source_id": "S3",
+      "observation": "The pricing FAQ lists a free Hobby plan with one monitor, one status page, and a minimum ten-minute interval.",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "Page observed 2026-11-28",
+      "limitations": "Public plan description, not hands-on testing; quotas differ from paid Starter."
     }
   ],
   "claims": [
     {
       "id": "C1",
-      "text": "共管服务时的权限协作至少存在公开需求表达；对所选小团队是否普遍、是否付费仍未知。",
+      "text": "Public material establishes at least one shared-service permission problem. Its prevalence and willingness to pay in the target segment remain unknown.",
       "status": "supported",
       "evidence_ids": [
         "E5"
       ],
       "confidence": "low",
-      "confidence_reason": "原始用户材料支持问题存在，但仅一条历史讨论，不能推广到整个客群。",
-      "implication": "若考虑窄切入点，应围绕共管任务继续公开资料研究；尚不据此建议建设权限产品。"
+      "confidence_reason": "One historical first-person request supports problem existence but not market-wide prevalence.",
+      "implication": "Study the narrower shared-operations job before proposing a permissions product."
     },
     {
       "id": "C2",
-      "text": "本次样本中既有免费 SaaS，也有自托管替代；仅以通用监控功能切入存在明显替代压力。",
+      "text": "The sample includes free SaaS and self-hosted alternatives, creating substitution pressure for a generic monitoring entrant.",
       "status": "supported",
       "evidence_ids": [
         "E1",
@@ -165,12 +174,12 @@
         "E4"
       ],
       "confidence": "medium",
-      "confidence_reason": "多家产品公开页面交叉显示替代路径；未测试体验、可靠性或市场份额。",
-      "implication": "先证明迁移理由和工作流差异。"
+      "confidence_reason": "Multiple official sources establish available approaches; experience, reliability, and market share were not tested.",
+      "implication": "Establish a specific switching reason and distribution advantage."
     },
     {
       "id": "C3",
-      "text": "公开套餐显示该类别可按检查频率、监控数量与团队能力分层收费；新进入者的收入潜力取决于细分差异和触达优势。",
+      "text": "Published plans show charging by monitoring frequency, quota, and team capabilities. An entrant’s revenue potential depends on a reachable segment and differentiation.",
       "status": "supported",
       "evidence_ids": [
         "E1",
@@ -178,21 +187,21 @@
         "E3"
       ],
       "confidence": "medium",
-      "confidence_reason": "多家公开定价支持商业供给结构；对新进入者潜力的判断是分析推断，不是收入事实。",
-      "implication": "不以现成套餐价格乘以任意行业人数；先判断自己能服务的具体细分。"
+      "confidence_reason": "Public prices support the supply structure; entrant potential is an analytical inference, not a revenue fact.",
+      "implication": "Do not multiply a listed price by an arbitrary industry population."
     },
     {
       "id": "C4",
-      "text": "开发者社区与模板集成可能是首批触达渠道。",
+      "text": "Developer communities and template integrations are possible initial channels.",
       "status": "hypothesis",
       "evidence_ids": [],
       "confidence": "low",
-      "confidence_reason": "尚未测量渠道规模、获客成本或转化率。",
-      "implication": "访谈与小规模分发实验后才估计可触达账户。"
+      "confidence_reason": "Reach, acquisition cost, and conversion were not measured.",
+      "implication": "Keep the route hypothetical until qualified customer access is established."
     },
     {
       "id": "C5",
-      "text": "以低价作为唯一差异可能不足以驱动迁移；自托管用户也可能优先选择自行维护。",
+      "text": "A lower price alone may not induce switching; self-hosting users may prefer control and self-maintenance.",
       "status": "hypothesis",
       "evidence_ids": [
         "E1",
@@ -200,28 +209,28 @@
         "E4"
       ],
       "confidence": "low",
-      "confidence_reason": "由免费及自托管替代推导的风险，未通过买家访谈证实。",
-      "implication": "实验必须询问切换成本、数据控制与预算。"
+      "confidence_reason": "This risk is inferred from free and self-hosted alternatives, not demonstrated buyer interviews.",
+      "implication": "Assess switching effort, data-control preferences, and buyer budget."
     },
     {
       "id": "C6",
-      "text": "动态套餐页存在内部口径冲突，本次不对 SSL 免费资格作确定判断。",
+      "text": "Conflicting SSL descriptions prevent a definite statement about free-plan eligibility.",
       "status": "supported",
       "evidence_ids": [
         "E6"
       ],
       "confidence": "medium",
-      "confidence_reason": "直接读取同一页面发现冲突；保留未知而未自行裁定。",
-      "implication": "比较关键功能前核实当前套餐。"
+      "confidence_reason": "The conflict was visible on the same page; it was retained rather than resolved by assumption.",
+      "implication": "Recheck decision-relevant plan details before procurement or equivalence claims."
     },
     {
       "id": "C7",
-      "text": "未获得合资格付费账户、转化和留存基数，无法可靠计算本细分的 TAM/SAM/SOM。",
+      "text": "Qualified paying-account, conversion, and retention baselines are unavailable, so credible segment TAM/SAM/SOM cannot be calculated.",
       "status": "unknown",
       "evidence_ids": [],
       "confidence": "low",
-      "confidence_reason": "本次采样未取得足够的规模输入。",
-      "implication": "规模金额保留未知，不妨碍基于竞争格局给出当前方向建议。"
+      "confidence_reason": "The targeted collection did not establish the required scale inputs.",
+      "implication": "Keep market-size dollars unknown while still giving a conditional directional recommendation."
     }
   ],
   "sections": {
@@ -247,50 +256,50 @@
     {
       "name": "UptimeRobot",
       "relationship": "direct",
-      "positioning": "通用外部可用性监控与状态页",
-      "pricing": "2026-11-28：免费 USD 0；Solo 同页年费对比为 USD 108/年。动态套餐可能变更，未核实税费。",
+      "positioning": "General external availability monitoring and status pages.",
+      "pricing": "Observed 2026-11-28: free USD 0; Solo annual comparison starts at USD 108/year. Dynamic configuration and taxes were not verified.",
       "evidence_ids": [
         "E1",
         "E6"
       ],
       "unknowns": [
-        "免费 SSL 的页面口径冲突待确认；未进行登录试用或可靠性测试。"
+        "Conflicting free SSL wording; no logged-in or reliability test."
       ]
     },
     {
       "name": "Better Stack",
       "relationship": "adjacent",
-      "positioning": "包含监控与事件处理的更广平台",
-      "pricing": "2026-11-28：个人项目免费档 USD 0/月；付费许可和附加项不与纯监控套餐直接等价。",
+      "positioning": "Broader platform combining monitoring with incident management.",
+      "pricing": "Observed 2026-11-28: personal-project free tier USD 0/month; paid licenses and add-ons are not equivalent to a monitoring-only plan.",
       "evidence_ids": [
         "E2"
       ],
       "unknowns": [
-        "未计算特定团队配置的完整成本。"
+        "Complete cost for a configured team was not calculated."
       ]
     },
     {
       "name": "OpenStatus",
       "relationship": "direct",
-      "positioning": "监控与状态页",
-      "pricing": "2026-11-28：Starter USD 30/月（月付）或 USD 300/年（年付）。不含未核实税费和附加费用。",
+      "positioning": "Monitoring and status pages.",
+      "pricing": "Observed 2026-11-28: Starter USD 30/month or USD 300/year. Taxes and add-on costs were not verified.",
       "evidence_ids": [
         "E3"
       ],
       "unknowns": [
-        "实际告警质量、支持响应和目标客户留存未知。"
+        "Alert quality, support response, and target-customer retention are unknown."
       ]
     },
     {
       "name": "Uptime Kuma",
       "relationship": "substitute",
-      "positioning": "自行部署的开源监控替代方案",
-      "pricing": "2026-11-28：开源软件；自有基础设施和运维总成本未知，不能视为零总成本。",
+      "positioning": "Self-hosted open-source monitoring alternative.",
+      "pricing": "Observed 2026-11-28: open-source software; infrastructure and maintenance cost is unknown, not zero total cost.",
       "evidence_ids": [
         "E4"
       ],
       "unknowns": [
-        "没有部署；历史功能请求不能证明当前版本缺少该功能。"
+        "No deployment test; a historical feature request does not prove current feature absence."
       ]
     }
   ],
@@ -298,7 +307,7 @@
   "build_plan": null,
   "decision": {
     "recommendation": "stop",
-    "rationale": "不建议两人团队再做同质化的通用监控产品。公开样本已显示免费 SaaS、自托管替代和分层付费套餐，当前方案尚未形成可解释的差异或获客优势。共管工作流可以另作更窄的方向研究，但本次不据此建议开发。",
+    "rationale": "Do not build an undifferentiated general monitoring product under the two-person-team assumptions. Free SaaS, self-hosting, and tiered paid supply already exist, while no specific wedge or distribution advantage has been established. A shared-operations workflow merits separate assessment, not a build recommendation from this scan.",
     "claim_ids": [
       "C1",
       "C2",
@@ -307,20 +316,20 @@
       "C5"
     ],
     "counterarguments": [
-      "如果团队已有集中客户渠道或特殊部署需求，通用市场的替代压力未必决定该细分不可做。",
-      "现有付费套餐说明存在商业供给，但不能直接推算新进入者收入。"
+      "An existing concentrated customer channel or specialized deployment need could change the segment-level case.",
+      "Published paid plans demonstrate commercial supply, not a new entrant’s achievable revenue."
     ],
     "revisit_triggers": [
-      "当发现现有方案反复不能解决的具体工作流，且能接触对应买家时，重新评估窄切入点。"
+      "Reassess if an underserved recurring job and an accessible buyer segment can be established."
     ]
   },
   "experiments": [
     {
-      "hypothesis": "若仍想探索，可另行验证小团队的共管事故流程是否值得成为独立产品。",
-      "method": "计划招募 8 个近 3 个月处理过事故的小团队，基于最近一次事故做问题访谈；不先演示功能诱导。尚未执行或联系任何人。",
-      "metric": "有具体损失的访谈数，以及同意参加有明确标价试点的团队数",
-      "pass_threshold": "探索性阈值：至少 4/8 描述相同重复损失，且至少 2 个同意进入标价试点；只是继续验证的门槛，不是市场规模统计。",
-      "fail_action": "若主要需求已被现有方案解决或无人接受试点价格，停止当前切入点并复核客群。",
+      "hypothesis": "Optional follow-up: a shared-incident workflow could justify a narrower product.",
+      "method": "If exploring further, recruit eight teams with a recent incident and review the actual workflow. No interviews or outreach have been performed.",
+      "metric": "Repeated concrete losses and teams accepting a clearly priced pilot.",
+      "pass_threshold": "Exploratory only: at least 4/8 describe the same repeated loss and at least two accept a priced pilot; not a statistical market estimate.",
+      "fail_action": "Stop or change the segment if existing solutions suffice or no buyer accepts the pilot price.",
       "cost_days": 3,
       "claim_ids": [
         "C1",
@@ -331,70 +340,70 @@
     }
   ],
   "gaps": [
-    "本示例为快速扫描，4 个方案并非全市场抽样。",
-    "没有执行用户访谈、付费试验、渠道投放或产品试用。",
-    "没有目标付费账户规模、转化、留存、CAC 与团队交付成本，本次未做金额估算。",
-    "只读取一个历史社区讨论，缺少当前买家的独立需求和反证样本。",
-    "价格仅为访问时网页快照，不保证结账总价；未保留网页原文镜像。"
+    "Four selected alternatives are not a representative market sample.",
+    "No interviews, paid experiments, campaigns, or hands-on product tests were performed.",
+    "No qualified-account, conversion, retention, CAC, or delivery-cost baseline; no market-size dollars were fabricated.",
+    "One historical discussion is insufficient for current buyer-demand prevalence or independent counterevidence.",
+    "Prices are public-page observations, not guaranteed checkout totals; no original-page archive is included."
   ],
   "search_log": [
     {
       "query": "site:uptimerobot.com pricing",
       "channel": "public web search + page read",
       "outcome": "read",
-      "note": "打开套餐正文并检查免费和付费条目。"
+      "note": "Read plan details and inspect free/paid terms."
     },
     {
       "query": "site:betterstack.com uptime pricing",
       "channel": "public web search + page read",
       "outcome": "read",
-      "note": "打开定价正文。"
+      "note": "Read official pricing."
     },
     {
       "query": "site:openstatus.dev pricing",
       "channel": "public web search + page read",
       "outcome": "read",
-      "note": "打开定价正文并区分月付与年付。"
+      "note": "Read monthly and annual pricing separately."
     },
     {
       "query": "site:github.com louislam uptime-kuma issues multi user support",
       "channel": "public web search + page read",
       "outcome": "read",
-      "note": "打开项目说明与 issue #128；不由 issue 状态断言当前功能。"
+      "note": "Read repository and issue #128; do not infer current feature absence."
     }
   ],
   "visuals": {
-    "headline": "轻量监控软件，还值得做吗？",
-    "summary": "对没有独特渠道或技术优势的两人团队：免费服务与自托管替代已覆盖基础需求，当前不建议再做通用监控。",
+    "headline": "Is another monitoring product worth building?",
+    "summary": "Skip a generic monitoring clone for a two-person team without a unique channel or technical edge. Free SaaS and self-hosted alternatives already cover the basic job.",
     "hero_image": null,
     "journey": [
       {
-        "title": "多人共管服务",
-        "caption": "共同维护，操作需协同",
+        "title": "Shared operations",
+        "caption": "People maintain services together",
         "icon": "team",
         "claim_ids": [
           "C1"
         ]
       },
       {
-        "title": "添加监控",
-        "caption": "每个人管理自己的监控",
+        "title": "Add monitors",
+        "caption": "Each person manages their monitors",
         "icon": "monitor",
         "claim_ids": [
           "C1"
         ]
       },
       {
-        "title": "触发通知",
-        "caption": "通知设置不希望被误改",
+        "title": "Notify the team",
+        "caption": "Notification settings should stay safe",
         "icon": "bell",
         "claim_ids": [
           "C1"
         ]
       },
       {
-        "title": "明确权限",
-        "caption": "谁能修改什么，是需求点",
+        "title": "Bound permissions",
+        "caption": "Who may change which resources?",
         "icon": "lock",
         "claim_ids": [
           "C1"
@@ -404,24 +413,24 @@
     "highlights": [
       {
         "dimension": "demand",
-        "title": "有具体问题表达",
-        "caption": "历史权限请求；付费意愿仍未知",
+        "title": "A concrete problem exists",
+        "caption": "One historical request; payment remains unknown.",
         "claim_ids": [
           "C1"
         ]
       },
       {
         "dimension": "competition",
-        "title": "免费 + 自托管",
-        "caption": "基础监控已有成熟替代路径",
+        "title": "Free and self-hosted substitutes",
+        "caption": "Basic monitoring already has alternative paths.",
         "claim_ids": [
           "C2"
         ]
       },
       {
         "dimension": "potential",
-        "title": "能分层收费 ≠ 能获客",
-        "caption": "看得到套餐；新进入者规模未知",
+        "title": "Pricing is not customer access",
+        "caption": "Paid supply is visible; entrant scale is unknown.",
         "claim_ids": [
           "C3",
           "C7"
@@ -429,16 +438,16 @@
       },
       {
         "dimension": "distribution",
-        "title": "渠道优势未建立",
-        "caption": "社区与集成路线目前只是推断",
+        "title": "No established channel edge",
+        "caption": "Community and integration routes remain hypotheses.",
         "claim_ids": [
           "C4"
         ]
       },
       {
         "dimension": "risks",
-        "title": "差异与迁移成本",
-        "caption": "低价未必足以让用户换工具",
+        "title": "Differentiation and switching cost",
+        "caption": "Low price may not persuade users to migrate.",
         "claim_ids": [
           "C5",
           "C6"
@@ -450,17 +459,17 @@
         "name": "UptimeRobot",
         "image": {
           "path": "visual-assets/uptimerobot.jpg",
-          "alt": "UptimeRobot 官网首页，展示免费监控主张和产品界面预览",
+          "alt": "UptimeRobot public homepage with monitoring claims and product preview.",
           "kind": "screenshot",
-          "caption": "官网公开页面截图 · 未登录实测",
+          "caption": "Public-page screenshot / not hands-on testing",
           "source_url": "https://uptimerobot.com/",
           "captured_at": "2026-11-28"
         },
-        "badge": "直接竞品",
-        "price_label": "免费入口 / Solo 年付 $108",
+        "badge": "Direct competitor",
+        "price_label": "Free entry / Solo USD 108/year",
         "features": [
-          "50 个免费监控",
-          "免费档 5 分钟间隔"
+          "50 free monitors",
+          "Free: 5-minute interval"
         ],
         "evidence_ids": [
           "E1",
@@ -471,17 +480,17 @@
         "name": "Better Stack",
         "image": {
           "path": "visual-assets/betterstack.jpg",
-          "alt": "Better Stack 可用性监控公开介绍页面",
+          "alt": "Better Stack public uptime-monitoring page.",
           "kind": "screenshot",
-          "caption": "官网公开页面截图 · 未登录实测",
+          "caption": "Public-page screenshot / not hands-on testing",
           "source_url": "https://betterstack.com/uptime/",
           "captured_at": "2026-11-28"
         },
-        "badge": "相邻平台",
-        "price_label": "个人项目免费档 $0",
+        "badge": "Adjacent platform",
+        "price_label": "Personal-project free tier: USD 0",
         "features": [
-          "10 个监控 / 心跳",
-          "1 个状态页"
+          "10 monitors / heartbeats",
+          "One status page"
         ],
         "evidence_ids": [
           "E2"
@@ -491,17 +500,17 @@
         "name": "OpenStatus",
         "image": {
           "path": "visual-assets/openstatus.jpg",
-          "alt": "OpenStatus 官网展示状态页和事故响应的公开示例",
+          "alt": "OpenStatus public status-page and incident-response example.",
           "kind": "screenshot",
-          "caption": "官网公开页面截图 · 未登录实测",
+          "caption": "Public-page screenshot / not hands-on testing",
           "source_url": "https://www.openstatus.dev/",
           "captured_at": "2026-11-28"
         },
-        "badge": "直接竞品",
-        "price_label": "Starter $30/月 或 $300/年",
+        "badge": "Direct competitor",
+        "price_label": "Starter USD 30/month or 300/year",
         "features": [
-          "年付折算 $25/月",
-          "配额与其他套餐不同"
+          "Annual equivalent: USD 25/month",
+          "Quotas differ across products"
         ],
         "evidence_ids": [
           "E3"
@@ -511,17 +520,17 @@
         "name": "Uptime Kuma",
         "image": {
           "path": "visual-assets/uptime-kuma.jpg",
-          "alt": "Uptime Kuma 官网，包含项目标识和自托管入口",
+          "alt": "Uptime Kuma public project website.",
           "kind": "screenshot",
-          "caption": "官网公开页面截图 · 未登录实测",
+          "caption": "Public-page screenshot / not hands-on testing",
           "source_url": "https://uptime.kuma.pet/",
           "captured_at": "2026-11-28"
         },
-        "badge": "自托管替代",
-        "price_label": "开源软件 / 运维成本另计",
+        "badge": "Self-hosted substitute",
+        "price_label": "Open source / operations cost extra",
         "features": [
-          "自行部署",
-          "维护和基础设施成本未知"
+          "Self-managed deployment",
+          "Infrastructure cost unknown"
         ],
         "evidence_ids": [
           "E4"
@@ -533,8 +542,8 @@
         "name": "UptimeRobot Solo",
         "amount": 9,
         "currency": "USD",
-        "unit": "月（年付折算）",
-        "billing_note": "Solo：$108/年 ÷ 12 = $9/月；基础档 10 个监控。",
+        "unit": "month (annual billing)",
+        "billing_note": "Solo: USD 108/year / 12 = USD 9/month; entry tier: 10 monitors.",
         "evidence_ids": [
           "E7"
         ]
@@ -543,12 +552,115 @@
         "name": "OpenStatus Starter",
         "amount": 25,
         "currency": "USD",
-        "unit": "月（年付折算）",
-        "billing_note": "Starter：$300/年 ÷ 12 = $25/月；配额不同，不能等价比价。",
+        "unit": "month (annual billing)",
+        "billing_note": "Starter: USD 300/year / 12 = USD 25/month; quotas differ, so not equivalent value.",
         "evidence_ids": [
           "E3"
         ]
       }
-    ]
+    ],
+    "comparison": {
+      "columns": [
+        "Free entry",
+        "Annual paid reference",
+        "Self-hosted availability"
+      ],
+      "rows": [
+        {
+          "name": "UptimeRobot",
+          "cells": [
+            {
+              "label": "50 monitors",
+              "state": "observed",
+              "evidence_ids": [
+                "E1"
+              ]
+            },
+            {
+              "label": "Solo: USD 108/year",
+              "state": "observed",
+              "evidence_ids": [
+                "E7"
+              ]
+            },
+            {
+              "label": "Unverified",
+              "state": "unknown",
+              "evidence_ids": []
+            }
+          ]
+        },
+        {
+          "name": "Better Stack",
+          "cells": [
+            {
+              "label": "Personal: 10 monitors",
+              "state": "limited",
+              "evidence_ids": [
+                "E2"
+              ]
+            },
+            {
+              "label": "Full quote not collected",
+              "state": "unknown",
+              "evidence_ids": []
+            },
+            {
+              "label": "Unverified",
+              "state": "unknown",
+              "evidence_ids": []
+            }
+          ]
+        },
+        {
+          "name": "OpenStatus",
+          "cells": [
+            {
+              "label": "Hobby: 1 monitor",
+              "state": "observed",
+              "evidence_ids": [
+                "E8"
+              ]
+            },
+            {
+              "label": "Starter: USD 300/year",
+              "state": "observed",
+              "evidence_ids": [
+                "E3"
+              ]
+            },
+            {
+              "label": "Unverified",
+              "state": "unknown",
+              "evidence_ids": []
+            }
+          ]
+        },
+        {
+          "name": "Uptime Kuma",
+          "cells": [
+            {
+              "label": "Open source; operations extra",
+              "state": "limited",
+              "evidence_ids": [
+                "E4"
+              ]
+            },
+            {
+              "label": "Different billing basis",
+              "state": "unknown",
+              "evidence_ids": []
+            },
+            {
+              "label": "Documented deployment",
+              "state": "observed",
+              "evidence_ids": [
+                "E4"
+              ]
+            }
+          ]
+        }
+      ]
+    }
   }
 }

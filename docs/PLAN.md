@@ -1,68 +1,55 @@
-# 产品设计与实施路线
+# Product design and roadmap
 
-## 产品定位
+## Decision and audience
 
-为独立开发者和软件团队提供“投入前的开发决策”。核心问题是值不值得做，以及有条件值得时怎么做。已有软件用于扩展、重新定位或进入新市场；构想阶段用于验证问题、买家、差异与触达路径。
+Help software developers decide whether to invest in an idea or an existing product's market move, and how to start when the case is worthwhile. Public information is the default. Interviews, private analytics, and experiments are optional follow-ups.
 
-核心交付为简洁、图文结合的 HTML 分析报告，辅以可追溯数据。报告首先给结论，再解释需求、竞争、潜力，最后给下一步行动。详细资料进入可展开附录。
+The primary artifact is a chart-led HTML decision report with short annotations and an expandable evidence appendix. The project is English-first; report language follows the user.
 
-默认直接基于公开信息完成分析并给开发建议；不要求用户先访谈、提供内部数据或做实验才得到报告。区分可核实事实、分析推断与商业假设。公开信息足以支持方向判断时直接给建议，证据的边界写进分析详情。
+## Architecture
 
-## 为什么第一版采用 Skill
-
-联网搜索、浏览、读取资料和推理已由宿主提供。把方法封装为 Agent Skills，可以在多个宿主复用，不要求用户再部署独立代理服务或绑定额外模型。
-
-```mermaid
+~~~mermaid
 flowchart LR
-    U[用户：类别 / 产品 / 资源 / 决策] --> H[Codex / Claude / WorkBuddy]
-    H --> S[通用市场调研 Skill]
-    S --> R[宿主搜索、浏览与授权资料]
-    R --> E[来源 → 证据 → 结论]
-    E --> D[是否投入 + 执行与验证路线]
-    D --> J[research.json]
-    J --> V[本地结构检查与情景计算]
-    V --> O[简洁 HTML + 图表 + 证据附录]
-```
+    U[Product / segment / resources / decision] --> H[Codex / Claude / WorkBuddy]
+    H --> S[Canonical Agent Skill]
+    S --> R[Host research tools]
+    R --> E[Sources to evidence to claims]
+    E --> J[research.json]
+    J --> V[Local validation and arithmetic]
+    V --> O[Flowchart / mind map / matrix / charts]
+    O --> A[Versioned HTML with evidence appendix]
+~~~
 
-运行顺序：明确边界 → 问题与买家取证 → 替代方案取证 → 量化或保留未知 → 值不值得做 → 最小行动与验收。
+No separate model service, built-in crawler, auto-outreach, paid-data requirement, or implicit account automation is included.
 
-## 报告结构
+## Report information architecture
 
-1. 结论：建议类型、一段理由、目标客群和决策问题。
-2. 依据：五个维度各一条关键判断及来源。
-3. 图示：竞品关系图、结论状态分布；有模型才展示情景金额。
-4. 怎么做：首个客群、差异切入点、最小功能、定价假设、首批客户和阶段门槛。
-5. 反证：哪些条件会推翻判断，哪些信息仍缺失。
-6. 附录：完整结论、来源、证据、模型输入和检索记录。
+1. Compact recommendation, applicability conditions, and visible version.
+2. Decision-reasoning flowchart with source-linked nodes.
+3. Opportunity/constraints mind map; topology is qualitative, not a weighted score.
+4. Competitor evidence matrix, including explicit unknowns.
+5. Comparable-unit price references and market scenarios where inputs exist.
+6. Delivery/gate roadmap when proceeding is justified.
+7. Expandable screenshots, complete reasoning, counterarguments, and ledgers.
 
-默认正文以图文为主、文字为辅，短注约 300–600 个汉字；概念封面、场景图解、官网截图图册、价格图和机会图构成主文。完整文字、数据和限制保留在附录。图表数量不等于研究质量。
+Charts and diagrams—not a decorative cover or paragraphs inside cards—carry the analysis. Unknown market baselines remain unknown.
 
-## v0.2 已实现：视觉报告
+## Delivered
 
-增加随包 AI 概念插画与统一图标、可选 visuals 数据结构、带出处的本地截图资产、离线图片内嵌、公开价格参照图、任务图解和五维机会图。原有 JSON 不含 visuals 时仍可导出带默认插画和语义图标的报告。
+v0.1 introduced the portable workflow, evidence contract, subscription scenarios, reports, installers, packages, tests, and CI.
 
-公开示例包含 4 张真实官网截图。截图标明来源/日期及“未登录实测”，图表沿用公开价格事实并说明配额差异，不虚构市场评分。图片读取限制目录与类型，并有回归测试。
+v0.2 added offline imagery, provenance, screenshot assets, and the visuals data contract.
 
-## v0.1 实施范围
+v0.3 makes analytical diagrams primary, adds a sourced comparison matrix and explicit versioned report files, and moves project documentation/default examples to English. Chinese reports remain supported.
 
-交付通用技能、两条阶段路径、证据约定、订阅软件的市场情景计算、HTML/Markdown/CSV 报告、Codex/Claude Code 项目安装器、标准和 WorkBuddy ZIP 构建器、公开资料试跑、工具测试与 CI。
+## Acceptance
 
-没有自建爬虫、独立模型调用、自动外联、付费数据库或账号登录自动化。需要这些能力时使用宿主已有且获授权的工具；这些能力不是本版完成研究的隐含承诺。
+- One canonical skill builds standard and WorkBuddy packages.
+- Public-source claims are traceable; unsupported quantitative precision is rejected.
+- SVG labels, paths, units, provenance, version badges, and mobile presentation are inspected in a browser.
+- Tests check citations, numerical constraints, media handling, and diagram/matrix integrity.
+- Cross-host behavioral acceptance is recorded separately; unexecuted evaluations are never called passing.
 
-设计中的关键约束：结论可追溯；缺失值不变成零；不虚构市场规模；不从技术热度推导商业需求；proceed 必须有执行路线；研究建议不自动授权对外行动。
+## Next
 
-## 验收
-
-- 同一技能源生成标准包和 WorkBuddy 包，包内引用与脚本完整。
-- 示例报告可离线打开，主结论醒目，详细台账可展开，窄屏可读。
-- 结构校验能发现悬空引用、无证据的 supported、高置信但缺少不同发布者、日期错误和不可服务的市场模型。
-- 情景计算限制触达与交付容量，并区分 ARR、累计收入和毛利。
-- 跨平台实际验收采用 `tests/behavioral-cases.json`，逐个平台保留结果。未执行前不声称通过。
-
-## 后续路线
-
-**下一步：真实任务与适配验收。** 在三个平台分别完成至少一个新产品和一个已有产品任务，评估引用语义、反证、视觉表达和行动可执行性；修正有证据的问题。补充 B2B/B2C、地区与商业模式差异案例。
-
-**v0.3：补强商业计算。** 对有需要的案例增加用量计费、一次性授权、流失与扩张 cohort 模型；建立可审查的 JSON Schema，并对来源冲突和输入敏感项给更细提示。
-
-**之后：按实际需求决定独立智能体。** 只有需要批量调研、长期状态、统一数据连接器或评测服务时，才增加可选 MCP/CLI 运行层。保留技能作为跨平台入口。
+Complete real idea/existing-product tasks in each host and evaluate reasoning, counterevidence, visual clarity, and practical recommendations. Extend billing/cohort models only where actual cases require them. Consider a separate agent/MCP layer only for demonstrated needs such as batch research, durable state, or shared connectors.

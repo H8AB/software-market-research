@@ -1,8 +1,9 @@
 ﻿id,kind,dimension,observation,period,limitations,source_id,source_url
-E1,fact,competition,免费套餐列有 50 个监控与 5 分钟间隔；付费 Solo 提供更短间隔。,网页观察日 2026-11-28,以套餐页为准；不据此判断告警准确率。,S1,https://uptimerobot.com/pricing/
-E2,fact,competition,个人项目免费档列出 10 个监控/心跳和 1 个状态页。,网页观察日 2026-11-28,免费资格按厂商表述；不是使用或付费规模证据。,S2,https://betterstack.com/pricing
-E3,fact,competition,Starter 标价 USD 30/月；年付 USD 300/年，折合 25/月。,网页观察日 2026-11-28,两种计费方式分开记录；税费和额外功能费用未在结账页验证。,S3,https://www.openstatus.dev/pricing
-E4,fact,competition,项目提供可自行部署的监控工具与 Docker 部署说明。,网页观察日 2026-11-28,自托管仍需承担服务器、升级、备份与维护成本，未量化。,S4,https://github.com/louislam/uptime-kuma
-E5,fact,demand,请求者描述与朋友共管服务时，希望限制其他人的监控和通知修改权限。,2021-07-30 原始请求；2026-01-13 置顶维护说明；2026-11-28 访问,这是 2021 年起的公开请求，有明显自选择偏差；不能推出当下目标客群占比或付费需求。,S5,https://github.com/louislam/uptime-kuma/issues/128
-E6,fact,risks,同页免费功能列表与后面的 SSL 付费说明出现口径差异。,网页观察日 2026-11-28,未对登录后功能和套餐配置做验证，应在采购或对比前再核实。,S1,https://uptimerobot.com/pricing/
-E7,fact,competition,访问时套餐对比表列出 Solo 起价 USD 108/年；页面基础 Solo 档含 10 个监控。,网页观察日 2026-11-28,年付折算为 USD 9/月；与其他产品的配额不同，税费与结账总价未核实。,S1,https://uptimerobot.com/pricing/
+E1,fact,competition,The free plan lists 50 monitors and a five-minute interval; paid Solo offers a shorter interval.,Page observed 2026-11-28,Plan-page claims only; alert accuracy was not tested.,S1,https://uptimerobot.com/pricing/
+E2,fact,competition,The personal-project free tier lists 10 monitors/heartbeats and one status page.,Page observed 2026-11-28,Vendor-defined free-tier eligibility is not evidence of customer or revenue scale.,S2,https://betterstack.com/pricing
+E3,fact,competition,"Starter lists USD 30/month or USD 300/year, equivalent to USD 25/month on annual billing.",Page observed 2026-11-28,"Billing cadences are separate; taxes, add-ons, and checkout totals were not verified.",S3,https://www.openstatus.dev/pricing
+E4,fact,competition,The open-source project documents a self-hosted monitoring tool and Docker deployment.,Page observed 2026-11-28,"Self-hosting still entails infrastructure, upgrades, backups, and maintenance; total cost is unmeasured.",S4,https://github.com/louislam/uptime-kuma
+E5,fact,demand,A user co-hosting services with friends asked to restrict edits to other users’ monitors and notification settings.,Original request: 2021-07-30; pinned maintainer note: 2026-01-13; accessed: 2026-11-28,A self-selected historical request does not establish current segment prevalence or willingness to pay.,S5,https://github.com/louislam/uptime-kuma/issues/128
+E6,fact,risks,The same pricing page contains conflicting descriptions of free SSL eligibility.,Page observed 2026-11-28,Current logged-in functionality and plan configuration were not tested.,S1,https://uptimerobot.com/pricing/
+E7,fact,competition,The observed annual comparison lists Solo from USD 108/year; the entry Solo tier lists 10 monitors.,Page observed 2026-11-28,USD 108/12 = USD 9/month on annual billing. Other products have different quotas; checkout totals were not verified.,S1,https://uptimerobot.com/pricing/
+E8,fact,competition,"The pricing FAQ lists a free Hobby plan with one monitor, one status page, and a minimum ten-minute interval.",Page observed 2026-11-28,"Public plan description, not hands-on testing; quotas differ from paid Starter.",S3,https://www.openstatus.dev/pricing

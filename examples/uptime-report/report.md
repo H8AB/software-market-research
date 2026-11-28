@@ -1,197 +1,201 @@
-# 轻量网站监控与状态页：开发前快速扫描
+# Website monitoring: build decision
 
-2026-11-28 · 全球英语开发者市场（未按国家细分） · idea · complete · live 
+2026-11-28 · Global English-speaking developer market (not country-segmented) · idea · complete · live 
 
-演示案例：仅用于验证技能与报告流程，不是完整市场调查。 
+DEMO: workflow demonstration, not a complete market study. 
 
-## 决策建议
+## Decision
 
-stop: 不建议两人团队再做同质化的通用监控产品。公开样本已显示免费 SaaS、自托管替代和分层付费套餐，当前方案尚未形成可解释的差异或获客优势。共管工作流可以另作更窄的方向研究，但本次不据此建议开发。 
+stop: Do not build an undifferentiated general monitoring product under the two-person-team assumptions. Free SaaS, self-hosting, and tiered paid supply already exist, while no specific wedge or distribution advantage has been established. A shared-operations workflow merits separate assessment, not a build recommendation from this scan. 
 
-依据结论：C1, C2, C3, C4, C5 
+Claim references: C1, C2, C3, C4, C5 
 
-## 范围与假设
+## Scope and assumptions
 
-- 付费者：独立开发者和 2–10 人软件团队的负责人（待访谈验证）
-- 任务：在服务故障时及时获知，并向客户解释服务状态
-- 决策问题：是否开发另一个通用监控工具，还是先验证更细的工作流？
-- 快速扫描，只读取公开网页，不注册或试用产品，不访问私有经营数据。
-- 4 个方案的定向样本，不是全市场排名；用户证据只读取 1 个公开讨论。
-- 假设开发团队为两人，当前没有已确认的独有渠道或核心技术优势。
-- 目标客群、团队规模和拟议切入点都是本示例的研究假设。
+- Buyer: Independent developers and leads of 2–10-person software teams (segment assumption).
+- Job: Notice service failures and explain service status to customers.
+- Question: Should a two-person team build another general monitoring product?
+- Targeted public-source scan: no account registration, hands-on product tests, or private business data.
+- Four deliberately selected alternatives; one historical community discussion, not a market census.
+- Assume a two-person team without an established exclusive channel or technical advantage.
+- The initial segment, team size, and possible workflow wedge are research assumptions.
 
-## 市场需求
+## Demand
 
-\[C1\] supported · low — 共管服务时的权限协作至少存在公开需求表达；对所选小团队是否普遍、是否付费仍未知。 [S5](<https://github.com/louislam/uptime-kuma/issues/128>)
+\[C1\] supported · low — Public material establishes at least one shared-service permission problem. Its prevalence and willingness to pay in the target segment remain unknown. [S5](<https://github.com/louislam/uptime-kuma/issues/128>)
 
-原始用户材料支持问题存在，但仅一条历史讨论，不能推广到整个客群。 / 若考虑窄切入点，应围绕共管任务继续公开资料研究；尚不据此建议建设权限产品。 
+One historical first-person request supports problem existence but not market-wide prevalence. / Study the narrower shared-operations job before proposing a permissions product. 
 
-证据：E5 
+Evidence: E5 
 
-## 竞争情况
+## Competition
 
-\[C2\] supported · medium — 本次样本中既有免费 SaaS，也有自托管替代；仅以通用监控功能切入存在明显替代压力。 [S1](<https://uptimerobot.com/pricing/>) [S2](<https://betterstack.com/pricing>) [S4](<https://github.com/louislam/uptime-kuma>)
+\[C2\] supported · medium — The sample includes free SaaS and self-hosted alternatives, creating substitution pressure for a generic monitoring entrant. [S1](<https://uptimerobot.com/pricing/>) [S2](<https://betterstack.com/pricing>) [S4](<https://github.com/louislam/uptime-kuma>)
 
-多家产品公开页面交叉显示替代路径；未测试体验、可靠性或市场份额。 / 先证明迁移理由和工作流差异。 
+Multiple official sources establish available approaches; experience, reliability, and market share were not tested. / Establish a specific switching reason and distribution advantage. 
 
-证据：E1, E2, E4 
+Evidence: E1, E2, E4 
 
-## 市场潜力
+## Market potential
 
-\[C3\] supported · medium — 公开套餐显示该类别可按检查频率、监控数量与团队能力分层收费；新进入者的收入潜力取决于细分差异和触达优势。 [S1](<https://uptimerobot.com/pricing/>) [S2](<https://betterstack.com/pricing>) [S3](<https://www.openstatus.dev/pricing>)
+\[C3\] supported · medium — Published plans show charging by monitoring frequency, quota, and team capabilities. An entrant’s revenue potential depends on a reachable segment and differentiation. [S1](<https://uptimerobot.com/pricing/>) [S2](<https://betterstack.com/pricing>) [S3](<https://www.openstatus.dev/pricing>)
 
-多家公开定价支持商业供给结构；对新进入者潜力的判断是分析推断，不是收入事实。 / 不以现成套餐价格乘以任意行业人数；先判断自己能服务的具体细分。 
+Public prices support the supply structure; entrant potential is an analytical inference, not a revenue fact. / Do not multiply a listed price by an arbitrary industry population. 
 
-证据：E1, E2, E3 
+Evidence: E1, E2, E3 
 
-\[C7\] unknown · low — 未获得合资格付费账户、转化和留存基数，无法可靠计算本细分的 TAM/SAM/SOM。 
+\[C7\] unknown · low — Qualified paying-account, conversion, and retention baselines are unavailable, so credible segment TAM/SAM/SOM cannot be calculated. 
 
-本次采样未取得足够的规模输入。 / 规模金额保留未知，不妨碍基于竞争格局给出当前方向建议。 
+The targeted collection did not establish the required scale inputs. / Keep market-size dollars unknown while still giving a conditional directional recommendation. 
 
-证据： 
+Evidence:  
 
-## 分发与获客
+## Distribution
 
-\[C4\] hypothesis · low — 开发者社区与模板集成可能是首批触达渠道。 
+\[C4\] hypothesis · low — Developer communities and template integrations are possible initial channels. 
 
-尚未测量渠道规模、获客成本或转化率。 / 访谈与小规模分发实验后才估计可触达账户。 
+Reach, acquisition cost, and conversion were not measured. / Keep the route hypothetical until qualified customer access is established. 
 
-证据： 
+Evidence:  
 
-## 风险
+## Risks
 
-\[C5\] hypothesis · low — 以低价作为唯一差异可能不足以驱动迁移；自托管用户也可能优先选择自行维护。 [S1](<https://uptimerobot.com/pricing/>) [S2](<https://betterstack.com/pricing>) [S4](<https://github.com/louislam/uptime-kuma>)
+\[C5\] hypothesis · low — A lower price alone may not induce switching; self-hosting users may prefer control and self-maintenance. [S1](<https://uptimerobot.com/pricing/>) [S2](<https://betterstack.com/pricing>) [S4](<https://github.com/louislam/uptime-kuma>)
 
-由免费及自托管替代推导的风险，未通过买家访谈证实。 / 实验必须询问切换成本、数据控制与预算。 
+This risk is inferred from free and self-hosted alternatives, not demonstrated buyer interviews. / Assess switching effort, data-control preferences, and buyer budget. 
 
-证据：E1, E2, E4 
+Evidence: E1, E2, E4 
 
-\[C6\] supported · medium — 动态套餐页存在内部口径冲突，本次不对 SSL 免费资格作确定判断。 [S1](<https://uptimerobot.com/pricing/>)
+\[C6\] supported · medium — Conflicting SSL descriptions prevent a definite statement about free-plan eligibility. [S1](<https://uptimerobot.com/pricing/>)
 
-直接读取同一页面发现冲突；保留未知而未自行裁定。 / 比较关键功能前核实当前套餐。 
+The conflict was visible on the same page; it was retained rather than resolved by assumption. / Recheck decision-relevant plan details before procurement or equivalence claims. 
 
-证据：E6 
+Evidence: E6 
 
-## 竞品与替代方案
+## Competitors and substitutes
 
 ### UptimeRobot · direct
 
-通用外部可用性监控与状态页 
+General external availability monitoring and status pages. 
 
-2026-11-28：免费 USD 0；Solo 同页年费对比为 USD 108/年。动态套餐可能变更，未核实税费。 [S1](<https://uptimerobot.com/pricing/>)
+Observed 2026-11-28: free USD 0; Solo annual comparison starts at USD 108/year. Dynamic configuration and taxes were not verified. [S1](<https://uptimerobot.com/pricing/>)
 
-- 免费 SSL 的页面口径冲突待确认；未进行登录试用或可靠性测试。
+- Conflicting free SSL wording; no logged-in or reliability test.
 
 ### Better Stack · adjacent
 
-包含监控与事件处理的更广平台 
+Broader platform combining monitoring with incident management. 
 
-2026-11-28：个人项目免费档 USD 0/月；付费许可和附加项不与纯监控套餐直接等价。 [S2](<https://betterstack.com/pricing>)
+Observed 2026-11-28: personal-project free tier USD 0/month; paid licenses and add-ons are not equivalent to a monitoring-only plan. [S2](<https://betterstack.com/pricing>)
 
-- 未计算特定团队配置的完整成本。
+- Complete cost for a configured team was not calculated.
 
 ### OpenStatus · direct
 
-监控与状态页 
+Monitoring and status pages. 
 
-2026-11-28：Starter USD 30/月（月付）或 USD 300/年（年付）。不含未核实税费和附加费用。 [S3](<https://www.openstatus.dev/pricing>)
+Observed 2026-11-28: Starter USD 30/month or USD 300/year. Taxes and add-on costs were not verified. [S3](<https://www.openstatus.dev/pricing>)
 
-- 实际告警质量、支持响应和目标客户留存未知。
+- Alert quality, support response, and target-customer retention are unknown.
 
 ### Uptime Kuma · substitute
 
-自行部署的开源监控替代方案 
+Self-hosted open-source monitoring alternative. 
 
-2026-11-28：开源软件；自有基础设施和运维总成本未知，不能视为零总成本。 [S4](<https://github.com/louislam/uptime-kuma>)
+Observed 2026-11-28: open-source software; infrastructure and maintenance cost is unknown, not zero total cost. [S4](<https://github.com/louislam/uptime-kuma>)
 
-- 没有部署；历史功能请求不能证明当前版本缺少该功能。
+- No deployment test; a historical feature request does not prove current feature absence.
 
-未建立量化市场模型；参见未知项。 
+No quantitative market model; see gaps. 
 
-## 验证实验
+## Validation experiments
 
-### 1. 若仍想探索，可另行验证小团队的共管事故流程是否值得成为独立产品。
+### 1. Optional follow-up: a shared-incident workflow could justify a narrower product.
 
-- 计划招募 8 个近 3 个月处理过事故的小团队，基于最近一次事故做问题访谈；不先演示功能诱导。尚未执行或联系任何人。
-- 有具体损失的访谈数，以及同意参加有明确标价试点的团队数
-- 通过阈值：探索性阈值：至少 4/8 描述相同重复损失，且至少 2 个同意进入标价试点；只是继续验证的门槛，不是市场规模统计。
-- 失败动作：若主要需求已被现有方案解决或无人接受试点价格，停止当前切入点并复核客群。
+- If exploring further, recruit eight teams with a recent incident and review the actual workflow. No interviews or outreach have been performed.
+- Repeated concrete losses and teams accepting a clearly priced pilot.
+- Pass threshold: Exploratory only: at least 4/8 describe the same repeated loss and at least two accept a priced pilot; not a statistical market estimate.
+- If failed: Stop or change the segment if existing solutions suffice or no buyer accepts the pilot price.
 - 3 person-days (estimate)
 - Claims: C1, C3, C4, C5
 
-## 反证与重新考虑条件
+## Counterarguments and revisit triggers
 
-- 如果团队已有集中客户渠道或特殊部署需求，通用市场的替代压力未必决定该细分不可做。
-- 现有付费套餐说明存在商业供给，但不能直接推算新进入者收入。
-- 当发现现有方案反复不能解决的具体工作流，且能接触对应买家时，重新评估窄切入点。
+- An existing concentrated customer channel or specialized deployment need could change the segment-level case.
+- Published paid plans demonstrate commercial supply, not a new entrant’s achievable revenue.
+- Reassess if an underserved recurring job and an accessible buyer segment can be established.
 
-## 未知项与采样限制
+## Gaps and sampling limitations
 
-- 本示例为快速扫描，4 个方案并非全市场抽样。
-- 没有执行用户访谈、付费试验、渠道投放或产品试用。
-- 没有目标付费账户规模、转化、留存、CAC 与团队交付成本，本次未做金额估算。
-- 只读取一个历史社区讨论，缺少当前买家的独立需求和反证样本。
-- 价格仅为访问时网页快照，不保证结账总价；未保留网页原文镜像。
+- Four selected alternatives are not a representative market sample.
+- No interviews, paid experiments, campaigns, or hands-on product tests were performed.
+- No qualified-account, conversion, retention, CAC, or delivery-cost baseline; no market-size dollars were fabricated.
+- One historical discussion is insufficient for current buyer-demand prevalence or independent counterevidence.
+- Prices are public-page observations, not guaranteed checkout totals; no original-page archive is included.
 
-## 证据台账
+## Evidence ledger
 
-\[E1\] fact / competition / 网页观察日 2026-11-28 — 免费套餐列有 50 个监控与 5 分钟间隔；付费 Solo 提供更短间隔。 [S1](<https://uptimerobot.com/pricing/>)
+\[E1\] fact / competition / Page observed 2026-11-28 — The free plan lists 50 monitors and a five-minute interval; paid Solo offers a shorter interval. [S1](<https://uptimerobot.com/pricing/>)
 
-以套餐页为准；不据此判断告警准确率。 
+Plan-page claims only; alert accuracy was not tested. 
 
-\[E2\] fact / competition / 网页观察日 2026-11-28 — 个人项目免费档列出 10 个监控/心跳和 1 个状态页。 [S2](<https://betterstack.com/pricing>)
+\[E2\] fact / competition / Page observed 2026-11-28 — The personal-project free tier lists 10 monitors/heartbeats and one status page. [S2](<https://betterstack.com/pricing>)
 
-免费资格按厂商表述；不是使用或付费规模证据。 
+Vendor-defined free-tier eligibility is not evidence of customer or revenue scale. 
 
-\[E3\] fact / competition / 网页观察日 2026-11-28 — Starter 标价 USD 30/月；年付 USD 300/年，折合 25/月。 [S3](<https://www.openstatus.dev/pricing>)
+\[E3\] fact / competition / Page observed 2026-11-28 — Starter lists USD 30/month or USD 300/year, equivalent to USD 25/month on annual billing. [S3](<https://www.openstatus.dev/pricing>)
 
-两种计费方式分开记录；税费和额外功能费用未在结账页验证。 
+Billing cadences are separate; taxes, add-ons, and checkout totals were not verified. 
 
-\[E4\] fact / competition / 网页观察日 2026-11-28 — 项目提供可自行部署的监控工具与 Docker 部署说明。 [S4](<https://github.com/louislam/uptime-kuma>)
+\[E4\] fact / competition / Page observed 2026-11-28 — The open-source project documents a self-hosted monitoring tool and Docker deployment. [S4](<https://github.com/louislam/uptime-kuma>)
 
-自托管仍需承担服务器、升级、备份与维护成本，未量化。 
+Self-hosting still entails infrastructure, upgrades, backups, and maintenance; total cost is unmeasured. 
 
-\[E5\] fact / demand / 2021-07-30 原始请求；2026-01-13 置顶维护说明；2026-11-28 访问 — 请求者描述与朋友共管服务时，希望限制其他人的监控和通知修改权限。 [S5](<https://github.com/louislam/uptime-kuma/issues/128>)
+\[E5\] fact / demand / Original request: 2021-07-30; pinned maintainer note: 2026-01-13; accessed: 2026-11-28 — A user co-hosting services with friends asked to restrict edits to other users’ monitors and notification settings. [S5](<https://github.com/louislam/uptime-kuma/issues/128>)
 
-这是 2021 年起的公开请求，有明显自选择偏差；不能推出当下目标客群占比或付费需求。 
+A self-selected historical request does not establish current segment prevalence or willingness to pay. 
 
-\[E6\] fact / risks / 网页观察日 2026-11-28 — 同页免费功能列表与后面的 SSL 付费说明出现口径差异。 [S1](<https://uptimerobot.com/pricing/>)
+\[E6\] fact / risks / Page observed 2026-11-28 — The same pricing page contains conflicting descriptions of free SSL eligibility. [S1](<https://uptimerobot.com/pricing/>)
 
-未对登录后功能和套餐配置做验证，应在采购或对比前再核实。 
+Current logged-in functionality and plan configuration were not tested. 
 
-\[E7\] fact / competition / 网页观察日 2026-11-28 — 访问时套餐对比表列出 Solo 起价 USD 108/年；页面基础 Solo 档含 10 个监控。 [S1](<https://uptimerobot.com/pricing/>)
+\[E7\] fact / competition / Page observed 2026-11-28 — The observed annual comparison lists Solo from USD 108/year; the entry Solo tier lists 10 monitors. [S1](<https://uptimerobot.com/pricing/>)
 
-年付折算为 USD 9/月；与其他产品的配额不同，税费与结账总价未核实。 
+USD 108/12 = USD 9/month on annual billing. Other products have different quotas; checkout totals were not verified. 
 
-## 来源台账
+\[E8\] fact / competition / Page observed 2026-11-28 — The pricing FAQ lists a free Hobby plan with one monitor, one status page, and a minimum ten-minute interval. [S3](<https://www.openstatus.dev/pricing>)
+
+Public plan description, not hands-on testing; quotas differ from paid Starter. 
+
+## Sources
 
 \[S1\] UptimeRobot pricing · UptimeRobot · official · accessed 2026-11-28 · published unknown [S1](<https://uptimerobot.com/pricing/>)
 
-动态套餐和计费切换可能影响展示。同页部分功能口径存在冲突，未用结账页验证。 
+Dynamic plan configuration and billing toggles may change display. Conflicting SSL descriptions remain unresolved; checkout was not verified. 
 
 \[S2\] Better Stack pricing · Better Stack · official · accessed 2026-11-28 · published unknown [S2](<https://betterstack.com/pricing>)
 
-公开网页正文已读取；产品自述不代表独立体验评测。 
+Official product description, not an independent usability or reliability test. 
 
 \[S3\] OpenStatus pricing · OpenStatus · official · accessed 2026-11-28 · published unknown [S3](<https://www.openstatus.dev/pricing>)
 
-公开网页正文已读取；产品自述不代表独立体验评测。 
+Official product description, not an independent usability or reliability test. 
 
 \[S4\] Uptime Kuma repository · Uptime Kuma project · official · accessed 2026-11-28 · published unknown [S4](<https://github.com/louislam/uptime-kuma>)
 
-读取项目说明及部署方式；没有部署测试，不由 stars 推导客户数。 
+Project documentation and installation approaches were inspected; no deployment was tested and stars are not treated as customers. 
 
 \[S5\] User-management request \#128 · Uptime Kuma community participants · customer · accessed 2026-11-28 · published 2021-07-30 [S5](<https://github.com/louislam/uptime-kuma/issues/128>)
 
-历史功能请求及置顶维护者说明；只证明存在需求表达，不证明当前版本缺失或付费意愿。 
+Historical feature request and maintainer context. It supports expressed demand, not current feature absence or willingness to pay. 
 
-## 检索记录
+## Search log
 
 | Query | Channel | Outcome | Note |
 | --- | --- | --- | --- |
-| site:uptimerobot.com pricing | public web search + page read | read | 打开套餐正文并检查免费和付费条目。 |
-| site:betterstack.com uptime pricing | public web search + page read | read | 打开定价正文。 |
-| site:openstatus.dev pricing | public web search + page read | read | 打开定价正文并区分月付与年付。 |
-| site:github.com louislam uptime-kuma issues multi user support | public web search + page read | read | 打开项目说明与 issue \#128；不由 issue 状态断言当前功能。 |
+| site:uptimerobot.com pricing | public web search + page read | read | Read plan details and inspect free/paid terms. |
+| site:betterstack.com uptime pricing | public web search + page read | read | Read official pricing. |
+| site:openstatus.dev pricing | public web search + page read | read | Read monthly and annual pricing separately. |
+| site:github.com louislam uptime-kuma issues multi user support | public web search + page read | read | Read repository and issue \#128; do not infer current feature absence. |
 
-检查仅覆盖结构与算术，不能证明来源真实性或结论正确。 
+Checks cover structure and arithmetic, not source authenticity or semantic correctness. 
