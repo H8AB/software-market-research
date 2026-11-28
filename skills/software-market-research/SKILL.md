@@ -3,7 +3,7 @@ name: software-market-research
 description: Research software markets for developers deciding what to build, whether to enter a category, or how to reposition an existing product. Investigates customer demand, competitors, pricing, market potential, distribution, and validation experiments with traceable evidence. 适用于软件市场调研、产品机会验证、竞品分析及已有产品的市场定位。
 license: MIT
 metadata:
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Software Market Research / 软件市场调研
@@ -47,7 +47,9 @@ metadata:
 
 ## 输出与本地脚本
 
-优先交付**简洁、图文结合的 HTML 决策报告**。首屏回答“值不值得做”，正文回答“怎么做”；正文约 800–1500 个汉字（任务复杂时可调整），每段 1–3 句，先结论后依据。用竞品分组图、证据分布图、阶段路线图；有可靠模型时再给情景图。图中单位和含义明确，不以装饰图或虚构评分代替分析。
+优先交付**图文为主、文字为辅的 HTML 视觉决策报告**。首屏必须直接看到图片/插画与开发结论。正文以需求场景图、真实竞品截图图册、价格/情景图和执行路线图为主要内容，图标采用统一风格。每幅图只配短标题和 1 句解释，主文约 300–600 个汉字，完整论证放到附录。不要把长段落放进卡片后称为图解，也不要只增加一张装饰封面就交付。
+用 `visuals` 字段填写短摘要、场景步骤、五维短判断、竞品图片卡片和有证据的价格点，格式见证据约定。优先截图公开产品页面，并记录来源、截图日和“官网展示/实测”性质。概念插画必须与产品截图区分；可以使用随包的概念封面，也可在宿主支持时生成符合主题的插画。不能用 AI 生成的界面冒充真实产品截图。
+图片路径相对 research.json 所在目录，使用 PNG/JPEG/WebP。本地导出会将图片内嵌 HTML，保证离线显示。没有截图能力时使用有含义的场景图/关系图与图标，并说明缺少截图；数字不足时用定性图解，不制作虚构评分或伪趋势。
 公开信息分析详情按需求、竞争、潜力、获客和风险组织，逐一解释“观察到了什么、意味着什么、如何影响是否开发”。详细来源、证据和检索记录放到可展开附录，主文保留决策相关引用。实验仅在有价值时附上；Markdown/JSON/CSV 作为可复核附件。
 需要可复用文件时，以 [JSON 模板](assets/research-template.json) 建立 `research.json`，按 [证据约定](references/evidence-contract.md) 填充，再执行：
 

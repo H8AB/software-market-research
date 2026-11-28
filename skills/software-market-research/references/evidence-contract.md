@@ -18,6 +18,22 @@
 - `experiments`: `hypothesis`、`method`、`metric`、`pass_threshold`、`fail_action`、`cost_days`（非负数）、`claim_ids`。
 - `gaps`: 字符串列表，显式记录缺失数据、渠道或反证。
 - `search_log`: `query`、`channel`、`outcome`（read/blocked/no_results/not_run）、`note`。
+- `visuals`：可选对象或 null；用于图文报告的精炼表达，结构如下。旧任务可不包含此字段，仍会使用随包插画和语义图标。
+
+## 视觉内容
+
+`visuals` 对象包含以下全部键，列表无资料时可为空，禁止以虚构数字或界面填充：
+
+- `headline`：报告短标题（不超过 60 字符）；`summary`：结论短注（不超过 180 字符，中文建议 60–90 字）。
+- `hero_image`：图片对象或 null；null 使用随包 AI 概念插画。
+- `journey`：步骤列表，每步含 `title`、`caption`、`icon`、`claim_ids`。用于展示客群任务与痛点，不暗示测量过转化或因果。
+- `highlights`：五维短判断列表，每项含 `dimension`、`title`、`caption`、`claim_ids`。title 不超过 60 字符、caption 不超过 120 字符；中文建议分别 8–16 字、15–30 字。意义应与被引用结论一致。
+- `competitor_cards`：列表，每项含 `name`（匹配 competitors）、`image`（对象或 null）、`badge`、`price_label`、`features`（短语列表）、`evidence_ids`。
+- `pricing_points`：有已核实价格时填写，每项含 `name`、`amount`（非负）、`currency`、`unit`、`billing_note`、`evidence_ids`。只有相同币种和单位才绘制同图；即使单位相同，配额与功能差异仍必须说明，不能自动称为等价比价。年付折算在 billing_note 给出公式和原价。
+
+图片对象包含 `path`、`alt`、`kind`（screenshot/illustration）、`caption`、`source_url`（公开 URL 或 null）、`captured_at`（日期或 null）。截图必须有来源和日期。使用相对于 research.json 的路径，不允许越出任务目录、绝对路径或网络自动下载。导出内嵌 PNG/JPEG/WebP，不接受可执行 SVG。单图不超过 8 MiB、自定义图片合计不超过 20 MiB。
+
+图标可选 search/team/monitor/bell/lock/layers/target/chart/route/shield/code/check/stop/arrow/question/coin；未知名称使用 search。这些图标是流程和概念符号，不是竞品官方标志。截图内容的商标及原始页面权利归原权利人；概念插画不构成事实证据。
 
 ## 市场模型
 

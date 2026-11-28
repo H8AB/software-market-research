@@ -4,6 +4,8 @@
 
 A portable Agent Skill for new product ideas and existing software. It researches demand, alternatives, market potential and distribution, then produces a concise HTML decision brief with inline charts, a practical roadmap and an expandable evidence appendix.
 
+Reports are image-led: an illustrated cover, icon-based customer journey, sourced competitor screenshots, price reference chart and opportunity diagram. Short annotations support the visuals; complete reasoning stays in the appendix. Images are embedded for offline use. The bundled AI illustration is explicitly labelled and never presented as product UI or evidence.
+
 Public information is the default research basis. Deliver the analysis and recommendation directly; private metrics, interviews and experiments are optional follow-ups, not prerequisites for a report.
 
 [中文说明](README.md) · [Installation](docs/INSTALL.md) · [Design and roadmap](docs/PLAN.md)

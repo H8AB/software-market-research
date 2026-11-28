@@ -16,7 +16,7 @@
 - **能做多大**：有依据的市场基数、低中高情景、触达和交付能力；缺数据时明确保留未知。
 - **怎么开始**：最小功能、定价假设、首批客户渠道、阶段验收与最低成本验证实验。
 
-HTML 采用结论优先布局，内嵌 SVG 竞品/证据图和阶段路线；有市场模型时展示收入情景图。详细证据放在可展开附录。报告可离线打开，没有外部字体、脚本或 CDN。
+HTML 默认**图文为主、文字为辅**：插画封面、图标场景流程、真实竞品页面图册、价格参照图、五维机会图；值得做时再给产品路线图。每幅图只配短注，完整分析放进可展开附录。图片全部内嵌，可离线打开，无需外部字体、脚本或 CDN。
 
 ![公开资料示例报告预览](examples/report-preview.png)
 
@@ -43,8 +43,8 @@ WorkBuddy 使用专用 ZIP；Claude 网页/支持技能的客户端使用 standa
 
 ```sh
 python3 tools/package_skill.py
-# dist/software-market-research-0.1.0-standard.zip
-# dist/software-market-research-0.1.0-workbuddy.zip
+# dist/software-market-research-0.2.0-standard.zip
+# dist/software-market-research-0.2.0-workbuddy.zip
 ```
 
 ## 本地报告工具
@@ -59,7 +59,9 @@ python3 skills/software-market-research/scripts/research.py validate runs/my-mar
 python3 skills/software-market-research/scripts/research.py render runs/my-market/research.json --out runs/my-market/report
 ```
 
-生成 `report.html`、`report.md` 和 `evidence.csv`；原始 `research.json` 是证据索引。输出目录若含同名文件会拒绝覆盖。`validate --strict` 会把警告视为失败；新建空任务出现警告是预期行为。
+生成 `report.html`、`report.md` 和 `evidence.csv`；原始 `research.json` 是证据索引。`visuals` 存放图解短注、竞品图片和有来源的价格点，图片路径相对 research.json 所在目录。输出目录若含同名文件会拒绝覆盖。`validate --strict` 会把警告视为失败；新建空任务出现警告是预期行为。
+
+随包提供 AI 概念封面和统一图标；示例补有 4 张官网截图，逐张标明来源与日期。概念图不冒充产品界面。图片支持 PNG/JPEG/WebP，自定义插画可替换默认封面。格式见 [视觉内容约定](skills/software-market-research/references/evidence-contract.md)。
 
 脚本**不会自行搜索网页或调用模型**。若宿主只能阅读文件，可以依照技能做文本报告；若无法联网，必须标记离线和资料缺口。
 

@@ -22,13 +22,13 @@ python3 tools/install.py claude --project /path/to/project
 
 ## Claude 网页及支持技能上传的客户端
 
-执行 `python3 tools/package_skill.py`，在账户的技能上传界面上传 `dist/software-market-research-0.1.0-standard.zip` 并启用。ZIP 中只有一个顶层技能文件夹，包含 SKILL.md 和资源。
+执行 `python3 tools/package_skill.py`，在账户的技能上传界面上传 `dist/software-market-research-0.2.0-standard.zip` 并启用。ZIP 中只有一个顶层技能文件夹，包含 SKILL.md 和资源。
 
 具体入口及能否创建技能取决于当前客户端和组织设置。Claude Code 本地文件夹与 Claude 网页账户技能是不同安装方式；不要仅复制到本地后期待网页发现它。[创建自定义技能](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills)、[使用技能](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
 
 ## WorkBuddy
 
-使用 `dist/software-market-research-0.1.0-workbuddy.zip`。它在标准技能基础上增加官方文档要求的中英文展示名、描述、version、author，以及参考资料入口。
+使用 `dist/software-market-research-0.2.0-workbuddy.zip`。它在标准技能基础上增加官方文档要求的中英文展示名、描述、version、author，以及参考资料入口。
 
 按当前客户端/开放平台提供的添加或上传自定义技能入口导入；若入口仅显示“创建技能”，按其当前流程操作，不假定存在某个未验证的本地技能路径。官方文档描述了技能市场、“添加技能—创建技能”和开放平台 ZIP 结构；本项目没有声称已进入官方市场。[WorkBuddy 官方文档](https://open.workbuddy.cn/docs/skill)
 

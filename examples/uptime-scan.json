@@ -132,6 +132,15 @@
       "dimension": "risks",
       "period": "网页观察日 2026-11-28",
       "limitations": "未对登录后功能和套餐配置做验证，应在采购或对比前再核实。"
+    },
+    {
+      "id": "E7",
+      "source_id": "S1",
+      "observation": "访问时套餐对比表列出 Solo 起价 USD 108/年；页面基础 Solo 档含 10 个监控。",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "网页观察日 2026-11-28",
+      "limitations": "年付折算为 USD 9/月；与其他产品的配额不同，税费与结账总价未核实。"
     }
   ],
   "claims": [
@@ -353,5 +362,193 @@
       "outcome": "read",
       "note": "打开项目说明与 issue #128；不由 issue 状态断言当前功能。"
     }
-  ]
+  ],
+  "visuals": {
+    "headline": "轻量监控软件，还值得做吗？",
+    "summary": "对没有独特渠道或技术优势的两人团队：免费服务与自托管替代已覆盖基础需求，当前不建议再做通用监控。",
+    "hero_image": null,
+    "journey": [
+      {
+        "title": "多人共管服务",
+        "caption": "共同维护，操作需协同",
+        "icon": "team",
+        "claim_ids": [
+          "C1"
+        ]
+      },
+      {
+        "title": "添加监控",
+        "caption": "每个人管理自己的监控",
+        "icon": "monitor",
+        "claim_ids": [
+          "C1"
+        ]
+      },
+      {
+        "title": "触发通知",
+        "caption": "通知设置不希望被误改",
+        "icon": "bell",
+        "claim_ids": [
+          "C1"
+        ]
+      },
+      {
+        "title": "明确权限",
+        "caption": "谁能修改什么，是需求点",
+        "icon": "lock",
+        "claim_ids": [
+          "C1"
+        ]
+      }
+    ],
+    "highlights": [
+      {
+        "dimension": "demand",
+        "title": "有具体问题表达",
+        "caption": "历史权限请求；付费意愿仍未知",
+        "claim_ids": [
+          "C1"
+        ]
+      },
+      {
+        "dimension": "competition",
+        "title": "免费 + 自托管",
+        "caption": "基础监控已有成熟替代路径",
+        "claim_ids": [
+          "C2"
+        ]
+      },
+      {
+        "dimension": "potential",
+        "title": "能分层收费 ≠ 能获客",
+        "caption": "看得到套餐；新进入者规模未知",
+        "claim_ids": [
+          "C3",
+          "C7"
+        ]
+      },
+      {
+        "dimension": "distribution",
+        "title": "渠道优势未建立",
+        "caption": "社区与集成路线目前只是推断",
+        "claim_ids": [
+          "C4"
+        ]
+      },
+      {
+        "dimension": "risks",
+        "title": "差异与迁移成本",
+        "caption": "低价未必足以让用户换工具",
+        "claim_ids": [
+          "C5",
+          "C6"
+        ]
+      }
+    ],
+    "competitor_cards": [
+      {
+        "name": "UptimeRobot",
+        "image": {
+          "path": "visual-assets/uptimerobot.jpg",
+          "alt": "UptimeRobot 官网首页，展示免费监控主张和产品界面预览",
+          "kind": "screenshot",
+          "caption": "官网公开页面截图 · 未登录实测",
+          "source_url": "https://uptimerobot.com/",
+          "captured_at": "2026-11-28"
+        },
+        "badge": "直接竞品",
+        "price_label": "免费入口 / Solo 年付 $108",
+        "features": [
+          "50 个免费监控",
+          "免费档 5 分钟间隔"
+        ],
+        "evidence_ids": [
+          "E1",
+          "E7"
+        ]
+      },
+      {
+        "name": "Better Stack",
+        "image": {
+          "path": "visual-assets/betterstack.jpg",
+          "alt": "Better Stack 可用性监控公开介绍页面",
+          "kind": "screenshot",
+          "caption": "官网公开页面截图 · 未登录实测",
+          "source_url": "https://betterstack.com/uptime/",
+          "captured_at": "2026-11-28"
+        },
+        "badge": "相邻平台",
+        "price_label": "个人项目免费档 $0",
+        "features": [
+          "10 个监控 / 心跳",
+          "1 个状态页"
+        ],
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "name": "OpenStatus",
+        "image": {
+          "path": "visual-assets/openstatus.jpg",
+          "alt": "OpenStatus 官网展示状态页和事故响应的公开示例",
+          "kind": "screenshot",
+          "caption": "官网公开页面截图 · 未登录实测",
+          "source_url": "https://www.openstatus.dev/",
+          "captured_at": "2026-11-28"
+        },
+        "badge": "直接竞品",
+        "price_label": "Starter $30/月 或 $300/年",
+        "features": [
+          "年付折算 $25/月",
+          "配额与其他套餐不同"
+        ],
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "name": "Uptime Kuma",
+        "image": {
+          "path": "visual-assets/uptime-kuma.jpg",
+          "alt": "Uptime Kuma 官网，包含项目标识和自托管入口",
+          "kind": "screenshot",
+          "caption": "官网公开页面截图 · 未登录实测",
+          "source_url": "https://uptime.kuma.pet/",
+          "captured_at": "2026-11-28"
+        },
+        "badge": "自托管替代",
+        "price_label": "开源软件 / 运维成本另计",
+        "features": [
+          "自行部署",
+          "维护和基础设施成本未知"
+        ],
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ],
+    "pricing_points": [
+      {
+        "name": "UptimeRobot Solo",
+        "amount": 9,
+        "currency": "USD",
+        "unit": "月（年付折算）",
+        "billing_note": "Solo：$108/年 ÷ 12 = $9/月；基础档 10 个监控。",
+        "evidence_ids": [
+          "E7"
+        ]
+      },
+      {
+        "name": "OpenStatus Starter",
+        "amount": 25,
+        "currency": "USD",
+        "unit": "月（年付折算）",
+        "billing_note": "Starter：$300/年 ÷ 12 = $25/月；配额不同，不能等价比价。",
+        "evidence_ids": [
+          "E3"
+        ]
+      }
+    ]
+  }
 }

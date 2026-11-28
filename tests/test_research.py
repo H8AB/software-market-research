@@ -10,6 +10,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import zipfile
+from html.parser import HTMLParser
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "skills/software-market-research/scripts"
@@ -87,7 +88,7 @@ class ResearchTests(unittest.TestCase):
             milestones=[dict(name='Prototype', deliverable='One usable flow', gate='Two teams complete it', effort_days=2)])
         self.assertEqual(research.validate(self.data).errors, [])
         with tempfile.TemporaryDirectory() as directory:
-            research.render(self.data, directory)
+            research.render(self.data, directory, ROOT / 'examples')
             page = (Path(directory) / 'report.html').read_text(encoding='utf-8')
             for value in ('Small teams', 'One workflow', 'Two teams complete it'):
                 self.assertIn(value, page)
@@ -145,25 +146,26 @@ class ResearchTests(unittest.TestCase):
         self.data['claims'][0]['text'] = '<img src=x onerror=alert(1)>'
         self.data['evidence'][0]['observation'] = '=HYPERLINK("https://evil.invalid")'
         with tempfile.TemporaryDirectory() as directory:
-            research.render(self.data, directory)
+            research.render(self.data, directory, ROOT / 'examples')
             page = (Path(directory) / 'report.html').read_text(encoding='utf-8')
             self.assertNotIn('<script>', page)
-            self.assertNotIn('<img ', page)
+            self.assertNotIn('<img src=x', page)
+            self.assertIn('data:image/png;base64,', page)
             self.assertIn('&lt;script&gt;', page)
             self.assertIn('<svg role="img"', page)
-            self.assertIn('<details>', page)
+            self.assertTrue('<details' in page, 'Full analysis must remain expandable')
             with (Path(directory) / 'evidence.csv').open(encoding='utf-8-sig', newline='') as f:
                 rows = list(csv.reader(f))
             self.assertTrue(rows[1][3].startswith("'="))
             with self.assertRaises(ValueError):
-                research.render(self.data, directory)
+                research.render(self.data, directory, ROOT / 'examples')
 
     def test_scenario_html_and_english_report_render(self):
         self.data['meta']['language'] = 'en'
         self.data['market_model'] = dict(currency='USD', horizon_months=12,
             scenarios=[dict(self.scenario(), name=name) for name in ('low', 'base', 'high')])
         with tempfile.TemporaryDirectory() as directory:
-            research.render(self.data, directory)
+            research.render(self.data, directory, ROOT / 'examples')
             page = (Path(directory) / 'report.html').read_text(encoding='utf-8')
             self.assertIn('scenario-title', page)
             self.assertIn('SOM ARR (USD)', page)
@@ -204,6 +206,56 @@ class ResearchTests(unittest.TestCase):
                 self.assertTrue((target / 'SKILL.md').exists())
                 with self.assertRaises(ValueError):
                     install.install(agent, directory)
+
+    def test_visual_assets_are_embedded_and_sourced(self):
+        class Images(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.images = []
+                self.scripts = 0
+            def handle_starttag(self, tag, attrs):
+                if tag == 'img':
+                    self.images.append(dict(attrs))
+                if tag == 'script':
+                    self.scripts += 1
+        with tempfile.TemporaryDirectory() as directory:
+            research.render(self.data, directory, ROOT / 'examples')
+            page = (Path(directory) / 'report.html').read_text(encoding='utf-8')
+            parsed = Images()
+            parsed.feed(page)
+            self.assertEqual(len(parsed.images), 5)
+            self.assertEqual(parsed.scripts, 0)
+            self.assertTrue(all(i.get('src', '').startswith('data:image/') and i.get('alt') for i in parsed.images))
+            for card in self.data['visuals']['competitor_cards']:
+                self.assertTrue(card['image']['source_url'] in page, 'Screenshot provenance must be visible')
+
+    def test_visual_image_path_cannot_escape_research_directory(self):
+        self.data['visuals']['competitor_cards'][0]['image']['path'] = '../secret.png'
+        self.assertTrue(research.validate(self.data).errors)
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaises(ValueError):
+                research.render(self.data, directory, ROOT / 'examples')
+
+    def test_active_image_formats_are_rejected(self):
+        import report_html
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'active.svg'
+            path.write_text('<svg onload="alert(1)"></svg>', encoding='utf-8')
+            with self.assertRaises(ValueError):
+                report_html.image_uri(path)
+
+    def test_visual_numbers_need_sources_and_matching_references(self):
+        self.data['visuals']['pricing_points'][0]['evidence_ids'] = []
+        self.assertTrue(research.validate(self.data).errors)
+        self.data['visuals']['pricing_points'][0]['evidence_ids'] = ['missing']
+        self.assertTrue(research.validate(self.data).errors)
+
+    def test_old_research_gets_default_illustration(self):
+        self.data.pop('visuals')
+        with tempfile.TemporaryDirectory() as directory:
+            research.render(self.data, directory)
+            page = (Path(directory) / 'report.html').read_text(encoding='utf-8')
+            self.assertTrue('data:image/png;base64,' in page, 'Old files should still get an illustrated cover')
 
     def test_package_handles_crlf_checkouts_reproducibly(self):
         with tempfile.TemporaryDirectory() as directory:

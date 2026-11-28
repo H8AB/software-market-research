@@ -5,3 +5,4 @@ E3,fact,competition,Starter 标价 USD 30/月；年付 USD 300/年，折合 25/�
 E4,fact,competition,项目提供可自行部署的监控工具与 Docker 部署说明。,网页观察日 2026-11-28,自托管仍需承担服务器、升级、备份与维护成本，未量化。,S4,https://github.com/louislam/uptime-kuma
 E5,fact,demand,请求者描述与朋友共管服务时，希望限制其他人的监控和通知修改权限。,2021-07-30 原始请求；2026-01-13 置顶维护说明；2026-11-28 访问,这是 2021 年起的公开请求，有明显自选择偏差；不能推出当下目标客群占比或付费需求。,S5,https://github.com/louislam/uptime-kuma/issues/128
 E6,fact,risks,同页免费功能列表与后面的 SSL 付费说明出现口径差异。,网页观察日 2026-11-28,未对登录后功能和套餐配置做验证，应在采购或对比前再核实。,S1,https://uptimerobot.com/pricing/
+E7,fact,competition,访问时套餐对比表列出 Solo 起价 USD 108/年；页面基础 Solo 档含 10 个监控。,网页观察日 2026-11-28,年付折算为 USD 9/月；与其他产品的配额不同，税费与结账总价未核实。,S1,https://uptimerobot.com/pricing/

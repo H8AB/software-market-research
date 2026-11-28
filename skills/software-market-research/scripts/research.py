@@ -98,6 +98,8 @@ def validate(data):
     root_keys = ("schema_version", "meta", "brief", "sources", "evidence", "claims",
                  "sections", "competitors", "market_model", "build_plan", "decision", "experiments",
                  "gaps", "search_log")
+    if isinstance(data, dict) and "visuals" in data:
+        root_keys += ("visuals",)
     if not c.obj(data, "$", root_keys):
         return c
     if data.get("schema_version") != "1.0":
@@ -209,6 +211,57 @@ def validate(data):
             c.array(s.get("evidence_ids"), p + ".evidence_ids", True)
             if not c.array(s.get("assumptions"), p + ".assumptions", True):
                 c.error(p + ".assumptions", "input provenance or assumptions are required")
+    visuals = data.get("visuals")
+    if visuals is not None and c.obj(visuals, "visuals", ("headline", "summary", "hero_image", "journey", "highlights", "competitor_cards", "pricing_points")):
+        for key, limit in (("headline", 60), ("summary", 180)):
+            c.text(visuals.get(key), "visuals." + key)
+            if isinstance(visuals.get(key), str) and len(visuals[key]) > limit:
+                c.error("visuals." + key, f"maximum {limit} characters; move detail to appendix")
+        images = [("visuals.hero_image", visuals.get("hero_image"))]
+        for collection, keys, texts in (
+            ("journey", ("title", "caption", "icon", "claim_ids"), ("title", "caption", "icon")),
+            ("highlights", ("dimension", "title", "caption", "claim_ids"), ("title", "caption")),
+            ("competitor_cards", ("name", "image", "badge", "price_label", "features", "evidence_ids"), ("name", "badge", "price_label")),
+            ("pricing_points", ("name", "amount", "currency", "unit", "billing_note", "evidence_ids"), ("name", "currency", "unit", "billing_note"))):
+            for i, item in enumerate(c.array(visuals.get(collection), "visuals." + collection)):
+                path = f"visuals.{collection}[{i}]"
+                if not c.obj(item, path, keys):
+                    continue
+                for key in texts:
+                    c.text(item.get(key), path + "." + key)
+                for key in ("claim_ids", "evidence_ids", "features"):
+                    if key in keys:
+                        c.array(item.get(key), path + "." + key, True)
+                for key, maximum in (("title", 60), ("caption", 120)):
+                    if isinstance(item.get(key), str) and len(item[key]) > maximum:
+                        c.error(path + "." + key, f"maximum {maximum} characters")
+                if collection == "highlights":
+                    c.choice(item.get("dimension"), path + ".dimension", DIMENSIONS)
+                if collection in ("journey", "highlights") and not item.get("claim_ids"):
+                    c.error(path, "visual interpretation requires linked claims")
+                if collection == "competitor_cards":
+                    images.append((path + ".image", item.get("image")))
+                if collection == "pricing_points":
+                    c.number(item.get("amount"), path + ".amount")
+                    if not item.get("evidence_ids"):
+                        c.error(path, "numeric price requires evidence")
+        for path, image in images:
+            if image is None:
+                continue
+            if not c.obj(image, path, ("path", "alt", "kind", "caption", "source_url", "captured_at")):
+                continue
+            for key in ("path", "alt", "caption"):
+                c.text(image.get(key), path + "." + key)
+            c.choice(image.get("kind"), path + ".kind", ("screenshot", "illustration"))
+            c.date(image.get("captured_at"), path + ".captured_at", True)
+            if image.get("source_url") is not None and not safe_url(image["source_url"]):
+                c.error(path + ".source_url", "expected public HTTP(S) URL or null")
+            if image.get("kind") == "screenshot" and (not image.get("source_url") or not image.get("captured_at")):
+                c.error(path, "screenshot requires source URL and capture date")
+            if isinstance(image.get("path"), str):
+                asset = Path(image["path"])
+                if asset.is_absolute() or ".." in asset.parts or "\\" in image["path"] or re.match(r"^[A-Za-z]:", image["path"]):
+                    c.error(path + ".path", "must stay relative to the research JSON directory")
     if c.errors:
         return c
 
@@ -251,6 +304,20 @@ def validate(data):
     for i, item in enumerate(data["experiments"]):
         refs(item["claim_ids"], "claims", f"experiments[{i}]")
     refs(decision["claim_ids"], "claims", "decision")
+    if visuals:
+        for name in ("journey", "highlights"):
+            for i, item in enumerate(visuals[name]):
+                refs(item["claim_ids"], "claims", f"visuals.{name}[{i}]")
+        competitor_names = {item["name"] for item in data["competitors"]}
+        for i, card in enumerate(visuals["competitor_cards"]):
+            refs(card["evidence_ids"], "evidence", f"visuals.competitor_cards[{i}]")
+            if card["name"] not in competitor_names:
+                c.error(f"visuals.competitor_cards[{i}]", "unknown competitor name")
+            image = card["image"]
+            if image and image["captured_at"] and image["captured_at"] > meta["as_of"]:
+                c.error(f"visuals.competitor_cards[{i}].image", "capture date is after research as_of")
+        for i, point in enumerate(visuals["pricing_points"]):
+            refs(point["evidence_ids"], "evidence", f"visuals.pricing_points[{i}]")
     if plan is not None:
         refs(plan["claim_ids"], "claims", "build_plan")
     if decision["recommendation"] == "proceed" and plan is None:
@@ -352,11 +419,13 @@ class Report:
                          "</tr></thead><tbody>" + "".join("<tr>" + "".join("<td>" + html.escape(str(v)) + "</td>" for v in row) + "</tr>" for row in rows) + "</tbody></table></div>")
 
 
-def render(data, out):
+def render(data, out, source_dir=None):
     out = Path(out)
     names = ("report.md", "report.html", "evidence.csv")
     if any((out / name).exists() for name in names):
         raise ValueError("Output files already exist; use a fresh --out directory")
+    from report_html import load_media, decision_html
+    media = load_media(data.get("visuals"), Path(source_dir or "."), SKILL_DIR / "assets" / "report-cover.png")
     r = Report()
     zh = data["meta"]["language"] == "zh"
     def tr(a, b):
@@ -454,8 +523,7 @@ def render(data, out):
     out.mkdir(parents=True, exist_ok=True)
     (out / "report.md").write_text("\n".join(r.markdown), encoding="utf-8")
     # Keep the primary HTML concise; the complete audit trail stays expandable.
-    from report_html import decision_html
-    page = decision_html(data, "\n".join(r.html), checks.warnings)
+    page = decision_html(data, "\n".join(r.html), checks.warnings, media)
     (out / "report.html").write_text(page, encoding="utf-8")
     def cell(value):
         value = str(value)
@@ -505,7 +573,7 @@ def main(argv=None):
         if checks.errors or (args.strict and checks.warnings):
             return 1
         if args.command == "render":
-            print(json.dumps({"outputs": render(data, args.out)}, ensure_ascii=False))
+            print(json.dumps({"outputs": render(data, args.out, Path(args.file).resolve().parent)}, ensure_ascii=False))
         return 0
     except (OSError, ValueError, OverflowError, RecursionError) as exc:
         print("Error: " + str(exc), file=sys.stderr)

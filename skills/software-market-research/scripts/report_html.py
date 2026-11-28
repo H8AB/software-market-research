@@ -1,128 +1,212 @@
-"""Decision-first, self-contained HTML with inline vector charts. No JavaScript."""
+"""Image-led offline reports. Images are embedded; evidence stays in the appendix."""
+import base64
 import html
+from pathlib import Path
 
 
 def esc(value):
     return html.escape(str(value), quote=True)
 
 
-def decision_html(data, appendix, warnings):
-    zh = data["meta"]["language"] == "zh"
+def image_uri(path):
+    path = Path(path)
+    if path.stat().st_size > 8 * 1024 * 1024:
+        raise ValueError("Image exceeds 8 MiB: " + path.name)
+    raw = path.read_bytes()
+    if raw.startswith(b'\x89PNG\r\n\x1a\n'):
+        mime = 'image/png'
+    elif raw.startswith(b'\xff\xd8\xff'):
+        mime = 'image/jpeg'
+    elif raw.startswith(b'RIFF') and raw[8:12] == b'WEBP':
+        mime = 'image/webp'
+    else:
+        raise ValueError("Only PNG, JPEG and WebP assets are supported: " + path.name)
+    return 'data:' + mime + ';base64,' + base64.b64encode(raw).decode('ascii')
+
+
+def load_media(visuals, source_dir, default_cover):
+    result = {'default_cover': image_uri(default_cover)}
+    if not visuals:
+        return result
+    root, total = Path(source_dir).resolve(), 0
+    items = [visuals.get('hero_image')] + [c.get('image') for c in visuals['competitor_cards']]
+    for item in items:
+        if not item or item['path'] in result:
+            continue
+        relative = Path(item['path'])
+        if relative.is_absolute() or '..' in relative.parts or '\\' in item['path']:
+            raise ValueError("Image path must stay inside the research directory")
+        path = (root / relative).resolve()
+        try:
+            path.relative_to(root)
+        except ValueError:
+            raise ValueError("Image path escapes research directory") from None
+        total += path.stat().st_size
+        if total > 20 * 1024 * 1024:
+            raise ValueError("Combined image assets exceed 20 MiB")
+        result[item['path']] = image_uri(path)
+    return result
+
+
+PATHS = {
+    'search': '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
+    'team': '<circle cx="9" cy="8" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 5a3 3 0 0 1 0 6M19 14a5 5 0 0 1 3 5v2"/>',
+    'monitor': '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 22h8M12 17v5M5 11h3l2-5 4 8 2-4h3"/>',
+    'bell': '<path d="M6 9a6 6 0 0 1 12 0c0 7 3 7 3 8H3c0-1 3-1 3-8ZM9 21h6"/>',
+    'lock': '<rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V6a5 5 0 0 1 10 0v4M12 15v3"/>',
+    'layers': '<path d="m12 2 10 5-10 5L2 7l10-5ZM2 12l10 5 10-5M2 17l10 5 10-5"/>',
+    'target': '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+    'chart': '<path d="M3 3v18h19M7 16l5-5 4 2 5-8"/>',
+    'route': '<circle cx="5" cy="4" r="2"/><circle cx="19" cy="20" r="2"/><path d="M5 6v8a6 6 0 0 0 6 6h6M9 4h7a4 4 0 0 1 0 8h-4"/>',
+    'shield': '<path d="m12 2 9 4v6c0 5-9 10-9 10S3 17 3 12V6l9-4ZM8 12l3 3 5-6"/>',
+    'code': '<path d="m8 5-6 7 6 7M16 5l6 7-6 7M14 2l-4 20"/>',
+    'check': '<path d="m4 12 5 5L21 5"/>',
+    'stop': '<path d="m7 2-5 5v10l5 5h10l5-5V7l-5-5H7ZM8 8l8 8M16 8l-8 8"/>',
+    'arrow': '<path d="M3 12h18m-7-7 7 7-7 7"/>',
+    'question': '<circle cx="12" cy="12" r="10"/><path d="M9 8a3 3 0 0 1 6 0c0 2-3 3-3 5M12 17v.1"/>',
+    'coin': '<circle cx="12" cy="12" r="10"/><path d="M12 5v14M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8"/>',
+}
+
+
+def icon(name):
+    return '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + PATHS.get(name, PATHS['search']) + '</svg>'
+
+
+def decision_html(data, appendix, warnings, media):
+    zh = data['meta']['language'] == 'zh'
     def t(a, b):
         return a if zh else b
-    meta, decision = data["meta"], data["decision"]
-    state_labels = {'supported': t('有材料支持', 'Supported'), 'hypothesis': t('待验证', 'Hypothesis'), 'unknown': t('未知', 'Unknown')}
-    sources = {s["id"]: s for s in data["sources"]}
-    evidence = {e["id"]: e for e in data["evidence"]}
-    claims = {c["id"]: c for c in data["claims"]}
-    def p(value, cls=""):
+    meta, decision = data['meta'], data['decision']
+    visuals = data.get('visuals') or {}
+    sources = {s['id']: s for s in data['sources']}
+    evidence = {e['id']: e for e in data['evidence']}
+    claims = {c['id']: c for c in data['claims']}
+    states = {'supported': t('有材料支持', 'Supported'), 'hypothesis': t('推断 / 待验证', 'Hypothesis'), 'unknown': t('未知', 'Unknown')}
+    dimensions = [('demand', t('市场需求', 'Demand'), 'team'), ('competition', t('竞争情况', 'Competition'), 'layers'), ('potential', t('市场潜力', 'Potential'), 'chart'), ('distribution', t('获客渠道', 'Distribution'), 'route'), ('risks', t('进入风险', 'Risks'), 'shield')]
+    verdicts = {'proceed': t('值得进入下一阶段', 'Proceed to the next stage'), 'validate': t('有条件值得探索', 'Promising under conditions'), 'pivot': t('换个切入点', 'Change the approach'), 'stop': t('不建议投入当前方案', 'Do not pursue this approach'), 'inconclusive': t('暂不足以判断', 'Insufficient evidence')}
+    glyph = {'proceed': 'check', 'validate': 'search', 'pivot': 'route', 'stop': 'stop', 'inconclusive': 'question'}[decision['recommendation']]
+    def p(value, cls=''):
         return '<p class="' + cls + '">' + esc(value) + '</p>'
     def bullets(values):
         return '<ul>' + ''.join('<li>' + esc(v) + '</li>' for v in values) + '</ul>' if values else ''
     def citations(ids):
-        sids = dict.fromkeys(evidence[eid]["source_id"] for eid in ids)
-        return '<span class="citations">' + ' '.join('<a rel="noreferrer" href="' + esc(sources[sid]["url"]) + '">' + esc(sid) + '</a>' for sid in sids) + '</span>'
-    def title(num, text):
-        return '<h2><span class="section-num">' + num + '</span>' + esc(text) + '</h2>'
-    verdicts = {
-        'proceed': t('值得进入下一阶段', 'Proceed to the next stage'),
-        'validate': t('先验证，再决定开发', 'Validate before building'),
-        'pivot': t('调整切入点，再评估', 'Change the approach, then reassess'),
-        'stop': t('当前不值得投入', 'Do not invest in this approach'),
-        'inconclusive': t('证据不足，暂不下结论', 'Insufficient evidence for a decision'),
-    }
-    labels = list(zip(('demand', 'competition', 'potential', 'distribution', 'risks'),
-                      (t('需求', 'Demand'), t('竞争', 'Competition'), t('潜力', 'Potential'), t('获客', 'Distribution'), t('风险', 'Risks'))))
-    body = '<header><span>SOFTWARE MARKET RESEARCH</span><span>' + esc(meta['as_of']) + '</span></header>'
-    body += '<section class="hero"><div class="eyebrow">' + esc(t('开发决策报告', 'BUILD DECISION BRIEF')) + '</div><h1>' + esc(meta['topic']) + '</h1>'
-    body += '<div class="verdict">' + esc(verdicts[decision['recommendation']]) + '</div>' + p(decision['rationale'])
-    stage_label = t('产品构想', 'Product idea') if meta['stage'] == 'idea' else t('已有产品', 'Existing product')
-    coverage_label = {'live': t('公开资料检索', 'Live research'), 'limited': t('资料获取受限', 'Limited access'), 'offline': t('离线资料分析', 'Offline analysis')}[meta['coverage']]
-    body += '<div class="hero-meta">' + esc(' / '.join(meta['markets']) + ' · ' + stage_label + ' · ' + coverage_label) + '</div></section>'
-    notices = []
+        sids = dict.fromkeys(evidence[eid]['source_id'] for eid in ids)
+        return '<span class="citations">' + ' '.join('<a rel="noreferrer" href="' + esc(sources[sid]['url']) + '">' + esc(sid) + '</a>' for sid in sids) + '</span>'
+    def claim_citations(ids):
+        return citations(list(dict.fromkeys(eid for cid in ids for eid in claims[cid]['evidence_ids'])))
+    def section(number, heading, subtitle=''):
+        return '<div class="section-head"><span class="section-number">' + number + '</span><div><h2>' + esc(heading) + '</h2>' + (p(subtitle, 'muted') if subtitle else '') + '</div></div>'
+    def picture(item, cls=''):
+        if not item:
+            return ''
+        caption = esc(item['caption'])
+        if item['source_url']:
+            caption += ' · <a rel="noreferrer" href="' + esc(item['source_url']) + '">' + esc(t('来源', 'Source')) + '</a> · ' + esc(item['captured_at'])
+        return '<figure class="' + cls + '"><img loading="lazy" src="' + media[item['path']] + '" alt="' + esc(item['alt']) + '"><figcaption>' + caption + '</figcaption></figure>'
+
+    body = '<header><a class="wordmark" href="#">' + icon('search') + ' SOFTWARE / MARKET</a><span>' + esc(meta['as_of']) + '</span></header>'
+    body += '<section class="hero"><div class="hero-copy"><span class="eyebrow">' + esc(t('公开信息 · 开发决策', 'PUBLIC EVIDENCE · BUILD DECISION')) + '</span><h1>' + esc(visuals.get('headline') or meta['topic']) + '</h1>'
+    body += '<div class="verdict verdict-' + decision['recommendation'] + '">' + icon(glyph) + '<strong>' + esc(verdicts[decision['recommendation']]) + '</strong></div>' + p(visuals.get('summary') or decision['rationale'], 'hero-summary')
+    body += '<a class="detail-link" href="#full-analysis">' + esc(t('查看完整论证', 'Read the full analysis')) + ' ' + icon('arrow') + '</a></div>'
+    if visuals.get('hero_image'):
+        body += picture(visuals['hero_image'], 'cover-art')
+    else:
+        body += '<figure class="cover-art"><img src="' + media['default_cover'] + '" alt="' + esc(t('开发者比较软件方案的概念插画', 'Conceptual illustration of a developer comparing software alternatives')) + '"><figcaption>' + esc(t('AI 概念插画 · 非产品界面或研究证据', 'AI conceptual illustration · not product UI or research evidence')) + '</figcaption></figure>'
+    body += '</section><div class="scope-strip">' + icon('target') + '<span>' + esc(' / '.join(meta['markets'])) + '</span><span>' + esc(t('本报告样本', 'Report sample')) + ': ' + str(len(data['sources'])) + esc(t(' 个来源', ' sources')) + ' / ' + str(len(data['competitors'])) + esc(t(' 个方案', ' alternatives')) + '</span>'
     if meta['demo']:
-        notices.append(t('演示试跑 · 定向公开资料样本，不能当作完整市场结论。', 'DEMO · Targeted public-source scan, not a complete market study.'))
+        body += '<b>' + esc(t('演示 · 非全市场调查', 'DEMO · not a census')) + '</b>'
     if meta['status'] == 'draft':
-        notices.append(t('草稿 · 研究尚未完成。', 'DRAFT · Research is incomplete.'))
-    if notices:
-        body += '<aside class="notice">' + '<br>'.join(esc(n) for n in notices) + '</aside>'
-    body += '<div class="scope">' + p(t('研究对象', 'Scope'), 'small-label') + p(data['brief']['buyer']) + p(data['brief']['decision_question'], 'muted') + '</div>'
-    body += title('01', t('为什么这样判断', 'Why this decision'))
-    body += '<div class="findings">'
-    for dimension, label in labels:
+        body += '<b>' + esc(t('草稿', 'DRAFT')) + '</b>'
+    body += '</div>'
+
+    journey = visuals.get('journey') or []
+    if journey:
+        body += section('01', t('需求场景，一张图看懂', 'The customer job, at a glance'), t('公开材料的场景整理；箭头表示任务关系，不表示购买转化。', 'Synthesis of public materials; arrows show tasks, not conversion.'))
+        body += '<figure class="journey" aria-label="' + esc(t('客户需求流程图', 'Customer job diagram')) + '">'
+        for index, step in enumerate(journey):
+            body += '<div class="journey-step"><span class="step-art">' + icon(step['icon']) + '</span><span class="step-index">' + str(index + 1).zfill(2) + '</span><h3>' + esc(step['title']) + '</h3>' + p(step['caption']) + claim_citations(step['claim_ids']) + '</div>'
+            if index < len(journey) - 1:
+                body += '<span class="flow-arrow">' + icon('arrow') + '</span>'
+        body += '</figure>'
+
+    body += section('02', t('用户眼前，已经有什么', 'What customers can choose today'), t('竞品图册 · 公开页面截图，不代表登录实测。', 'Visual catalogue · public pages, not hands-on testing.'))
+    cards = {c['name']: c for c in visuals.get('competitor_cards', [])}
+    body += '<div class="competitor-gallery">'
+    for comp in data['competitors']:
+        card = cards.get(comp['name'])
+        body += '<article class="product-card">'
+        if card and card['image']:
+            body += picture(card['image'], 'product-image')
+        else:
+            body += '<div class="product-symbol">' + icon('code' if comp['relationship'] == 'substitute' else 'monitor') + '</div>'
+        relationship = {'direct': t('直接竞品', 'Direct'), 'adjacent': t('相邻平台', 'Adjacent'), 'substitute': t('替代方案', 'Substitute')}[comp['relationship']]
+        body += '<div class="product-info"><div class="product-heading"><h3>' + esc(comp['name']) + '</h3><span class="tag">' + esc(card['badge'] if card else relationship) + '</span></div>'
+        if card:
+            body += '<div class="price-label">' + icon('coin') + esc(card['price_label']) + '</div><div class="feature-chips">' + ''.join('<span>' + icon('check') + esc(f) + '</span>' for f in card['features']) + '</div>' + citations(card['evidence_ids'])
+        else:
+            body += p(comp['positioning'], 'muted') + citations(comp['evidence_ids'])
+        body += '</div></article>'
+    body += '</div>'
+
+    prices = visuals.get('pricing_points') or []
+    if len(prices) >= 2 and len({(v['currency'], v['unit']) for v in prices}) == 1:
+        body += '<figure class="price-chart"><div class="chart-heading">' + icon('coin') + '<div><h3>' + esc(t('公开套餐价格参照', 'Published plan price reference')) + '</h3>' + p(prices[0]['currency'] + ' / ' + prices[0]['unit'], 'muted') + '</div></div>'
+        maximum = max([point['amount'] for point in prices] + [1])
+        svg = '<svg role="img" aria-labelledby="price-chart-title" viewBox="0 0 840 ' + str(100 + 64 * len(prices)) + '"><title id="price-chart-title">' + esc(t('公开套餐价格，配置不同，不作等价比价', 'Published prices; configurations differ')) + '</title>'
+        for i, point in enumerate(prices):
+            y, width = 15 + i * 64, point['amount'] / maximum * 430
+            svg += f'<text x="0" y="{y + 20}">{esc(point["name"])}</text><rect x="250" y="{y}" width="{width:.2f}" height="30" rx="4" fill="#39785e"/><text x="{260 + width:.2f}" y="{y + 21}">{point["amount"]:g}</text>'
+        bottom = 15 + len(prices) * 64
+        svg += f'<line x1="250" x2="680" y1="{bottom}" y2="{bottom}" stroke="#b8c8ba"/><text x="250" y="{bottom + 24}">0</text><text x="640" y="{bottom + 24}">{maximum:g}</text><text x="425" y="{bottom + 49}">{esc(prices[0]["currency"] + " / " + prices[0]["unit"])}</text></svg>'
+        body += svg + '<figcaption>' + esc(t('配置与配额不同；折算价不代表等价性或最低总成本。', 'Quotas and features differ; normalized prices do not imply equivalent value or total cost.'))
+        for point in prices:
+            body += '<div>' + esc(point['billing_note']) + ' ' + citations(point['evidence_ids']) + '</div>'
+        body += '</figcaption></figure>'
+
+    body += section('03', t('机会判断：图解五个维度', 'The opportunity in five dimensions'), t('颜色区分证据状态，不是市场评分。', 'Colors indicate evidence status, not market scores.'))
+    highlights = {h['dimension']: h for h in visuals.get('highlights', [])}
+    body += '<div class="opportunity-map">'
+    for dimension, label, name in dimensions:
         if not data['sections'][dimension]:
             continue
-        claim = claims[data['sections'][dimension][0]]
-        body += '<article class="finding"><div class="small-label">' + esc(label) + ' <span class="tag">' + esc(state_labels[claim['status']]) + '</span></div>'
-        body += p(claim['text']) + citations(claim['evidence_ids']) + p(claim['implication'], 'muted') + '</article>'
-    body += '</div>'
-    body += title('02', t('竞争版图：用户还可以选什么', 'Competitive landscape: available alternatives'))
-    for relationship, label in [('direct', t('直接竞品', 'Direct')), ('adjacent', t('相邻平台', 'Adjacent')), ('substitute', t('替代方案', 'Substitutes'))]:
-        comps = [c for c in data['competitors'] if c['relationship'] == relationship]
-        if comps:
-            body += '<div class="lane"><div class="lane-label">' + esc(label) + '</div><div class="lane-items">'
-            for c in comps:
-                body += '<article class="competitor"><h3>' + esc(c['name']) + '</h3>' + p(c['positioning']) + p(c['pricing'], 'muted') + citations(c['evidence_ids']) + '</article>'
-            body += '</div></div>'
-    body += p(t('图示按替代关系分组，不代表份额、排名或产品质量。', 'Grouped by relationship; no market share, ranking or quality is implied.'), 'caption')
-    body += title('03', t('证据覆盖：哪里仍需验证', 'Evidence coverage: what still needs validation'))
-    statuses = [('supported', '#236b55'), ('hypothesis', '#aaa16c'), ('unknown', '#d8ddd7')]
-    counts = {dim: {status: sum(claims[cid]['status'] == status for cid in data['sections'][dim]) for status, _ in statuses} for dim, _ in labels}
-    maximum = max([sum(v.values()) for v in counts.values()] + [1])
-    chart = '<svg role="img" aria-labelledby="evidence-chart-title" viewBox="0 0 720 252"><title id="evidence-chart-title">' + esc(t('本报告各维度的结论状态数量，单位：条', 'Claim status counts by dimension, unit: claims')) + '</title>'
-    for i, (dim, label) in enumerate(labels):
-        y = 24 + i * 37
-        chart += f'<text x="0" y="{y + 16}">{esc(label)}</text>'
-        x = 105
-        for status, color in statuses:
-            count = counts[dim][status]
-            width = 480 * count / maximum
-            if width:
-                chart += f'<rect x="{x:.2f}" y="{y}" width="{width:.2f}" height="23" fill="{color}"></rect>'
-                x += width
-        chart += f'<text x="{x + 10:.2f}" y="{y + 16}">{sum(counts[dim].values())}</text>'
-    chart += '<line x1="105" y1="217" x2="585" y2="217" stroke="#b9c3b9"></line><text x="105" y="241">0</text><text x="575" y="241">' + str(maximum) + '</text><text x="310" y="241">' + esc(t('结论数（条）', 'Claim count')) + '</text></svg>'
-    body += '<figure>' + chart + '<div class="legend">' + ''.join('<span><i style="background:' + color + '"></i>' + esc(state_labels[status]) + '</span>' for status, color in statuses) + '</div><figcaption>'
-    body += esc(t('来源：本报告结论台账 · ', 'Source: this report’s claim ledger · ') + meta['as_of']) + '<br>' + esc(t('数量仅描述报告内容，不代表市场置信度；材料是否支持结论仍需审查。', 'Counts describe this report, not market confidence. Supported claims still require semantic review.')) + '</figcaption></figure>'
+        item = highlights.get(dimension)
+        claim = claims[item['claim_ids'][0]] if item and item['claim_ids'] else claims[data['sections'][dimension][0]]
+        body += '<article class="signal signal-' + claim['status'] + '"><div class="signal-art">' + icon(name) + '</div><div class="signal-copy"><span class="small-label">' + esc(label) + '</span><h3>' + esc(item['title'] if item else states[claim['status']]) + '</h3>'
+        if item:
+            body += p(item['caption'])
+        body += '<span class="state">' + esc(states[claim['status']]) + '</span> ' + claim_citations(item['claim_ids'] if item else [claim['id']]) + '</div></article>'
+    body += '<article class="decision-node">' + icon(glyph) + '<span>' + esc(t('当前建议', 'Recommendation')) + '</span><strong>' + esc(verdicts[decision['recommendation']]) + '</strong></article></div>'
+
     model = data['market_model']
     if model:
         from research import calculate
         scenarios = sorted(model['scenarios'], key=lambda s: ('low', 'base', 'high').index(s['name']))
         values = [calculate(s)['som_arr'] for s in scenarios]
-        scale = max(values + [1])
-        body += title('04', t('市场潜力：期末年化收入情景', 'Potential: ARR scenarios at horizon'))
-        svg = '<svg role="img" aria-labelledby="scenario-title" viewBox="0 0 720 200"><title id="scenario-title">' + esc(f"SOM ARR ({model['currency']}) at {model['horizon_months']} months") + '</title>'
+        maximum = max(values + [1])
+        body += section('04', t('市场潜力：收入情景', 'Potential: revenue scenarios'), t('期末 ARR，不是累计收入；输入与假设见附录。', 'ARR at horizon, not cumulative revenue; assumptions are in the appendix.'))
+        svg = '<svg role="img" aria-labelledby="scenario-title" viewBox="0 0 840 230"><title id="scenario-title">' + esc(f"SOM ARR ({model['currency']}) at {model['horizon_months']} months") + '</title>'
         for i, (s, value) in enumerate(zip(scenarios, values)):
-            y = 16 + i * 46
-            width = 420 * value / scale
-            svg += f'<text x="0" y="{y + 20}">{s["name"]}</text><rect x="90" y="{y}" width="{width:.2f}" height="28" fill="#236b55"></rect><text x="{100 + width:.2f}" y="{y + 20}">{value:,.2f}</text>'
-        svg += '<text x="90" y="184">' + esc('SOM ARR (' + model['currency'] + ')') + '</text></svg>'
-        body += '<figure>' + svg + '<figcaption>' + esc(t('情景推算，非预测保证或累计收入；输入、假设、TAM/SAM 和敏感性见附录。', 'Scenarios, not guaranteed or cumulative revenue; inputs, assumptions, TAM/SAM and sensitivity are in the appendix.')) + '</figcaption></figure>'
-    else:
-        body += title('04', t('市场潜力：规模有待验证', 'Potential: sizing remains unresolved'))
-        body += p(t('本次未获得可靠的付费账户与转化基数，规模金额保留未知；当前方向建议仍可依据竞争、需求与触达条件给出。', 'Reliable account and conversion baselines are unavailable, so market size remains unknown. Directional recommendations can still use competition, demand and distribution evidence.'), 'callout')
+            y, width = 16 + i * 53, 520 * value / maximum
+            svg += f'<text x="0" y="{y + 24}">{s["name"]}</text><rect x="100" y="{y}" width="{width:.2f}" height="34" rx="4" fill="#39785e"/><text x="{112 + width:.2f}" y="{y + 24}">{value:,.2f}</text>'
+        svg += '<text x="100" y="213">' + esc('SOM ARR (' + model['currency'] + ')') + '</text></svg>'
+        body += '<figure class="model-chart">' + svg + '<figcaption>' + esc(str(model['horizon_months']) + t(' 个月末 · 情景推算', ' months · scenario estimates')) + '</figcaption></figure>'
+
     plan = data['build_plan']
-    if plan or data['experiments']:
-        body += title('05', t('怎么做：下一步路线', 'How to proceed: next steps') if plan else t('后续可选建议', 'Optional follow-up'))
     if plan:
+        body += section('05', t('值得做时，按这条路线开始', 'How to start building'))
         if decision['recommendation'] != 'proceed':
-            body += p(t('以下为条件路线：前置实验通过后再投入开发。', 'Conditional roadmap: build only after validation passes.'), 'notice')
-        body += '<div class="plan"><div>' + p(t('首个客群与切入点', 'First customer and wedge'), 'small-label') + p(plan['customer']) + p(plan['wedge']) + '</div><div>'
-        body += p(t('最小版本', 'Minimum product'), 'small-label') + bullets(plan['mvp_features']) + '</div></div>'
-        body += p(t('定价假设：', 'Pricing hypothesis: ') + plan['pricing_hypothesis']) + p(t('首批客户：', 'First customers: ') + plan['first_channel'])
-        body += '<ol class="roadmap">'
+            body += p(t('条件路线：前置验证通过后执行。', 'Conditional roadmap: proceed only after validation.'), 'notice')
+        body += '<div class="build-map"><div>' + icon('target') + p(plan['customer']) + p(plan['wedge'], 'muted') + '</div><div>' + icon('code') + '<h3>' + esc(t('最小版本', 'Minimum product')) + '</h3>' + bullets(plan['mvp_features']) + '</div></div><ol class="roadmap">'
         for step in plan['milestones']:
-            body += '<li><strong>' + esc(step['name']) + '</strong>' + p(step['deliverable']) + p(t('验收门槛：', 'Gate: ') + step['gate'], 'muted') + p(str(step['effort_days']) + t(' 人天（估计）', ' person-days (estimate)'), 'caption') + '</li>'
-        body += '</ol>'
-    for i, exp in enumerate(data['experiments'], 1):
-        body += '<article class="experiment"><div class="small-label">' + esc(t('验证实验 ', 'Experiment ') + str(i)) + '</div><h3>' + esc(exp['hypothesis']) + '</h3>'
-        body += p(exp['method']) + '<dl><dt>' + esc(t('衡量', 'Measure')) + '</dt><dd>' + esc(exp['metric']) + '</dd><dt>' + esc(t('通过', 'Pass')) + '</dt><dd>' + esc(exp['pass_threshold']) + '</dd><dt>' + esc(t('未通过', 'If failed')) + '</dt><dd>' + esc(exp['fail_action']) + '</dd></dl></article>'
-    body += '<div class="closing"><div><h3>' + esc(t('什么可能推翻判断', 'What could overturn the decision')) + '</h3>' + bullets(decision['counterarguments'] + decision['revisit_triggers']) + '</div><div><h3>' + esc(t('当前边界', 'Current limitations')) + '</h3>' + bullets(data['brief']['constraints'][:1] + data['gaps'][:3]) + p(t('完整范围与资料缺口见附录。', 'Full scope and gaps are listed in the appendix.'), 'caption') + '</div></div>'
+            body += '<li><h3>' + esc(step['name']) + '</h3>' + p(step['deliverable']) + p(step['gate'], 'muted') + '<small>' + esc(str(step['effort_days']) + t(' 人天（估计）', ' person-days (estimate)')) + '</small></li>'
+        body += '</ol>' + p(plan['pricing_hypothesis'], 'caption') + p(plan['first_channel'], 'caption')
+
+    body += '<details id="full-analysis"><summary>' + icon('layers') + esc(t('展开分析详情、反证、来源与检索记录', 'Expand analysis, counterarguments, sources and search log')) + icon('arrow') + '</summary><div class="appendix">' + appendix + '</div></details>'
     if warnings:
-        body += '<aside class="notice"><strong>' + esc(t('机械检查提示', 'Mechanical check warnings')) + '</strong>' + bullets(warnings) + '</aside>'
-    body += '<details><summary>' + esc(t('展开完整分析、证据与检索记录', 'Expand full analysis, evidence and search log')) + '</summary><div class="appendix">' + appendix + '</div></details>'
-    body += '<footer>' + esc(t('可追溯的开发决策 · 来源数量不等于结论正确 · 所有图表均由本报告数据生成', 'Traceable build decisions · Source counts do not prove correctness · All charts use this report’s data')) + '</footer>'
-    style = '''
-    :root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f5f6f1;color:#1f3028;font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1100px;margin:auto;padding:28px 36px}header{display:flex;justify-content:space-between;font-size:11px;letter-spacing:1.6px;color:#637066;margin:0 0 25px}.hero{background:#203d31;color:#fff;padding:38px 40px}.eyebrow{font-size:12px;letter-spacing:2px;color:#c2d8bc}h1{font-size:24px;line-height:1.45;font-weight:500;margin:14px 0 28px;max-width:800px}.verdict{font-size:32px;line-height:1.35;font-weight:650}.hero p{max-width:850px;color:#e4ece3;margin:20px 0}.hero-meta{font-size:12px;color:#c0d2c2}h2{font-size:21px;font-weight:600;margin:44px 0 22px;line-height:1.45}h3{font-size:17px;margin:0 0 8px}.section-num{display:inline-block;color:#758574;font-size:12px;margin-right:18px;font-weight:400}p{margin:8px 0;overflow-wrap:anywhere}a{color:#236b55}ul{padding-left:22px}li{margin-bottom:7px}.scope{border-bottom:1px solid #cbd3c8;padding:24px 0}.small-label{font-size:12px;font-weight:600;letter-spacing:1px;color:#4e6759}.muted,.caption,figcaption{color:#68766c;font-size:13px}.notice{padding:12px 18px;background:#eee9d7;color:#615c40;font-size:13px;margin-top:16px}.findings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px}.finding{border-top:1px solid #cbd3c8;padding:13px 0}.finding p{font-size:15px}.tag{font-size:10px;margin-left:8px;color:#6e786c;font-weight:400;letter-spacing:0}.citations{font-size:11px}.citations a{margin-right:7px}.lane{display:grid;grid-template-columns:105px 1fr;border-top:1px solid #cbd3c8;padding:18px 0;gap:20px}.lane-label{font-size:12px;color:#617261;padding-top:4px}.lane-items{display:flex;flex-wrap:wrap;gap:22px}.competitor{flex:1 1 260px;background:#fff;padding:18px}.competitor p{font-size:14px}figure{margin:0;background:#fff;padding:24px}svg{display:block;width:100%;height:auto;max-width:760px}svg text{font-size:14px;fill:#3d5143;font-family:system-ui,sans-serif}.legend{display:flex;gap:22px;font-size:12px;margin:5px 0 12px}.legend i{display:inline-block;width:10px;height:10px;margin-right:7px}figcaption{border-top:1px solid #e0e5db;padding-top:12px}.callout{border-left:3px solid #849e83;padding:15px 22px;background:#eef1e8}.plan,.closing{display:grid;grid-template-columns:1fr 1fr;gap:32px}.roadmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:25px;list-style:none;counter-reset:step;padding:0;margin:24px 0}.roadmap li{border-top:3px solid #849e83;padding:15px 0}.roadmap li:before{counter-increment:step;content:counter(step,decimal-leading-zero);display:block;color:#6c826d;font-size:13px;margin-bottom:8px}.experiment{background:#fff;padding:24px;margin-top:20px}dl{display:grid;grid-template-columns:65px 1fr;gap:8px 15px;font-size:14px}dt{color:#6a7b6b}dd{margin:0}.closing{border-top:1px solid #cbd3c8;margin-top:36px;padding-top:24px;font-size:14px}.closing h3{font-size:15px}details{border-top:1px solid #cbd3c8;margin-top:28px}summary{cursor:pointer;padding:18px 0;font-size:14px;color:#236b55}.appendix{background:#fff;padding:24px;font-size:14px}.appendix h1{color:#203d31}.appendix h2{font-size:19px}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #d9dfd5;padding:9px;min-width:90px}footer{font-size:11px;color:#748171;margin:30px 0 10px}@media(max-width:650px){main{padding:16px}.hero{padding:25px}.verdict{font-size:26px}.findings,.plan,.closing{grid-template-columns:1fr}.lane{grid-template-columns:1fr;gap:8px}.legend{gap:12px}figure{padding:12px}}@media print{body{background:white}main{padding:0}.hero{background:white;color:#203d31;border-bottom:2px solid #203d31}.hero p,.hero-meta,.eyebrow{color:#425b49}h2,h3{break-after:avoid}.experiment,.competitor{break-inside:avoid}details{display:none}}
-    '''
-    return '<!doctype html><html lang="' + meta['language'] + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>' + esc(meta['topic']) + '</title><style>' + style + '</style></head><body><main>' + body + '</main></body></html>'
+        body += '<details><summary>' + icon('shield') + esc(t('资料检查提示', 'Research check notices')) + '</summary>' + bullets(warnings) + '</details>'
+    body += '<footer>' + icon('shield') + esc(t('公开信息研究 · 插画与截图均已标注性质 · 样本不代表全市场', 'Public-source research · image origins are labelled · samples are not a census')) + '</footer>'
+    css = """
+    :root{color-scheme:light;--ink:#22372d;--green:#39785e;--paper:#f4f5ef;--muted:#68756c;--line:#dce2d7;--orange:#cc7a51}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1240px;padding:22px 40px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;font-size:11px;letter-spacing:1.7px;color:var(--muted);margin-bottom:24px}.wordmark{display:flex;align-items:center;gap:9px;text-decoration:none}.icon{width:24px;height:24px;flex-shrink:0;vertical-align:middle}header .icon{width:19px;height:19px}a{color:var(--green)}p{margin:7px 0;overflow-wrap:anywhere}h1{font-size:30px;line-height:1.4;margin:16px 0 25px;max-width:400px;letter-spacing:-.7px}h2{font-size:22px;line-height:1.4;margin:0}h3{font-size:17px;line-height:1.45;margin:0 0 7px}figure{margin:0}img{display:block;width:100%;height:auto}.hero{display:grid;grid-template-columns:.78fr 1.22fr;background:#f4ead8;border:1px solid #e8dfcc;min-height:350px;overflow:hidden}.hero-copy{padding:30px 0 30px 32px;align-self:center}.eyebrow{font-size:11px;letter-spacing:1.7px;color:#6e785e}.hero-summary{font-size:14px;color:#64705b;max-width:365px;margin:16px 0}.verdict{display:flex;align-items:flex-start;gap:9px;color:#a65133;font-size:20px;line-height:1.4}.verdict-proceed{color:var(--green)}.verdict .icon{width:25px;height:25px}.detail-link{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-size:12px}.detail-link .icon{width:18px}.cover-art{display:flex;flex-direction:column;justify-content:center}.cover-art img{height:100%;min-height:315px;object-fit:cover}.cover-art figcaption{font-size:9px;color:#8a8774;padding:4px 10px;text-align:right;background:#f4ead8}.scope-strip{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:16px 0;font-size:11px;color:var(--muted);border-bottom:1px solid var(--line)}.scope-strip .icon{width:18px}.scope-strip b{font-size:10px;color:#9b7048;font-weight:500;margin-left:auto}.section-head{display:flex;gap:18px;align-items:flex-start;margin:36px 0 18px}.section-number{font:13px/1.8 ui-monospace,monospace;color:var(--orange);padding-top:2px}.section-head p{font-size:12px}.muted,.caption{color:var(--muted);font-size:12px}.journey{display:flex;align-items:center;justify-content:space-between;background:#e9eee2;padding:30px 32px;gap:12px}.journey-step{text-align:center;flex:1;min-width:0}.step-art{display:flex;align-items:center;justify-content:center;width:100px;height:90px;margin:0 auto 14px;background:#d6e1cb;border-radius:24px 7px 24px 7px;color:#3b6550}.step-art .icon{width:53px;height:53px;stroke-width:1.25}.step-index{font:10px ui-monospace,monospace;color:#7b8a70}.journey h3{font-size:16px;margin:3px 0}.journey p{font-size:12px;color:var(--muted)}.flow-arrow{color:#8ea17c;align-self:flex-start;margin-top:35px}.flow-arrow .icon{width:30px;height:30px}.citations{font-size:10px;display:inline-flex;gap:7px}.citations a{text-decoration:underline;text-underline-offset:3px}.competitor-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.product-card{background:white;border:1px solid var(--line);overflow:hidden}.product-image{background:#ecede6}.product-image img{height:225px;object-fit:cover;object-position:top}.product-image figcaption{padding:6px 14px;font-size:10px;color:var(--muted);border-bottom:1px solid var(--line)}.product-symbol{background:#dfe8d8;height:200px;display:flex;align-items:center;justify-content:center}.product-symbol .icon{width:84px;height:84px;stroke-width:.9;color:#6e9073}.product-info{padding:17px 20px 18px}.product-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.tag{font-size:10px;color:#798471;white-space:nowrap}.price-label{display:flex;gap:8px;align-items:center;font-size:17px;margin:8px 0}.price-label .icon{width:19px;color:var(--orange)}.feature-chips{display:flex;flex-wrap:wrap;gap:7px 14px;font-size:11px;color:var(--muted);margin:10px 0}.feature-chips .icon{width:13px;height:13px;margin-right:5px}.price-chart,.model-chart{margin-top:24px;background:white;padding:24px 28px;border:1px solid var(--line)}.chart-heading{display:flex;gap:10px;align-items:center}.chart-heading>.icon{width:36px;height:36px;color:var(--orange)}.price-chart svg[role],.model-chart svg{width:100%;height:auto;max-width:900px;display:block;margin:15px 0}.price-chart svg text,.model-chart svg text{font:16px system-ui,sans-serif;fill:#4d6353}figcaption{font-size:11px;color:var(--muted)}figcaption>div{margin-top:6px}.opportunity-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.signal{display:flex;gap:15px;padding:21px 17px;background:#fff;border:1px solid var(--line);min-width:0}.signal-art{width:58px;height:65px;display:flex;align-items:center;justify-content:center;background:#e1ebd9;border-radius:5px 20px 5px 20px;flex-shrink:0;color:#4f7858}.signal-art .icon{width:36px;height:36px;stroke-width:1.3}.signal-hypothesis .signal-art{background:#eee4ce;color:#9b855b}.signal-unknown .signal-art{background:#e8eae4;color:#8e9788}.small-label{font-size:10px;color:var(--muted)}.signal h3{font-size:15px;margin:5px 0}.signal p{font-size:11px;color:var(--muted)}.state{font-size:9px;color:#8b9586}.decision-node{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:#294d3b;color:#fff;padding:24px;text-align:center}.decision-node .icon{width:44px;height:44px;stroke-width:1.2}.decision-node span{font-size:11px;color:#b7ccac}.decision-node strong{font-size:19px}.build-map{display:grid;grid-template-columns:1fr 1fr;gap:20px}.build-map>div{background:#e7eedf;padding:28px}.build-map .icon{width:60px;height:60px;color:#608168;stroke-width:1.1;margin-bottom:15px}.build-map ul{font-size:13px;padding-left:20px}.roadmap{display:flex;list-style:none;gap:20px;padding:0;counter-reset:stage}.roadmap li{flex:1;border-top:3px solid #9cb38f;padding:20px 12px 10px 0;min-width:0}.roadmap li:before{counter-increment:stage;content:counter(stage,decimal-leading-zero);display:block;font:30px/1.4 ui-monospace,monospace;color:#99ae8e}.roadmap h3{font-size:15px}.roadmap p,.roadmap small{font-size:12px}.notice{background:#eee4ce;padding:12px;font-size:12px}details{margin-top:30px;border-top:1px solid #cdd7c6}summary{display:flex;align-items:center;gap:12px;cursor:pointer;padding:20px 0;font-size:13px;color:var(--green)}summary>.icon:last-child{margin-left:auto;width:18px}details[open]>summary>.icon:last-child{transform:rotate(90deg)}.appendix{background:white;padding:25px;font-size:14px}.appendix h1{font-size:25px;max-width:none}.appendix h2{margin:30px 0 13px;font-size:20px}.appendix h3{margin:18px 0 8px}.appendix ul{padding-left:20px}.appendix .scroll{overflow:auto}.appendix table{border-collapse:collapse;width:100%;font-size:12px}.appendix th,.appendix td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:9px;min-width:90px}footer{display:flex;align-items:center;gap:9px;font-size:10px;color:#84917e;margin:22px 0 8px}footer .icon{width:16px;height:16px}@media(max-width:900px){.opportunity-map{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr 1.1fr}.hero-copy{padding-left:22px}h1{font-size:25px}.journey{padding:22px 16px}.step-art{width:76px;height:76px}.journey h3{font-size:14px}}@media(max-width:650px){main{padding:15px}.hero{grid-template-columns:1fr}.hero-copy{padding:24px 24px 10px}h1{font-size:26px;max-width:none;margin:10px 0 16px}.hero-summary{max-width:none;margin:12px 0}.cover-art img{min-height:0;max-height:255px;object-fit:cover;object-position:center}.cover-art figcaption{text-align:center}.scope-strip{gap:8px 12px;font-size:10px}.scope-strip b{margin-left:0}.section-head{margin:28px 0 14px;gap:10px}h2{font-size:19px}.journey{display:grid;grid-template-columns:1fr 1fr;gap:22px 12px}.flow-arrow{display:none}.step-art{width:88px;height:75px;margin-bottom:7px}.journey-step h3{font-size:15px}.competitor-gallery{grid-template-columns:1fr;gap:18px}.product-image img{height:auto;aspect-ratio:1.6;object-fit:cover}.product-info{padding:14px 16px}.opportunity-map{grid-template-columns:1fr}.signal{padding:16px;gap:18px}.signal-art{width:69px;height:69px}.signal-art .icon{width:42px;height:42px}.signal h3{font-size:17px}.signal p{font-size:12px}.decision-node{flex-direction:row;flex-wrap:wrap;padding:20px}.decision-node .icon{width:31px;height:31px}.decision-node span{display:none}.price-chart,.model-chart{padding:18px 14px}.price-chart svg text,.model-chart svg text{font-size:22px}.build-map{grid-template-columns:1fr}.roadmap{flex-direction:column;gap:5px}.roadmap li{padding:15px}.roadmap li:before{font-size:22px}footer{align-items:flex-start}.appendix{padding:16px}summary{font-size:12px}}@media print{body{background:white}main{padding:0}.hero,.journey,.decision-node{-webkit-print-color-adjust:exact;print-color-adjust:exact}.product-card,.signal,figure{break-inside:avoid}h2,h3{break-after:avoid}details{display:none}a{color:inherit;text-decoration:none}}
+    """
+    return '<!doctype html><html lang="' + meta['language'] + '"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>' + esc(meta['topic']) + '</title><style>' + css + '</style></head><body><main>' + body + '</main></body></html>'
+

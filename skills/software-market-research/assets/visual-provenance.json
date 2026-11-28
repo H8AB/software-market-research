@@ -1,0 +1,8 @@
+{
+  "asset": "report-cover.png",
+  "kind": "AI conceptual illustration",
+  "tool": "Built-in imagegen",
+  "created_at": "2026-11-28",
+  "prompt": "Use case: illustration-story. Asset type: wide editorial hero illustration for an evidence-based software market research report helping developers decide whether to build a product. Main scene: a thoughtful software developer seated at a minimal desk, inspecting three distinct generic software interface panels arranged in an airy isometric workspace; to the right a small carefully chosen path of modular building blocks suggests focused product development, beside a magnifying glass and a branching path. Visual story: compare existing alternatives before investing engineering effort. Style: sophisticated flat editorial illustration, crisp shapes with restrained soft dimensional shading and subtle paper texture, spacious elegant composition, warm ivory background, forest green and sage, small coral-orange accents, charcoal details. Landscape 16:9. Main scene centered and generous margins all around so it can be cropped responsively. No readable text, no words, no letters, no numbers, no logos, no watermark, no factual charts or invented metrics, no photorealism, no glossy 3D, no gradients. This is a conceptual editorial illustration, not a product screenshot.",
+  "purpose": "Editorial illustration only; not product UI, observed data or research evidence."
+}

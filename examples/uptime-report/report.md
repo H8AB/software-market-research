@@ -159,6 +159,10 @@ stop: 不建议两人团队再做同质化的通用监控产品。公开样本�
 
 未对登录后功能和套餐配置做验证，应在采购或对比前再核实。 
 
+\[E7\] fact / competition / 网页观察日 2026-11-28 — 访问时套餐对比表列出 Solo 起价 USD 108/年；页面基础 Solo 档含 10 个监控。 [S1](<https://uptimerobot.com/pricing/>)
+
+年付折算为 USD 9/月；与其他产品的配额不同，税费与结账总价未核实。 
+
 ## 来源台账
 
 \[S1\] UptimeRobot pricing · UptimeRobot · official · accessed 2026-11-28 · published unknown [S1](<https://uptimerobot.com/pricing/>)
