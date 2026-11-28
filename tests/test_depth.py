@@ -79,7 +79,7 @@ class DecisionDepthTests(unittest.TestCase):
         self.assertEqual(research.validate(self.data).errors, [])
         with tempfile.TemporaryDirectory() as target:
             research.render(self.data, target, ROOT / 'examples')
-            page = (Path(target) / 'report.html').read_text()
+            page = (Path(target) / 'report.html').read_text(encoding='utf-8')
             self.assertIn('data-diagram="segment-switching"', page)
             self.assertNotIn('data-diagram="unit-economics"', page)
 
@@ -87,10 +87,10 @@ class DecisionDepthTests(unittest.TestCase):
         self.data['analysis']['segments'][0]['paid_switch'] = '<img src=x onerror=alert(1)>'
         with tempfile.TemporaryDirectory() as target:
             research.render(self.data, target, ROOT / 'examples')
-            page = (Path(target) / 'report.html').read_text()
+            page = (Path(target) / 'report.html').read_text(encoding='utf-8')
             self.assertNotIn('<img src=x', page)
             self.assertIn('&lt;img src=x', page)
-            markdown = (Path(target) / 'report.md').read_text()
+            markdown = (Path(target) / 'report.md').read_text(encoding='utf-8')
             self.assertIn('Break-even accounts', markdown)
             self.assertIn('counterevidence', markdown)
 
