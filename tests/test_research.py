@@ -1,0 +1,208 @@
+import copy
+import csv
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = ROOT / "skills/software-market-research/scripts"
+sys.path.insert(0, str(SCRIPTS))
+sys.path.insert(0, str(ROOT / "tools"))
+import research
+import package_skill
+import install
+
+
+class ResearchTests(unittest.TestCase):
+    def setUp(self):
+        self.data = research.load(ROOT / "examples/uptime-scan.json")
+
+    def test_public_demo_has_no_structural_gaps(self):
+        result = research.validate(self.data)
+        self.assertEqual(result.errors, [])
+        self.assertEqual(result.warnings, [])
+
+    def test_broken_citation_is_an_error(self):
+        self.data['claims'][0]['evidence_ids'] = ['missing']
+        self.assertTrue(research.validate(self.data).errors)
+
+    def test_supported_claim_cannot_be_uncited(self):
+        self.data['claims'][0]['evidence_ids'] = []
+        self.assertIn('requires evidence', ' '.join(research.validate(self.data).errors))
+
+    def test_duplicate_ids_rejected(self):
+        self.data['sources'].append(copy.deepcopy(self.data['sources'][0]))
+        self.assertIn('duplicate IDs', ' '.join(research.validate(self.data).errors))
+
+    def test_high_confidence_needs_independent_publishers(self):
+        self.data['claims'][0]['confidence'] = 'high'
+        self.assertTrue(research.validate(self.data).errors)
+
+    def test_hypothesis_cannot_have_high_confidence(self):
+        self.data['claims'][3].update(confidence='high', evidence_ids=['E1', 'E2'])
+        self.assertTrue(research.validate(self.data).errors)
+
+    def test_dates_follow_snapshot_boundary(self):
+        self.data['sources'][0]['accessed_at'] = '2026-11-29'
+        self.assertTrue(research.validate(self.data).errors)
+        self.data['sources'][0]['accessed_at'] = '2026-02-30'
+        self.assertTrue(research.validate(self.data).errors)
+
+    def test_malformed_inputs_return_errors(self):
+        for payload in (None, [], {'meta': []}):
+            with self.subTest(payload=payload):
+                self.assertTrue(research.validate(payload).errors)
+
+    def test_missing_and_unknown_fields_rejected(self):
+        del self.data['decision']['rationale']
+        self.data['decision']['undocumented'] = True
+        self.assertEqual(len(research.validate(self.data).errors), 3)
+
+    def test_live_collection_cannot_have_only_unexecuted_searches(self):
+        for query in self.data['search_log']:
+            query['outcome'] = 'not_run'
+        self.assertTrue(research.validate(self.data).errors)
+
+    def test_urls_reject_active_schemes_credentials_and_controls(self):
+        for value in ('javascript:alert(1)', 'https://user:secret@example.com', 'https://example.com/\n', 'https://example.com/<script>', 'https://[bad'):
+            self.assertFalse(research.safe_url(value))
+        self.assertTrue(research.safe_url('https://example.com/path?a=1&b=2'))
+
+    def test_proceed_requires_delivery_plan(self):
+        self.data['decision']['recommendation'] = 'proceed'
+        self.data['build_plan'] = None
+        self.assertIn('actionable build plan', ' '.join(research.validate(self.data).errors))
+
+    def test_actionable_plan_renders_customer_mvp_and_gates(self):
+        self.data['build_plan'] = dict(customer='Small teams', wedge='Specific workflow',
+            mvp_features=['One workflow'], pricing_hypothesis='USD 10/month, untested',
+            first_channel='Existing qualified contacts', claim_ids=['C1'],
+            milestones=[dict(name='Prototype', deliverable='One usable flow', gate='Two teams complete it', effort_days=2)])
+        self.assertEqual(research.validate(self.data).errors, [])
+        with tempfile.TemporaryDirectory() as directory:
+            research.render(self.data, directory)
+            page = (Path(directory) / 'report.html').read_text()
+            for value in ('Small teams', 'One workflow', 'Two teams complete it'):
+                self.assertIn(value, page)
+
+    def test_public_research_does_not_require_interviews_or_experiments(self):
+        self.data['experiments'] = []
+        result = research.validate(self.data)
+        self.assertEqual(result.errors, [])
+        self.assertEqual(result.warnings, [])
+
+    def scenario(self):
+        return dict(name='base', accounts=10000, annual_price=120,
+                    serviceable_share=0.2, reachable_accounts=1000, conversion=0.1,
+                    capacity_accounts=80, gross_margin=0.75, evidence_ids=[],
+                    assumptions=['Synthetic inputs for arithmetic tests, not market data.'])
+
+    def test_sizing_respects_capacity_and_units(self):
+        result = research.calculate(self.scenario())
+        self.assertEqual(result['tam_arr'], 1200000)
+        self.assertEqual(result['sam_arr'], 240000)
+        self.assertEqual(result['som_accounts'], 80)
+        self.assertEqual(result['som_arr'], 9600)
+        self.assertEqual(result['gross_profit_run_rate'], 7200)
+
+    def test_sensitivity_reveals_capacity_limit(self):
+        rows = research.sensitivity(self.scenario())
+        self.assertEqual(rows[1][3], 9600)
+        self.assertEqual(rows[3][3], 11520)
+
+    def test_scenario_validation_handles_bad_bounds_and_duplicates(self):
+        scenarios = [dict(self.scenario(), name=name) for name in ('low', 'base', 'high')]
+        self.data['market_model'] = dict(currency='USD', horizon_months=12, scenarios=scenarios)
+        self.assertEqual(research.validate(self.data).errors, [])
+        scenarios[0]['reachable_accounts'] = 2500
+        self.assertIn('exceed serviceable', ' '.join(research.validate(self.data).errors))
+        scenarios[0]['reachable_accounts'] = 1000
+        scenarios[0]['name'] = 'high'
+        self.assertIn('exactly one', ' '.join(research.validate(self.data).errors))
+
+    def test_bool_is_not_a_number_and_infinity_is_rejected(self):
+        for value in (True, float('nan'), float('inf'), -1):
+            self.data['experiments'][0]['cost_days'] = value
+            self.assertTrue(research.validate(self.data).errors)
+
+    def test_json_rejects_duplicate_keys_and_nonfinite_literals(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'bad.json'
+            for payload in ('{"a":1,"a":2}', '{"a":NaN}', '{"a":Infinity}'):
+                path.write_text(payload)
+                with self.assertRaises(ValueError):
+                    research.load(path)
+
+    def test_renderer_escapes_external_content_and_csv_formulas(self):
+        self.data['meta']['topic'] = '<script>alert(1)</script>'
+        self.data['claims'][0]['text'] = '<img src=x onerror=alert(1)>'
+        self.data['evidence'][0]['observation'] = '=HYPERLINK("https://evil.invalid")'
+        with tempfile.TemporaryDirectory() as directory:
+            research.render(self.data, directory)
+            page = (Path(directory) / 'report.html').read_text()
+            self.assertNotIn('<script>', page)
+            self.assertNotIn('<img ', page)
+            self.assertIn('&lt;script&gt;', page)
+            self.assertIn('<svg role="img"', page)
+            self.assertIn('<details>', page)
+            with (Path(directory) / 'evidence.csv').open(encoding='utf-8-sig', newline='') as f:
+                rows = list(csv.reader(f))
+            self.assertTrue(rows[1][3].startswith("'="))
+            with self.assertRaises(ValueError):
+                research.render(self.data, directory)
+
+    def test_scenario_html_and_english_report_render(self):
+        self.data['meta']['language'] = 'en'
+        self.data['market_model'] = dict(currency='USD', horizon_months=12,
+            scenarios=[dict(self.scenario(), name=name) for name in ('low', 'base', 'high')])
+        with tempfile.TemporaryDirectory() as directory:
+            research.render(self.data, directory)
+            page = (Path(directory) / 'report.html').read_text()
+            self.assertIn('scenario-title', page)
+            self.assertIn('SOM ARR (USD)', page)
+
+    def test_cli_init_refuses_to_overwrite_and_strict_exposes_gaps(self):
+        with tempfile.TemporaryDirectory() as directory:
+            run = Path(directory) / 'run'
+            args = [sys.executable, str(SCRIPTS / 'research.py'), 'init', str(run), '--topic', 'Test', '--market', 'Global', '--as-of', '2026-11-28']
+            first = subprocess.run(args, capture_output=True, text=True)
+            self.assertEqual(first.returncode, 0, first.stderr)
+            self.assertEqual(subprocess.run(args, capture_output=True).returncode, 2)
+            check = subprocess.run([sys.executable, str(SCRIPTS / 'research.py'), 'validate', str(run / 'research.json'), '--strict'], capture_output=True, text=True)
+            self.assertEqual(check.returncode, 1)
+            self.assertIn('warnings', check.stdout)
+
+    def test_package_has_one_top_level_skill_and_workbuddy_fields(self):
+        with tempfile.TemporaryDirectory() as directory:
+            archives = package_skill.build(directory)
+            first_bytes = [Path(p).read_bytes() for p in archives]
+            self.assertEqual(first_bytes, [Path(p).read_bytes() for p in package_skill.build(directory)])
+            for path in archives:
+                with zipfile.ZipFile(path) as archive:
+                    self.assertTrue(all(n.startswith('software-market-research/') for n in archive.namelist()))
+                    content = archive.read('software-market-research/SKILL.md').decode()
+                    self.assertNotIn('__pycache__', ' '.join(archive.namelist()))
+                    if 'workbuddy' in path:
+                        for field in ('display_name:', 'display_name_en:', 'description_zh:', 'description_en:', 'author:', 'version:'):
+                            self.assertIn(field, content)
+                        self.assertIn('@references/evidence-contract.md', content)
+                    else:
+                        self.assertNotIn('display_name:', content)
+
+    def test_project_install_preserves_existing_skill(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for agent, expected in [('codex', '.agents'), ('claude', '.claude')]:
+                target = install.install(agent, directory)
+                self.assertEqual(target.parent.parent.name, expected)
+                self.assertTrue((target / 'SKILL.md').exists())
+                with self.assertRaises(ValueError):
+                    install.install(agent, directory)
+
+
+if __name__ == '__main__':
+    unittest.main()

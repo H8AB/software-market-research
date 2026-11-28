@@ -1,0 +1,357 @@
+{
+  "schema_version": "1.0",
+  "meta": {
+    "topic": "轻量网站监控与状态页：开发前快速扫描",
+    "stage": "idea",
+    "markets": [
+      "全球英语开发者市场（未按国家细分）"
+    ],
+    "as_of": "2026-11-28",
+    "language": "zh",
+    "status": "complete",
+    "coverage": "live",
+    "demo": true
+  },
+  "brief": {
+    "buyer": "独立开发者和 2–10 人软件团队的负责人（待访谈验证）",
+    "job": "在服务故障时及时获知，并向客户解释服务状态",
+    "decision_question": "是否开发另一个通用监控工具，还是先验证更细的工作流？",
+    "constraints": [
+      "快速扫描，只读取公开网页，不注册或试用产品，不访问私有经营数据。",
+      "4 个方案的定向样本，不是全市场排名；用户证据只读取 1 个公开讨论。",
+      "假设开发团队为两人，当前没有已确认的独有渠道或核心技术优势。"
+    ],
+    "assumptions": [
+      "目标客群、团队规模和拟议切入点都是本示例的研究假设。"
+    ],
+    "product_url": null
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "title": "UptimeRobot pricing",
+      "url": "https://uptimerobot.com/pricing/",
+      "publisher": "UptimeRobot",
+      "source_type": "official",
+      "accessed_at": "2026-11-28",
+      "published_at": null,
+      "note": "动态套餐和计费切换可能影响展示。同页部分功能口径存在冲突，未用结账页验证。"
+    },
+    {
+      "id": "S2",
+      "title": "Better Stack pricing",
+      "url": "https://betterstack.com/pricing",
+      "publisher": "Better Stack",
+      "source_type": "official",
+      "accessed_at": "2026-11-28",
+      "published_at": null,
+      "note": "公开网页正文已读取；产品自述不代表独立体验评测。"
+    },
+    {
+      "id": "S3",
+      "title": "OpenStatus pricing",
+      "url": "https://www.openstatus.dev/pricing",
+      "publisher": "OpenStatus",
+      "source_type": "official",
+      "accessed_at": "2026-11-28",
+      "published_at": null,
+      "note": "公开网页正文已读取；产品自述不代表独立体验评测。"
+    },
+    {
+      "id": "S4",
+      "title": "Uptime Kuma repository",
+      "url": "https://github.com/louislam/uptime-kuma",
+      "publisher": "Uptime Kuma project",
+      "source_type": "official",
+      "accessed_at": "2026-11-28",
+      "published_at": null,
+      "note": "读取项目说明及部署方式；没有部署测试，不由 stars 推导客户数。"
+    },
+    {
+      "id": "S5",
+      "title": "User-management request #128",
+      "url": "https://github.com/louislam/uptime-kuma/issues/128",
+      "publisher": "Uptime Kuma community participants",
+      "source_type": "customer",
+      "accessed_at": "2026-11-28",
+      "published_at": "2021-07-30",
+      "note": "历史功能请求及置顶维护者说明；只证明存在需求表达，不证明当前版本缺失或付费意愿。"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "source_id": "S1",
+      "observation": "免费套餐列有 50 个监控与 5 分钟间隔；付费 Solo 提供更短间隔。",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "网页观察日 2026-11-28",
+      "limitations": "以套餐页为准；不据此判断告警准确率。"
+    },
+    {
+      "id": "E2",
+      "source_id": "S2",
+      "observation": "个人项目免费档列出 10 个监控/心跳和 1 个状态页。",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "网页观察日 2026-11-28",
+      "limitations": "免费资格按厂商表述；不是使用或付费规模证据。"
+    },
+    {
+      "id": "E3",
+      "source_id": "S3",
+      "observation": "Starter 标价 USD 30/月；年付 USD 300/年，折合 25/月。",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "网页观察日 2026-11-28",
+      "limitations": "两种计费方式分开记录；税费和额外功能费用未在结账页验证。"
+    },
+    {
+      "id": "E4",
+      "source_id": "S4",
+      "observation": "项目提供可自行部署的监控工具与 Docker 部署说明。",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "网页观察日 2026-11-28",
+      "limitations": "自托管仍需承担服务器、升级、备份与维护成本，未量化。"
+    },
+    {
+      "id": "E5",
+      "source_id": "S5",
+      "observation": "请求者描述与朋友共管服务时，希望限制其他人的监控和通知修改权限。",
+      "kind": "fact",
+      "dimension": "demand",
+      "period": "2021-07-30 原始请求；2026-01-13 置顶维护说明；2026-11-28 访问",
+      "limitations": "这是 2021 年起的公开请求，有明显自选择偏差；不能推出当下目标客群占比或付费需求。"
+    },
+    {
+      "id": "E6",
+      "source_id": "S1",
+      "observation": "同页免费功能列表与后面的 SSL 付费说明出现口径差异。",
+      "kind": "fact",
+      "dimension": "risks",
+      "period": "网页观察日 2026-11-28",
+      "limitations": "未对登录后功能和套餐配置做验证，应在采购或对比前再核实。"
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "text": "共管服务时的权限协作至少存在公开需求表达；对所选小团队是否普遍、是否付费仍未知。",
+      "status": "supported",
+      "evidence_ids": [
+        "E5"
+      ],
+      "confidence": "low",
+      "confidence_reason": "原始用户材料支持问题存在，但仅一条历史讨论，不能推广到整个客群。",
+      "implication": "若考虑窄切入点，应围绕共管任务继续公开资料研究；尚不据此建议建设权限产品。"
+    },
+    {
+      "id": "C2",
+      "text": "本次样本中既有免费 SaaS，也有自托管替代；仅以通用监控功能切入存在明显替代压力。",
+      "status": "supported",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E4"
+      ],
+      "confidence": "medium",
+      "confidence_reason": "多家产品公开页面交叉显示替代路径；未测试体验、可靠性或市场份额。",
+      "implication": "先证明迁移理由和工作流差异。"
+    },
+    {
+      "id": "C3",
+      "text": "公开套餐显示该类别可按检查频率、监控数量与团队能力分层收费；新进入者的收入潜力取决于细分差异和触达优势。",
+      "status": "supported",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E3"
+      ],
+      "confidence": "medium",
+      "confidence_reason": "多家公开定价支持商业供给结构；对新进入者潜力的判断是分析推断，不是收入事实。",
+      "implication": "不以现成套餐价格乘以任意行业人数；先判断自己能服务的具体细分。"
+    },
+    {
+      "id": "C4",
+      "text": "开发者社区与模板集成可能是首批触达渠道。",
+      "status": "hypothesis",
+      "evidence_ids": [],
+      "confidence": "low",
+      "confidence_reason": "尚未测量渠道规模、获客成本或转化率。",
+      "implication": "访谈与小规模分发实验后才估计可触达账户。"
+    },
+    {
+      "id": "C5",
+      "text": "以低价作为唯一差异可能不足以驱动迁移；自托管用户也可能优先选择自行维护。",
+      "status": "hypothesis",
+      "evidence_ids": [
+        "E1",
+        "E2",
+        "E4"
+      ],
+      "confidence": "low",
+      "confidence_reason": "由免费及自托管替代推导的风险，未通过买家访谈证实。",
+      "implication": "实验必须询问切换成本、数据控制与预算。"
+    },
+    {
+      "id": "C6",
+      "text": "动态套餐页存在内部口径冲突，本次不对 SSL 免费资格作确定判断。",
+      "status": "supported",
+      "evidence_ids": [
+        "E6"
+      ],
+      "confidence": "medium",
+      "confidence_reason": "直接读取同一页面发现冲突；保留未知而未自行裁定。",
+      "implication": "比较关键功能前核实当前套餐。"
+    },
+    {
+      "id": "C7",
+      "text": "未获得合资格付费账户、转化和留存基数，无法可靠计算本细分的 TAM/SAM/SOM。",
+      "status": "unknown",
+      "evidence_ids": [],
+      "confidence": "low",
+      "confidence_reason": "本次采样未取得足够的规模输入。",
+      "implication": "规模金额保留未知，不妨碍基于竞争格局给出当前方向建议。"
+    }
+  ],
+  "sections": {
+    "demand": [
+      "C1"
+    ],
+    "competition": [
+      "C2"
+    ],
+    "potential": [
+      "C3",
+      "C7"
+    ],
+    "distribution": [
+      "C4"
+    ],
+    "risks": [
+      "C5",
+      "C6"
+    ]
+  },
+  "competitors": [
+    {
+      "name": "UptimeRobot",
+      "relationship": "direct",
+      "positioning": "通用外部可用性监控与状态页",
+      "pricing": "2026-11-28：免费 USD 0；Solo 同页年费对比为 USD 108/年。动态套餐可能变更，未核实税费。",
+      "evidence_ids": [
+        "E1",
+        "E6"
+      ],
+      "unknowns": [
+        "免费 SSL 的页面口径冲突待确认；未进行登录试用或可靠性测试。"
+      ]
+    },
+    {
+      "name": "Better Stack",
+      "relationship": "adjacent",
+      "positioning": "包含监控与事件处理的更广平台",
+      "pricing": "2026-11-28：个人项目免费档 USD 0/月；付费许可和附加项不与纯监控套餐直接等价。",
+      "evidence_ids": [
+        "E2"
+      ],
+      "unknowns": [
+        "未计算特定团队配置的完整成本。"
+      ]
+    },
+    {
+      "name": "OpenStatus",
+      "relationship": "direct",
+      "positioning": "监控与状态页",
+      "pricing": "2026-11-28：Starter USD 30/月（月付）或 USD 300/年（年付）。不含未核实税费和附加费用。",
+      "evidence_ids": [
+        "E3"
+      ],
+      "unknowns": [
+        "实际告警质量、支持响应和目标客户留存未知。"
+      ]
+    },
+    {
+      "name": "Uptime Kuma",
+      "relationship": "substitute",
+      "positioning": "自行部署的开源监控替代方案",
+      "pricing": "2026-11-28：开源软件；自有基础设施和运维总成本未知，不能视为零总成本。",
+      "evidence_ids": [
+        "E4"
+      ],
+      "unknowns": [
+        "没有部署；历史功能请求不能证明当前版本缺少该功能。"
+      ]
+    }
+  ],
+  "market_model": null,
+  "build_plan": null,
+  "decision": {
+    "recommendation": "stop",
+    "rationale": "不建议两人团队再做同质化的通用监控产品。公开样本已显示免费 SaaS、自托管替代和分层付费套餐，当前方案尚未形成可解释的差异或获客优势。共管工作流可以另作更窄的方向研究，但本次不据此建议开发。",
+    "claim_ids": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5"
+    ],
+    "counterarguments": [
+      "如果团队已有集中客户渠道或特殊部署需求，通用市场的替代压力未必决定该细分不可做。",
+      "现有付费套餐说明存在商业供给，但不能直接推算新进入者收入。"
+    ],
+    "revisit_triggers": [
+      "当发现现有方案反复不能解决的具体工作流，且能接触对应买家时，重新评估窄切入点。"
+    ]
+  },
+  "experiments": [
+    {
+      "hypothesis": "若仍想探索，可另行验证小团队的共管事故流程是否值得成为独立产品。",
+      "method": "计划招募 8 个近 3 个月处理过事故的小团队，基于最近一次事故做问题访谈；不先演示功能诱导。尚未执行或联系任何人。",
+      "metric": "有具体损失的访谈数，以及同意参加有明确标价试点的团队数",
+      "pass_threshold": "探索性阈值：至少 4/8 描述相同重复损失，且至少 2 个同意进入标价试点；只是继续验证的门槛，不是市场规模统计。",
+      "fail_action": "若主要需求已被现有方案解决或无人接受试点价格，停止当前切入点并复核客群。",
+      "cost_days": 3,
+      "claim_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C5"
+      ]
+    }
+  ],
+  "gaps": [
+    "本示例为快速扫描，4 个方案并非全市场抽样。",
+    "没有执行用户访谈、付费试验、渠道投放或产品试用。",
+    "没有目标付费账户规模、转化、留存、CAC 与团队交付成本，本次未做金额估算。",
+    "只读取一个历史社区讨论，缺少当前买家的独立需求和反证样本。",
+    "价格仅为访问时网页快照，不保证结账总价；未保留网页原文镜像。"
+  ],
+  "search_log": [
+    {
+      "query": "site:uptimerobot.com pricing",
+      "channel": "public web search + page read",
+      "outcome": "read",
+      "note": "打开套餐正文并检查免费和付费条目。"
+    },
+    {
+      "query": "site:betterstack.com uptime pricing",
+      "channel": "public web search + page read",
+      "outcome": "read",
+      "note": "打开定价正文。"
+    },
+    {
+      "query": "site:openstatus.dev pricing",
+      "channel": "public web search + page read",
+      "outcome": "read",
+      "note": "打开定价正文并区分月付与年付。"
+    },
+    {
+      "query": "site:github.com louislam uptime-kuma issues multi user support",
+      "channel": "public web search + page read",
+      "outcome": "read",
+      "note": "打开项目说明与 issue #128；不由 issue 状态断言当前功能。"
+    }
+  ]
+}

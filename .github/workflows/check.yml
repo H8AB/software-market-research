@@ -1,0 +1,20 @@
+name: Check skill and tooling
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.9', '3.12']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests -v
+      - run: python skills/software-market-research/scripts/research.py validate examples/uptime-scan.json --strict
+      - run: python skills/software-market-research/scripts/research.py render examples/uptime-scan.json --out runs/ci-report
+      - run: python tools/package_skill.py
