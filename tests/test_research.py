@@ -4,9 +4,11 @@ import importlib.util
 import json
 from pathlib import Path
 import subprocess
+import shutil
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -86,7 +88,7 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(research.validate(self.data).errors, [])
         with tempfile.TemporaryDirectory() as directory:
             research.render(self.data, directory)
-            page = (Path(directory) / 'report.html').read_text()
+            page = (Path(directory) / 'report.html').read_text(encoding='utf-8')
             for value in ('Small teams', 'One workflow', 'Two teams complete it'):
                 self.assertIn(value, page)
 
@@ -144,7 +146,7 @@ class ResearchTests(unittest.TestCase):
         self.data['evidence'][0]['observation'] = '=HYPERLINK("https://evil.invalid")'
         with tempfile.TemporaryDirectory() as directory:
             research.render(self.data, directory)
-            page = (Path(directory) / 'report.html').read_text()
+            page = (Path(directory) / 'report.html').read_text(encoding='utf-8')
             self.assertNotIn('<script>', page)
             self.assertNotIn('<img ', page)
             self.assertIn('&lt;script&gt;', page)
@@ -162,7 +164,7 @@ class ResearchTests(unittest.TestCase):
             scenarios=[dict(self.scenario(), name=name) for name in ('low', 'base', 'high')])
         with tempfile.TemporaryDirectory() as directory:
             research.render(self.data, directory)
-            page = (Path(directory) / 'report.html').read_text()
+            page = (Path(directory) / 'report.html').read_text(encoding='utf-8')
             self.assertIn('scenario-title', page)
             self.assertIn('SOM ARR (USD)', page)
 
@@ -202,6 +204,19 @@ class ResearchTests(unittest.TestCase):
                 self.assertTrue((target / 'SKILL.md').exists())
                 with self.assertRaises(ValueError):
                     install.install(agent, directory)
+
+    def test_package_handles_crlf_checkouts_reproducibly(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            skill = root / 'skill'
+            shutil.copytree(package_skill.SKILL, skill)
+            normal = [Path(p).read_bytes() for p in package_skill.build(root / 'lf')]
+            for path in skill.rglob('*'):
+                if path.is_file() and path.suffix in ('.md', '.py', '.json', '.yaml'):
+                    path.write_bytes(path.read_bytes().replace(b'\r\n', b'\n').replace(b'\n', b'\r\n'))
+            with patch.object(package_skill, 'SKILL', skill):
+                converted = [Path(p).read_bytes() for p in package_skill.build(root / 'crlf')]
+            self.assertEqual(normal, converted)
 
 
 if __name__ == '__main__':

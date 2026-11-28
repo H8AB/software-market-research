@@ -24,6 +24,8 @@ def build(out):
                 if path.is_symlink():
                     raise ValueError("Skill packages must not contain symlinks")
                 data = path.read_bytes()
+                if path.suffix in ('.md', '.json', '.yaml', '.yml', '.py', '.txt') or path.name == 'LICENSE':
+                    data = data.replace(b'\r\n', b'\n')
                 if platform == "workbuddy" and path.name == "SKILL.md":
                     content = data.decode("utf-8")
                     metadata = {
