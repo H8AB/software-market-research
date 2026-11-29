@@ -12,6 +12,11 @@ import package_workbuddy_zh
 
 
 class ChineseMarketplaceTests(unittest.TestCase):
+    def test_mismatched_marketplace_examples_are_rejected_before_upload(self):
+        entry = '---\nexamples_zh:\n  - First\n  - Second\nexamples_en:\n  - First\n---\n'
+        with self.assertRaisesRegex(ValueError, 'equal length'):
+            package_workbuddy_zh.validate_marketplace_examples(entry)
+
     def test_marketplace_package_is_portable_and_uses_the_tested_runtime(self):
         with tempfile.TemporaryDirectory() as tmp:
             archive=package_workbuddy_zh.build(tmp)

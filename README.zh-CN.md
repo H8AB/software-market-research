@@ -47,8 +47,8 @@ WorkBuddy 使用专用 ZIP；Claude 网页/支持技能的客户端使用 standa
 
 ```sh
 python3 tools/package_skill.py
-# dist/software-market-research-0.6.0-standard.zip
-# dist/software-market-research-0.6.0-workbuddy.zip
+# dist/software-market-research-0.6.1-standard.zip
+# dist/software-market-research-0.6.1-workbuddy.zip
 ```
 
 ## 本地报告工具
@@ -119,4 +119,6 @@ v0.6.0 补充客户付费触发、迁移成本、竞争回应、渠道阻力、�
 
 完整示例现有 19 个章节，新增来源集中度、判断状态、单账户贡献拆解、24 个月交付工时和累计预算曲线。市场筛选、风险链和策略对照采用不同结构；所有情景都标明假设，超容量后的路径以虚线展示。单月盈亏平衡与累计回本分别处理。
 
-[下载中文 WorkBuddy 技能包](https://github.com/H8AB/software-market-research/releases/download/v0.6.0/software-market-research-0.6.0-workbuddy-zh.zip)，显示名为“软件市场决策分析”，默认中文，和开源主版本共用计算及导出代码。市场上传审核与宿主内实际研究验收是不同环节。
+[下载中文 WorkBuddy 技能包](https://github.com/H8AB/software-market-research/releases/download/v0.6.1/software-market-research-0.6.1-workbuddy-zh.zip)，显示名为“软件市场决策分析”，默认中文，和开源主版本共用计算及导出代码。市场上传审核与宿主内实际研究验收是不同环节。
+
+中文版 0.6.1 已于 2026 年 11 月 30 日提交 WorkBuddy 审核，名称为“软件市场决策分析”。平台提示预计 7 个工作日内出结果；目前尚未公开上架。[提交记录](platforms/workbuddy-zh/submission.json)。

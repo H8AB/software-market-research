@@ -6,7 +6,7 @@ display_name_en: Software Market Research
 description: 面向软件开发者调研市场需求、竞争和进入机会，判断值不值得做，并生成以图表为主的完整 HTML 决策报告。适用于新产品构想和已有软件的定位调整。
 description_zh: 调研软件需求与竞争，判断值不值得做，用图表报告说明切入方向、投入条件与风险。
 description_en: Research software markets and turn public evidence into visual build decisions, entry options and operating scenarios.
-version: "0.6.0"
+version: "0.6.1"
 author: H8AB
 license: MIT
 examples_zh:
@@ -15,6 +15,8 @@ examples_zh:
   - 调研设计工作室的客户交付软件，比较现有替代方案，给出是否进入和怎么做的建议。
 examples_en:
   - Is a website monitoring product worth building for a two-person team? Deliver a visual market-entry report.
+  - I have a customer-support product and want to serve cross-border sellers. Analyze demand, competitors, entry options and investment conditions.
+  - Research client-delivery software for design studios, compare existing alternatives and recommend whether and how to enter.
 ---
 
 # 软件市场决策分析

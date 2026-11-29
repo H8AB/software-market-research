@@ -6,7 +6,7 @@ A portable Agent Skill for Codex, Claude Code / Claude, and WorkBuddy. It resear
 
 [中文](README.zh-CN.md) · [Install](docs/INSTALL.md) · [Design](docs/PLAN.md) · [Releases](https://github.com/H8AB/software-market-research/releases/latest)
 
-[![Selected v0.6.0 figures: delivery capacity, cumulative budget and contribution bridge](examples/report-preview.png)](https://github.com/H8AB/software-market-research/releases/latest)
+[![Selected v0.6.1 figures: delivery capacity, cumulative budget and contribution bridge](examples/report-preview.png)](https://github.com/H8AB/software-market-research/releases/latest)
 
 This image is a **selected-figure preview**, not the complete report. Use the HTML downloads below for all analysis and sources.
 
@@ -62,7 +62,7 @@ Upload the standard ZIP through Claude's custom-skill flow, or install the canon
 
 The packages share one skill source. Client installation behavior for WorkBuddy and Claude has not yet been acceptance-tested; package checks do not establish host behavior.
 
-The [Chinese WorkBuddy edition](platforms/workbuddy-zh/SKILL.md) defaults to Chinese and shares the canonical Python runtime. Build it with `python3 tools/package_workbuddy_zh.py`, or download [the Chinese package](https://github.com/H8AB/software-market-research/releases/download/v0.6.0/software-market-research-0.6.0-workbuddy-zh.zip). Its marketplace identifier is `h8ab-software-market-research-zh`; it is distinct from the English-first standard package.
+The [Chinese WorkBuddy edition](platforms/workbuddy-zh/SKILL.md) defaults to Chinese and shares the canonical Python runtime. Build it with `python3 tools/package_workbuddy_zh.py`, or download [the Chinese package](https://github.com/H8AB/software-market-research/releases/download/v0.6.1/software-market-research-0.6.1-workbuddy-zh.zip). Its marketplace identifier is `h8ab-software-market-research-zh`; it is distinct from the English-first standard package. Version 0.6.1 was submitted to WorkBuddy on November 30, 2026 and is **in review, not publicly listed**. See the [submission record](platforms/workbuddy-zh/submission.json).
 
 ## Run the example
 
@@ -73,7 +73,7 @@ python3 skills/software-market-research/scripts/research.py validate examples/up
 python3 skills/software-market-research/scripts/research.py render examples/uptime-scan.json --out runs/monitoring
 ~~~
 
-Open runs/monitoring/report-v0.6.0.en.html. The [public-source example](examples/uptime-scan.json) compares eight monitoring alternatives across solo developers, small SaaS teams and agencies. It recommends against an undifferentiated general monitoring product under the stated two-person-team assumptions. The report defines five buyer jobs, compares entry alternatives, explains buyer value and workload units, and audits four vendor-published cases (one related-party). It also finds that the obvious agency wedge already has suppliers. This is a targeted demonstration, not a full market census.
+Open runs/monitoring/report-v0.6.1.en.html. The [public-source example](examples/uptime-scan.json) compares eight monitoring alternatives across solo developers, small SaaS teams and agencies. It recommends against an undifferentiated general monitoring product under the stated two-person-team assumptions. The report defines five buyer jobs, compares entry alternatives, explains buyer value and workload units, and audits four vendor-published cases (one related-party). It also finds that the obvious agency wedge already has suppliers. This is a targeted demonstration, not a full market census.
 
 The 19-section example now includes source-concentration and claim-status charts, a contribution bridge, 24-month delivery/budget trajectories, qualification gates, risk chains and entry-option lanes. In a controlled planning comparison, raising price reaches monthly break-even in the same month that delivery capacity is breached. Reducing onboarding load avoids that breach, but accumulated investment remains unrecovered within the modeled horizon. These are explicitly assumed scenarios, not observed demand or forecasts. Full monthly rows and cost boundaries remain visible in the appendix.
 

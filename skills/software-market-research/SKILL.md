@@ -3,7 +3,7 @@ name: software-market-research
 description: Research software markets for developers deciding what to build, whether to enter a category, or how to reposition an existing product. Analyze public evidence on demand, competition, market potential, distribution, and implementation constraints, then produce a visual HTML build-decision report.
 license: MIT
 metadata:
-  version: "0.6.0"
+  version: "0.6.1"
 ---
 
 # Software Market Research

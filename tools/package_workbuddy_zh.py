@@ -10,6 +10,17 @@ ROOT = Path(__file__).resolve().parents[1]
 NAME = 'h8ab-software-market-research-zh'
 
 
+def validate_marketplace_examples(entry):
+    """WorkBuddy requires matching localized prompt lists before accepting a ZIP."""
+    header = entry.split('---', 2)[1]
+    counts = []
+    for language in ('zh', 'en'):
+        section = re.search(r'(?m)^examples_' + language + r':\s*\n((?:[ \t]+[^\n]*\n)+)', header)
+        counts.append(len(re.findall(r'(?m)^\s+-\s+\S', section.group(1))) if section else 0)
+    if not counts[0] or counts[0] != counts[1]:
+        raise ValueError('WorkBuddy requires nonempty examples_zh and examples_en lists of equal length')
+
+
 def build(out=None):
     out = Path(out or ROOT/'dist')
     out.mkdir(parents=True, exist_ok=True)
@@ -32,6 +43,7 @@ def build(out=None):
     entry=(overlay/'SKILL.md').read_text(encoding='utf-8')
     if f'name: {NAME}' not in entry or f'version: "{version}"' not in entry:
         raise ValueError('Chinese package identity/version is out of sync')
+    validate_marketplace_examples(entry)
     payload['SKILL.md']=entry.encode('utf-8')
     payload['references/start-here.zh-CN.md']=(overlay/'start-here.zh-CN.md').read_bytes().replace(b'\r\n',b'\n')
     payload['agents/openai.yaml']=(

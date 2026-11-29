@@ -1,0 +1,20 @@
+{
+  "platform": "WorkBuddy",
+  "name": "h8ab-software-market-research-zh",
+  "display_name": "软件市场决策分析",
+  "version": "0.6.1",
+  "status": "in_review",
+  "publicly_published": false,
+  "skill_id": "os_dcee4eecbe9c0622",
+  "checked_at": "2026-11-30T00:08:15.565220+08:00",
+  "package": "software-market-research-0.6.1-workbuddy-zh.zip",
+  "sha256": "0a3bc65e000a4bbbe455c4f792197e60e22e2fe6b37a3419f98ddc9f53c18823",
+  "bytes": 2268830,
+  "category": "商业运营",
+  "service_category": "商业服务 - 公关/推广/市场调查",
+  "price": "free",
+  "icon": "icon.png",
+  "platform_message": "已提交审核，预计 7 个工作日内出结果",
+  "management_url": "https://open.workbuddy.cn/skill/all",
+  "next_action": "Review the outcome and publish publicly after approval."
+}
