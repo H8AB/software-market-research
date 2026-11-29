@@ -104,6 +104,8 @@ def validate(data):
         root_keys += ("analysis",)
     if isinstance(data, dict) and "dossier" in data:
         root_keys += ("dossier",)
+    if isinstance(data, dict) and "dynamics" in data:
+        root_keys += ("dynamics",)
     if not c.obj(data, "$", root_keys):
         return c
     if data.get("schema_version") != "1.0":
@@ -297,6 +299,8 @@ def validate(data):
     validate_depth(data, c)
     from report_dossier import validate_dossier
     validate_dossier(data, c)
+    from decision_dynamics import validate_dynamics
+    validate_dynamics(data, c)
     if c.errors:
         return c
 
@@ -546,6 +550,10 @@ def render(data, out, source_dir=None):
     append_depth(r, data.get("analysis"), tr, links, claims)
     from report_dossier import append_dossier
     append_dossier(r, data.get("dossier"), links)
+    dynamics_start = len(r.html)
+    from decision_dynamics import append_dynamics
+    append_dynamics(r, data, tr)
+    detail_blocks.extend(r.html[dynamics_start:])
     audit_start = len(r.html)
     r.heading(tr("验证实验", "Validation experiments"))
     for i, exp in enumerate(data["experiments"], 1):

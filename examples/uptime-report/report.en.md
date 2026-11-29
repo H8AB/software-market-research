@@ -503,7 +503,7 @@ Current choice: stop generic development. Preserve the mixed-stack idea only as 
 
 ## Market potential: from websites to paying organizations
 
-The denominator is an organization with an unmet job and reachable buying process. Websites, stars and outage events are different units.
+The denominator is an organization with an unmet job and reachable buying process. Websites, stars and outage events are different units. Equal-width gates show qualification logic, not known population sizes.
 
 Filter: Category universe · What must be established: Organizations that operate relevant services, in a specified geography · Current knowledge / consequence: Unknown; do not multiply all websites by a subscription price
 
@@ -538,6 +538,163 @@ The existing 240-account capacity is a steady-state ceiling. It excludes onboard
 Better automation or narrower connectors could reduce work; higher touch onboarding could increase it. Neither is measured here.
 
 If a narrow prototype is later justified, start with historical, read-only reports. Exclude paging, SLA promises and automatic client delivery until reliability and tenant isolation are established.
+
+## Growth, budget and delivery: scenario stress test
+
+At the same assumed 10 new accounts/month and 3% monthly churn, both the current and higher-price-only paths first exceed delivery capacity in M15. The higher-price path becomes monthly nonnegative in M15, the same month it becomes infeasible. Reducing onboarding to 0.5 h permits a nonnegative month in M14 without a capacity breach within the horizon, but cumulative investment is still unrecovered at M24.
+
+- All scenario inputs are analyst-selected stress-test assumptions, not observed acquisition, retention or willingness to pay. The same 10 new accounts/month at USD 29 and USD 79 is a deliberate ceteris-paribus comparison, not a demand claim.
+- Start with zero customers. At each month boundary, churn applies to opening accounts, then new accounts are added. Closing accounts receive one full modeled month of revenue and support; no daily proration, expansion or refunds.
+- Fixed budget, payment fee, variable cost, support minutes and hourly labor value come from the shared economics model. Onboarding and ongoing support consume the same 40 h/month; acquisition labor must be included in the assumed USD 150 cost per new account.
+- An assumed USD 8,000 upfront build budget is deducted at M0. Balances include valued labor, so they represent a modeled resource budget rather than an audited cash-flow statement. No tax, credit terms, financing, stepwise hiring or infrastructure expansion is modeled.
+- Capacity is not silently increased or demand clipped. A dashed line after the first breach shows an infeasible unconstrained continuation; its profit is not an achievable result under the stated resource limit.
+- Monthly operating break-even differs from recovering all accumulated losses. Scenario comparisons are sensitivity illustrations, not probabilities or statistical confidence intervals.
+
+### Current price / process
+
+| Assumed input | Value |
+| --- | --- |
+| New accounts / month | 10 |
+| Monthly churn | 3.0% |
+| Price / account / month | USD 29.00 |
+| Onboarding hours / new account | 2 |
+| Acquisition spend / new account | USD 150.00 |
+
+| Modeled output | Result |
+| --- | --- |
+| Monthly contribution / account | USD 19.13 |
+| First delivery capacity breach | M15 |
+| First nonnegative month before breach | Not reached within horizon |
+| First cumulative recovery, unconstrained | Not reached within horizon |
+| Peak cumulative deficit, unconstrained | USD 156,280.82 |
+| End cumulative balance, unconstrained | USD -156,280.82 |
+
+Rows after a capacity breach are unconstrained extrapolations. Balances include valued labor, not a cash-flow forecast.
+
+| Month | Active accounts | Onboarding + support h | Operating balance / USD | Cumulative balance / USD | Over capacity |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 10.00 | 21.67 | -7,908.70 | -15,908.70 | No |
+| 2 | 19.70 | 23.28 | -7,723.14 | -23,631.84 | No |
+| 3 | 29.11 | 24.85 | -7,543.14 | -31,174.98 | No |
+| 4 | 38.24 | 26.37 | -7,368.55 | -38,543.53 | No |
+| 5 | 47.09 | 27.85 | -7,199.19 | -45,742.73 | No |
+| 6 | 55.68 | 29.28 | -7,034.92 | -52,777.65 | No |
+| 7 | 64.01 | 30.67 | -6,875.57 | -59,653.22 | No |
+| 8 | 72.09 | 32.01 | -6,721.00 | -66,374.22 | No |
+| 9 | 79.92 | 33.32 | -6,571.07 | -72,945.29 | No |
+| 10 | 87.53 | 34.59 | -6,425.64 | -79,370.94 | No |
+| 11 | 94.90 | 35.82 | -6,284.57 | -85,655.51 | No |
+| 12 | 102.05 | 37.01 | -6,147.73 | -91,803.24 | No |
+| 13 | 108.99 | 38.17 | -6,015.00 | -97,818.24 | No |
+| 14 | 115.72 | 39.29 | -5,886.25 | -103,704.50 | No |
+| 15 | 122.25 | 40.37 | -5,761.37 | -109,465.86 | Yes |
+| 16 | 128.58 | 41.43 | -5,640.22 | -115,106.09 | Yes |
+| 17 | 134.72 | 42.45 | -5,522.72 | -120,628.80 | Yes |
+| 18 | 140.68 | 43.45 | -5,408.74 | -126,037.54 | Yes |
+| 19 | 146.46 | 44.41 | -5,298.17 | -131,335.71 | Yes |
+| 20 | 152.07 | 45.34 | -5,190.93 | -136,526.64 | Yes |
+| 21 | 157.51 | 46.25 | -5,086.90 | -141,613.54 | Yes |
+| 22 | 162.78 | 47.13 | -4,985.99 | -146,599.54 | Yes |
+| 23 | 167.90 | 47.98 | -4,888.11 | -151,487.65 | Yes |
+| 24 | 172.86 | 48.81 | -4,793.17 | -156,280.82 | Yes |
+
+### Higher price only
+
+| Assumed input | Value |
+| --- | --- |
+| New accounts / month | 10 |
+| Monthly churn | 3.0% |
+| Price / account / month | USD 79.00 |
+| Onboarding hours / new account | 2 |
+| Acquisition spend / new account | USD 150.00 |
+
+| Modeled output | Result |
+| --- | --- |
+| Monthly contribution / account | USD 67.63 |
+| First delivery capacity breach | M15 |
+| First nonnegative month before breach | Not reached within horizon |
+| First cumulative recovery, unconstrained | Not reached within horizon |
+| Peak cumulative deficit, unconstrained | USD 58,841.36 |
+| End cumulative balance, unconstrained | USD -39,355.56 |
+
+Rows after a capacity breach are unconstrained extrapolations. Balances include valued labor, not a cash-flow forecast.
+
+| Month | Active accounts | Onboarding + support h | Operating balance / USD | Cumulative balance / USD | Over capacity |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 10.00 | 21.67 | -7,423.70 | -15,423.70 | No |
+| 2 | 19.70 | 23.28 | -6,767.69 | -22,191.39 | No |
+| 3 | 29.11 | 24.85 | -6,131.36 | -28,322.75 | No |
+| 4 | 38.24 | 26.37 | -5,514.12 | -33,836.86 | No |
+| 5 | 47.09 | 27.85 | -4,915.39 | -38,752.26 | No |
+| 6 | 55.68 | 29.28 | -4,334.63 | -43,086.89 | No |
+| 7 | 64.01 | 30.67 | -3,771.29 | -46,858.18 | No |
+| 8 | 72.09 | 32.01 | -3,224.85 | -50,083.04 | No |
+| 9 | 79.92 | 33.32 | -2,694.81 | -52,777.85 | No |
+| 10 | 87.53 | 34.59 | -2,180.66 | -54,958.51 | No |
+| 11 | 94.90 | 35.82 | -1,681.94 | -56,640.46 | No |
+| 12 | 102.05 | 37.01 | -1,198.19 | -57,838.64 | No |
+| 13 | 108.99 | 38.17 | -728.94 | -58,567.58 | No |
+| 14 | 115.72 | 39.29 | -273.77 | -58,841.36 | No |
+| 15 | 122.25 | 40.37 | 167.74 | -58,673.62 | Yes |
+| 16 | 128.58 | 41.43 | 596.01 | -58,077.61 | Yes |
+| 17 | 134.72 | 42.45 | 1,011.43 | -57,066.18 | Yes |
+| 18 | 140.68 | 43.45 | 1,414.39 | -55,651.79 | Yes |
+| 19 | 146.46 | 44.41 | 1,805.25 | -53,846.54 | Yes |
+| 20 | 152.07 | 45.34 | 2,184.40 | -51,662.14 | Yes |
+| 21 | 157.51 | 46.25 | 2,552.16 | -49,109.98 | Yes |
+| 22 | 162.78 | 47.13 | 2,908.90 | -46,201.08 | Yes |
+| 23 | 167.90 | 47.98 | 3,254.93 | -42,946.15 | Yes |
+| 24 | 172.86 | 48.81 | 3,590.58 | -39,355.56 | Yes |
+
+### Higher price / lean onboarding
+
+| Assumed input | Value |
+| --- | --- |
+| New accounts / month | 10 |
+| Monthly churn | 3.0% |
+| Price / account / month | USD 79.00 |
+| Onboarding hours / new account | 0.5 |
+| Acquisition spend / new account | USD 150.00 |
+
+| Modeled output | Result |
+| --- | --- |
+| Monthly contribution / account | USD 67.63 |
+| First delivery capacity breach | Not reached within horizon |
+| First nonnegative month before breach | M14 |
+| First cumulative recovery, unconstrained | Not reached within horizon |
+| Peak cumulative deficit, unconstrained | USD 52,717.58 |
+| End cumulative balance, unconstrained | USD -28,555.56 |
+
+Rows after a capacity breach are unconstrained extrapolations. Balances include valued labor, not a cash-flow forecast.
+
+| Month | Active accounts | Onboarding + support h | Operating balance / USD | Cumulative balance / USD | Over capacity |
+| --- | --- | --- | --- | --- | --- |
+| 1 | 10.00 | 6.67 | -6,973.70 | -14,973.70 | No |
+| 2 | 19.70 | 8.28 | -6,317.69 | -21,291.39 | No |
+| 3 | 29.11 | 9.85 | -5,681.36 | -26,972.75 | No |
+| 4 | 38.24 | 11.37 | -5,064.12 | -32,036.86 | No |
+| 5 | 47.09 | 12.85 | -4,465.39 | -36,502.26 | No |
+| 6 | 55.68 | 14.28 | -3,884.63 | -40,386.89 | No |
+| 7 | 64.01 | 15.67 | -3,321.29 | -43,708.18 | No |
+| 8 | 72.09 | 17.01 | -2,774.85 | -46,483.04 | No |
+| 9 | 79.92 | 18.32 | -2,244.81 | -48,727.85 | No |
+| 10 | 87.53 | 19.59 | -1,730.66 | -50,458.51 | No |
+| 11 | 94.90 | 20.82 | -1,231.94 | -51,690.46 | No |
+| 12 | 102.05 | 22.01 | -748.19 | -52,438.64 | No |
+| 13 | 108.99 | 23.17 | -278.94 | -52,717.58 | No |
+| 14 | 115.72 | 24.29 | 176.23 | -52,541.36 | No |
+| 15 | 122.25 | 25.37 | 617.74 | -51,923.62 | No |
+| 16 | 128.58 | 26.43 | 1,046.01 | -50,877.61 | No |
+| 17 | 134.72 | 27.45 | 1,461.43 | -49,416.18 | No |
+| 18 | 140.68 | 28.45 | 1,864.39 | -47,551.79 | No |
+| 19 | 146.46 | 29.41 | 2,255.25 | -45,296.54 | No |
+| 20 | 152.07 | 30.34 | 2,634.40 | -42,662.14 | No |
+| 21 | 157.51 | 31.25 | 3,002.16 | -39,659.98 | No |
+| 22 | 162.78 | 32.13 | 3,358.90 | -36,301.08 | No |
+| 23 | 167.90 | 32.98 | 3,704.93 | -32,596.15 | No |
+| 24 | 172.86 | 33.81 | 4,040.58 | -28,555.56 | No |
+
+To reopen investment, replace assumed acquisition and retention with credible evidence, show that the higher price preserves sufficient buyer value, and demonstrate the reduced onboarding workload. A smaller initial scope must also reduce the fixed build/operating budget; price alone does not solve delivery.
 
 ## Validation experiments
 

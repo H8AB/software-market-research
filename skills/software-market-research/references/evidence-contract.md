@@ -99,3 +99,7 @@ See market-sizing.md for arithmetic and interpretation. Non-positive contributio
 ## Full report chapters
 
 An optional root `dossier` array adds evidence-linked chapters and bounded numeric charts. See [report completeness](report-completeness.md) for the schema, interpretation requirements and offline/print acceptance. Existing research without this array remains supported.
+
+## Time-based operating scenarios
+
+Optional root `dynamics` is documented in [scenario dynamics](scenario-dynamics.md). It requires non-null `analysis.economics`, validates inputs and references, and retains monthly rows in the complete report. Optional `dossier.layout` selects `matrix`, `chain`, `filters` or `options` without changing its evidence and reasoning fields.

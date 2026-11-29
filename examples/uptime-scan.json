@@ -1758,7 +1758,8 @@
           ]
         }
       ],
-      "chart": null
+      "chart": null,
+      "layout": "chain"
     },
     {
       "group": "demand",
@@ -1953,12 +1954,13 @@
           ]
         }
       ],
-      "chart": null
+      "chart": null,
+      "layout": "options"
     },
     {
       "group": "options",
       "title": "Market potential: from websites to paying organizations",
-      "takeaway": "The denominator is an organization with an unmet job and reachable buying process. Websites, stars and outage events are different units.",
+      "takeaway": "The denominator is an organization with an unmet job and reachable buying process. Websites, stars and outage events are different units. Equal-width gates show qualification logic, not known population sizes.",
       "reasoning": "An attractive global market can still be inaccessible. Conversely, a small reachable niche may sustain two founders. Until the qualified denominator exists, thresholds are more defensible than a TAM headline.",
       "counterpoint": "No market growth rate or revenue share is estimated. Case studies demonstrate mechanisms, not prevalence or willingness to pay for this product.",
       "implication": "The alternative remains inconclusive on scale. A favorable cost scenario alone cannot upgrade it to “worth building.”",
@@ -2004,7 +2006,8 @@
           "evidence_ids": []
         }
       ],
-      "chart": null
+      "chart": null,
+      "layout": "filters"
     },
     {
       "group": "delivery",
@@ -2067,7 +2070,63 @@
           "evidence_ids": []
         }
       ],
-      "chart": null
+      "chart": null,
+      "layout": "chain"
     }
-  ]
+  ],
+  "dynamics": {
+    "months": 24,
+    "upfront_cost": 8000,
+    "scenarios": [
+      {
+        "name": "Current price / process",
+        "monthly_new_accounts": 10,
+        "monthly_churn": 0.03,
+        "price": 29,
+        "onboarding_hours": 2,
+        "acquisition_cost": 150,
+        "claim_ids": [
+          "C7",
+          "C11",
+          "C12"
+        ]
+      },
+      {
+        "name": "Higher price only",
+        "monthly_new_accounts": 10,
+        "monthly_churn": 0.03,
+        "price": 79,
+        "onboarding_hours": 2,
+        "acquisition_cost": 150,
+        "claim_ids": [
+          "C7",
+          "C11",
+          "C12"
+        ]
+      },
+      {
+        "name": "Higher price / lean onboarding",
+        "monthly_new_accounts": 10,
+        "monthly_churn": 0.03,
+        "price": 79,
+        "onboarding_hours": 0.5,
+        "acquisition_cost": 150,
+        "claim_ids": [
+          "C7",
+          "C11",
+          "C12"
+        ]
+      }
+    ],
+    "assumptions": [
+      "All scenario inputs are analyst-selected stress-test assumptions, not observed acquisition, retention or willingness to pay. The same 10 new accounts/month at USD 29 and USD 79 is a deliberate ceteris-paribus comparison, not a demand claim.",
+      "Start with zero customers. At each month boundary, churn applies to opening accounts, then new accounts are added. Closing accounts receive one full modeled month of revenue and support; no daily proration, expansion or refunds.",
+      "Fixed budget, payment fee, variable cost, support minutes and hourly labor value come from the shared economics model. Onboarding and ongoing support consume the same 40 h/month; acquisition labor must be included in the assumed USD 150 cost per new account.",
+      "An assumed USD 8,000 upfront build budget is deducted at M0. Balances include valued labor, so they represent a modeled resource budget rather than an audited cash-flow statement. No tax, credit terms, financing, stepwise hiring or infrastructure expansion is modeled.",
+      "Capacity is not silently increased or demand clipped. A dashed line after the first breach shows an infeasible unconstrained continuation; its profit is not an achievable result under the stated resource limit.",
+      "Monthly operating break-even differs from recovering all accumulated losses. Scenario comparisons are sensitivity illustrations, not probabilities or statistical confidence intervals."
+    ],
+    "interpretation": "At the same assumed 10 new accounts/month and 3% monthly churn, both the current and higher-price-only paths first exceed delivery capacity in M15. The higher-price path becomes monthly nonnegative in M15, the same month it becomes infeasible. Reducing onboarding to 0.5 h permits a nonnegative month in M14 without a capacity breach within the horizon, but cumulative investment is still unrecovered at M24.",
+    "reversal": "To reopen investment, replace assumed acquisition and retention with credible evidence, show that the higher price preserves sufficient buyer value, and demonstrate the reduced onboarding workload. A smaller initial scope must also reduce the fixed build/operating budget; price alone does not solve delivery."
+  }
 }

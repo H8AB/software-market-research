@@ -6,7 +6,9 @@ A portable Agent Skill for Codex, Claude Code / Claude, and WorkBuddy. It resear
 
 [中文](README.zh-CN.md) · [Install](docs/INSTALL.md) · [Design](docs/PLAN.md) · [Releases](https://github.com/H8AB/software-market-research/releases/latest)
 
-![Decision economics: required accounts versus support capacity](examples/entry-economics.svg)
+[![Selected v0.6.0 figures: delivery capacity, cumulative budget and contribution bridge](examples/report-preview.png)](https://github.com/H8AB/software-market-research/releases/latest)
+
+This image is a **selected-figure preview**, not the complete report. Use the HTML downloads below for all analysis and sources.
 
 ## Read the complete example
 
@@ -60,6 +62,8 @@ Upload the standard ZIP through Claude's custom-skill flow, or install the canon
 
 The packages share one skill source. Client installation behavior for WorkBuddy and Claude has not yet been acceptance-tested; package checks do not establish host behavior.
 
+The [Chinese WorkBuddy edition](platforms/workbuddy-zh/SKILL.md) defaults to Chinese and shares the canonical Python runtime. Build it with `python3 tools/package_workbuddy_zh.py`, or download [the Chinese package](https://github.com/H8AB/software-market-research/releases/download/v0.6.0/software-market-research-0.6.0-workbuddy-zh.zip). Its marketplace identifier is `h8ab-software-market-research-zh`; it is distinct from the English-first standard package.
+
 ## Run the example
 
 Python 3.9+, standard library only. The host agent performs research; the scripts do not search the web or call a model.
@@ -69,7 +73,9 @@ python3 skills/software-market-research/scripts/research.py validate examples/up
 python3 skills/software-market-research/scripts/research.py render examples/uptime-scan.json --out runs/monitoring
 ~~~
 
-Open runs/monitoring/report-v0.5.0.en.html. The [public-source example](examples/uptime-scan.json) compares eight monitoring alternatives across solo developers, small SaaS teams and agencies. It recommends against an undifferentiated general monitoring product under the stated two-person-team assumptions. The expanded report defines five buyer jobs, compares entry alternatives, explains buyer value and workload units, and audits four vendor-published cases (one related-party). The deeper sample also finds that the obvious agency wedge already has suppliers. A transparent assumed-cost model compares required customers with service capacity; it is not a revenue forecast. This is a targeted demonstration, not a full market census.
+Open runs/monitoring/report-v0.6.0.en.html. The [public-source example](examples/uptime-scan.json) compares eight monitoring alternatives across solo developers, small SaaS teams and agencies. It recommends against an undifferentiated general monitoring product under the stated two-person-team assumptions. The report defines five buyer jobs, compares entry alternatives, explains buyer value and workload units, and audits four vendor-published cases (one related-party). It also finds that the obvious agency wedge already has suppliers. This is a targeted demonstration, not a full market census.
+
+The 19-section example now includes source-concentration and claim-status charts, a contribution bridge, 24-month delivery/budget trajectories, qualification gates, risk chains and entry-option lanes. In a controlled planning comparison, raising price reaches monthly break-even in the same month that delivery capacity is breached. Reducing onboarding load avoids that breach, but accumulated investment remains unrecovered within the modeled horizon. These are explicitly assumed scenarios, not observed demand or forecasts. Full monthly rows and cost boundaries remain visible in the appendix.
 
 For Chinese, render examples/uptime-scan.zh-CN.json into a different directory. The generated filename ends in .zh-CN.html.
 
@@ -96,8 +102,12 @@ Checks cover structure, reference integrity, image safety, and arithmetic. Sourc
 
 ~~~sh
 python3 -m unittest discover -s tests -v
+python3 tools/build_examples.py --check
 python3 tools/package_skill.py
+python3 tools/package_workbuddy_zh.py
 ~~~
+
+After changing the renderer or sample, run `python3 tools/build_examples.py` and `python3 tools/build_preview.py`. The latter creates the current preview SVG from the same chart functions; rasterize it to `examples/report-preview.png` for the repository image. See [scenario dynamics](skills/software-market-research/references/scenario-dynamics.md) for equations and chart semantics.
 
 CI exercises Linux and Windows with Python 3.9 and 3.12. [Behavioral acceptance cases](tests/behavioral-cases.json) are manual cases, not completed automated model evaluations.
 

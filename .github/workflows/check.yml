@@ -26,3 +26,5 @@ jobs:
       - run: python tools/package_skill.py
       - run: python skills/software-market-research/scripts/research.py validate examples/uptime-scan.zh-CN.json --strict
       - run: python tools/package_reports.py
+      - run: python tools/build_examples.py --check
+      - run: python tools/package_workbuddy_zh.py

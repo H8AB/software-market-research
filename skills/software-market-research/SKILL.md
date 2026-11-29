@@ -3,7 +3,7 @@ name: software-market-research
 description: Research software markets for developers deciding what to build, whether to enter a category, or how to reposition an existing product. Analyze public evidence on demand, competition, market potential, distribution, and implementation constraints, then produce a visual HTML build-decision report.
 license: MIT
 metadata:
-  version: "0.5.0"
+  version: "0.6.0"
 ---
 
 # Software Market Research
@@ -41,6 +41,8 @@ Before settling on a niche, search for competitors already serving that exact wo
 
 The example includes a threshold model, not a revenue forecast: required customers are compared with support capacity, and prices/support load are varied. Choose a different model when the business requires it.
 
+When acquisition, retention and onboarding timing change the decision, read [scenario dynamics](references/scenario-dynamics.md). An optional `dynamics` model shows delivery load and cumulative budget over time. Separate monthly break-even from cumulative recovery, and mark every path after its first capacity breach as infeasible under the stated constraints. A common acquisition rate across prices is a sensitivity assumption, not evidence of inelastic demand.
+
 ## Evidence rules
 
 Open the source body before treating it as verified. Search snippets are discovery aids. Record URL, title, publisher, access date, and applicable data period; use null for an unknown publication date.
@@ -58,6 +60,7 @@ The primary artifact is a **chart-led HTML analytical report**, not an essay wit
 - Show the version, decision, and a short qualifier at the top.
 - Use a decision-reasoning flowchart, opportunity/constraints mind map, and sourced competitor matrix as primary analytical views. Add price/scenario charts only when compatible data exists.
 - Expose buyer switching paths, competitive structure, economic thresholds, distribution bottlenecks and counterevidence in the main views. Explain conditional execution with bounded scope and continuation/stop gates.
+- Use contribution bridges, time trajectories and source-concentration charts where they reveal the mechanism. Choose `chain`, `filters` or `options` chapter layouts only when the underlying relationships warrant them. Avoid presenting repeated text boxes as new analytical evidence.
 - Give every chart a self-contained title, units where quantitative, source references, and assumptions. Connectors in qualitative diagrams do not imply causality, weights, or probabilities.
 - Use short annotations. Put complete prose, source ledgers, conflicts, and counterarguments in an always-visible appendix that survives offline reading and print. Screenshots and illustrations are supporting evidence, not substitutes for analytical diagrams.
 - Never fabricate scores, coordinate rankings, market sizes, or trends to fill a chart. Use a qualitative relationship diagram where numbers are unavailable.

@@ -6,6 +6,7 @@ import re
 from report_diagrams import mindmap, reasoning_flow, comparison_matrix
 from report_depth import depth_html, DEPTH_CSS
 from report_dossier import dossier_html, DOSSIER_CSS
+from report_dynamics import dynamics_html, evidence_profile, DYNAMICS_CSS
 from pathlib import Path
 
 
@@ -140,7 +141,10 @@ def decision_html(data, appendix, warnings, media):
         body += section('03', t('竞品证据矩阵', 'Competitor evidence matrix'), t('只比较已读取的公开信息；未发现不等于不支持。', 'Compare observed public evidence; unverified does not mean unavailable.'))
         body += '<figure class="diagram-board"><div class="diagram-scroll">' + comparison_matrix(visuals['comparison'], maps, zh) + '</div><figcaption>' + esc(t('绿点：已观察；黄点：有限条件；灰点：未核实。来源标记可点击。', 'Green: observed; amber: constrained; gray: unverified. Source markers are clickable.')) + '</figcaption></figure>'
     body += dossier_html(data.get('dossier'), section, citations, 'demand', zh)
+    body += section('', t('证据结构：哪些结论还脆弱', 'Evidence structure: where conclusions remain fragile'), t('图中计数来自本次研究台账，不代表市场份额或信心分数。', 'Counts describe this research ledger, not market shares or confidence scores.'))
+    body += '<div class="audit-board"><div class="diagram-scroll">' + evidence_profile(data, zh) + '</div><p class="audit-caption">' + t('同一发布者的多篇页面不能当成多项独立研究；支持状态表示存在引用，并不证明因果、支付意愿或盈利。请结合完整来源台账核查相关方与抽样偏差。', 'Multiple pages from one publisher are not independent studies. Supported means cited evidence exists, not that causality, payment or profitability is proven. Check related parties and selection effects in the full source ledger.') + '</p></div>'
     body += depth_html(data.get("analysis"), section, claim_citations, zh)
+    body += dynamics_html(data, section, claim_citations, zh)
     body += dossier_html(data.get('dossier'), section, citations, 'options', zh)
     body += dossier_html(data.get('dossier'), section, citations, 'delivery', zh)
     gallery = '<details open id="source-gallery"><summary>' + icon('monitor') + esc(t('补充证据：查看官网截图', 'Supporting evidence: inspect public-page screenshots')) + icon('arrow') + '</summary>'
@@ -217,7 +221,7 @@ def decision_html(data, appendix, warnings, media):
     # Ordinary sections preserve all content even in viewers that omit closed disclosures.
     body = re.sub(r'<details(?: open)?([^>]*)>', r'<section class="document-panel"\1>', body)
     body = body.replace('</details>', '</section>').replace('<summary>', '<h3 class="panel-title">').replace('</summary>', '</h3>')
-    css += DEPTH_CSS + DOSSIER_CSS
+    css += DEPTH_CSS + DOSSIER_CSS + DYNAMICS_CSS
     body = body.replace('<!--CONTENTS-->', '<nav class="contents" aria-label="Contents"><strong>' + t('完整报告目录', 'CONTENTS / COMPLETE REPORT') + '</strong><div>' + ''.join('<a href="#' + anchor + '"><span>' + str(i + 1).zfill(2) + '</span> ' + esc(title) + '</a>' for i, (anchor, title) in enumerate(contents)) + '</div><p>' + t('图表、完整分析和来源均在本文件中，无需联网加载。', 'Charts, complete analysis and source records are included in this file; no network loading required.') + '</p></nav>')
     body += '<p class="report-end">' + t('报告结束 · 完整来源与检索记录见上方', 'END OF REPORT · complete sources and search records above') + ' · v' + REPORT_VERSION + '</p>'
     return '<!doctype html><html lang="' + meta['language'] + '"><head><meta charset="utf-8"><meta name="report-version" content="' + REPORT_VERSION + '"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>' + esc(meta['topic'] + ' | v' + REPORT_VERSION + ' | Visual Decision Brief') + '</title><style>' + css + '</style></head><body><main>' + body + '</main></body></html>'

@@ -70,12 +70,14 @@ class DecisionDepthTests(unittest.TestCase):
 
     def test_legacy_scan_is_readable_but_missing_depth_is_visible(self):
         del self.data['analysis']
+        self.data.pop('dynamics', None)
         result = research.validate(self.data)
         self.assertEqual(result.errors, [])
         self.assertTrue(any('Quick scan' in warning for warning in result.warnings))
 
     def test_economics_may_be_unknown_without_blocking_public_analysis(self):
         self.data['analysis']['economics'] = None
+        self.data.pop('dynamics', None)
         self.assertEqual(research.validate(self.data).errors, [])
         with tempfile.TemporaryDirectory() as target:
             research.render(self.data, target, ROOT / 'examples')

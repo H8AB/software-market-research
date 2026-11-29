@@ -62,3 +62,7 @@ The optional analysis object preserves old schema readability while making missi
 ## Complete research dossiers in v0.5.0
 
 Optional evidence-linked chapters cover category boundaries, buyer mechanisms, comparable workloads, entry alternatives, reachable-market filters and operational risk. Each chapter separates observations, interpretation, countercases and decision consequences. The report has a linked contents list and a visible end marker. Source records and supporting images no longer depend on disclosure controls, and print styles retain the appendix. Stable release downloads distinguish complete offline reports from installation packages; the bilingual report bundle includes source data, original referenced images and checksums.
+
+## Visual mechanisms and operating dynamics in v0.6.0
+
+The report separates evidence concentration from confidence and uses explicit source/claim counts rather than scores. Contribution bridges and 24-month trajectories expose the interaction between acquisition, churn, onboarding, support capacity and cumulative budget. Post-capacity paths are dashed and never treated as viable break-even. Optional chapter layouts show qualification gates, causal reasoning chains and alternatives. The Chinese WorkBuddy package is a localized entrypoint over the same validated runtime; it does not fork the model. Generated-example checks and versioned previews keep repository entry points aligned with current reports.
