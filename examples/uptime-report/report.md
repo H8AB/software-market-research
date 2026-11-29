@@ -1,4 +1,4 @@
-# Website monitoring: the economics of entry
+# Website monitoring: complete market-entry report
 
 2026-11-29 · Global English-speaking developer market (not country-segmented) · idea · complete · live
 
@@ -16,7 +16,7 @@ Claim references: C2, C8, C9, C11, C14, C16
 - Job: Notice service failures and explain service status to customers.
 - Question: Can a two-person entrant win in generic monitoring, agency monitoring, or a narrow integration workflow?
 - Targeted public-source research; no logged-in product tests or private financial records.
-- Seven named products, two community threads from one ecosystem, and one vendor-published customer case; not a market census.
+- Eight named products; four vendor-published cases (one related-party), two historical threads and one vendor outage cohort. Not a representative survey.
 - Assume two founders without an owned distribution channel. Economics use stated planning inputs, not observed operating results.
 - The initial segment, team size, and possible workflow wedge are research assumptions.
 
@@ -39,6 +39,12 @@ Evidence: E15
 Linked public observations support the bounded statement; the commercial implication is an analytical inference. / Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay.
 
 Evidence: E5, E14
+
+\[C18\] supported · medium — Automation and consolidation are documented reasons for adopting a synthetic-monitoring provider; this does not prove demand for a new reporting add-on. [S15](<https://www.checklyhq.com/pricing/>) [S16](<https://www.checklyhq.com/case-study/truelayer/>) [S17](<https://www.checklyhq.com/case-study/consensys/>)
+
+Supplier-published cases; outcomes not independently verified. / Compare the actual workflow and consolidation alternative.
+
+Evidence: E23, E24, E25
 
 ## Competition
 
@@ -190,6 +196,14 @@ Public Hobby USD 29/month, observed 2026-11-29; not an equivalent monitor bundle
 
 - Subscriber migration and full configured cost not tested.
 
+### Checkly · adjacent
+
+Code-based API and browser workflows.
+
+Run quotas and plan limits; full configured cost not verified. [S15](<https://www.checklyhq.com/pricing/>)
+
+- Comparable total cost and product usability not tested.
+
 No quantitative market model; see gaps.
 
 ## Decision-depth analysis
@@ -275,6 +289,13 @@ Claims: C17 [S9](<https://instatus.com/pricing>)
 - entrant response: A status page is not just a page to clone
 
 Claims: C12 [S10](<https://www.atlassian.com/software/statuspage/pricing>) [S2](<https://betterstack.com/pricing>) [S14](<https://ohdear.app/pricing>)
+
+- name: Checkly
+- wins on: Developer workflow and automated setup
+- switching cost: Code, alert routing and operational ownership
+- entrant response: A generic automation or AI wrapper is insufficient
+
+Claims: C18 [S15](<https://www.checklyhq.com/pricing/>) [S16](<https://www.checklyhq.com/case-study/truelayer/>) [S17](<https://www.checklyhq.com/case-study/consensys/>)
 
 ### Acquisition mechanisms
 
@@ -380,7 +401,143 @@ Claims: C7, C11, C12, C14 [S13](<https://status.betterstack.com/incident/1097882
 
 \{'contribution': 19.13, 'breakeven\_accounts': 314, 'capacity\_accounts': 240, 'feasible': False, 'acquisition\_budget': 54.78, 'minimum\_price\_at\_capacity': 35.05154639175258, 'required\_contacts': \[(0.01, 31400), (0.03, 10467), (0.05, 6280)\]\}
 
-Coverage is still supply-heavy: two historical discussions share an ecosystem; one customer story is vendor-selected. Payment, retention, qualified-account counts and actual CAC remain unknown. The report can reject the scoped clone, but cannot certify a profitable alternative.
+Supply documentation is stronger than independent buyer evidence. Four vendor-published cases include one related-party example; two historical discussions share an ecosystem. Actual payment, retention, reachable-account counts and CAC remain unknown.
+
+## Market boundaries: five jobs, different buying decisions
+
+Define the buyer job before counting vendors. A monitor, an incident platform and a client report do not have the same value proposition.
+
+Job / layer: Availability detection · Economic reason to buy: Discover an external failure before users report it. · Observed supply / entrant implication: UptimeRobot, Uptime Kuma: free and self-hosted baselines constrain a generic clone. [S18](<https://uptimerobot.com/blog/your-ai-agent-can-now-set-up-uptime-monitoring-no-signup-required/>) [S20](<https://ohdear.app/case-studies/there-there>) [S4](<https://github.com/louislam/uptime-kuma>)
+
+Job / layer: Functional / transaction monitoring · Economic reason to buy: A successful HTTP response can still hide a broken business flow. · Observed supply / entrant implication: Checkly: code and browser workflows already exist. A vertical promise needs specific coverage. [S15](<https://www.checklyhq.com/pricing/>)
+
+Job / layer: Response coordination · Economic reason to buy: Route the right incident to the right owner and preserve history. · Observed supply / entrant implication: Better Stack: replacing alert rules and ownership introduces migration work. [S2](<https://betterstack.com/pricing>) [S12](<https://betterstack.com/customers/clearmyinbox/>)
+
+Job / layer: Customer communication · Economic reason to buy: Explain service status to subscribers and stakeholders. · Observed supply / entrant implication: Statuspage and Instatus: communications budgets are not monitor counts. [S9](<https://instatus.com/pricing>) [S10](<https://www.atlassian.com/software/statuspage/pricing>)
+
+Job / layer: Portfolio accountability · Economic reason to buy: Reduce repeated reporting and make managed service work visible. · Observed supply / entrant implication: Oh Dear: native client reporting means an agency label alone adds little. [S14](<https://ohdear.app/pricing>)
+
+A founder can compete on a narrow job without rebuilding every layer. The relevant competitor is the buyer’s complete current workflow, including manual handoffs.
+
+A larger bundle is not automatically a better product. Buyers may still value simplicity, but the time saved must exceed migration and another subscription.
+
+Reject the undifferentiated full-stack build. Evaluate each narrower job against its closest incumbent and substitute.
+
+## Demand evidence: what buyers actually changed
+
+Adoption stories reveal mechanisms. They do not establish how common the problem is or what a new entrant can charge.
+
+Observed case: ClearMyInbox / Better Stack · Mechanism / interpretation: A missed outage creates urgency; external detection becomes part of operations. · Boundary: Vendor-selected; actual payment and a comparable control group are absent. [S12](<https://betterstack.com/customers/clearmyinbox/>)
+
+Observed case: TrueLayer / Checkly · Mechanism / interpretation: Automating setup and alert ownership matters beyond checking availability. · Boundary: Enterprise workflow; the reported 60% effort saving cannot be transferred to a two-person customer. [S16](<https://www.checklyhq.com/case-study/truelayer/>)
+
+Observed case: Consensys / Checkly · Mechanism / interpretation: Tool consolidation can win against a multi-vendor workflow. · Boundary: Reported 40% bill reduction; also counterevidence to selling yet another aggregation layer. [S17](<https://www.checklyhq.com/case-study/consensys/>)
+
+Observed case: There There / Oh Dear · Mechanism / interpretation: Internal health and external reachability differ. · Boundary: Related-party founder relationship: useful technical example, weak independent purchasing evidence. [S20](<https://ohdear.app/case-studies/there-there>)
+
+Demand separates into detection, automation and coordination. A paid switch needs a cost or risk improvement at one of these points, not another feature checklist.
+
+All four stories are published by suppliers. Multiple customer names are not multiple independent research publishers; selection bias remains material.
+
+Demand for the category is supported; payment for the proposed mixed-stack add-on remains unproven. Keep those conclusions separate.
+
+## Problem frequency is not a revenue forecast
+
+A real monitored cohort helps characterize failure duration; it does not measure the addressable software market.
+
+Signal: Most recorded incidents are short · Interpretation: Alerting on every failed request could create noise; confirmation and suppression matter. · Product consequence: Judge useful alerts and missed events, not just minimum interval. [S19](<https://ohdear.app/uptime-statistics>)
+
+Signal: Long incidents are uncommon by count · Interpretation: Count share does not equal customer loss or downtime share. · Product consequence: Prioritization needs business impact and recovery workflow. [S19](<https://ohdear.app/uptime-statistics>)
+
+Signal: Sampling boundary · Interpretation: Sites already using a monitoring vendor are selected; exact site denominator and raw records were not collected. · Product consequence: No internet-wide outage rate, YoY growth, revenue or TAM is inferred. [S19](<https://ohdear.app/uptime-statistics>)
+
+Duration distribution in the vendor cohort — Oh Dear; 2,826,015 recorded outages, Jan–Nov 2026. Percentage of incidents, not sites or losses. Zero-based bars; small tails retain numeric labels.
+
+Under 1 hour: 98.8 % [S19](<https://ohdear.app/uptime-statistics>)
+
+1–6 hours: 0.8 % [S19](<https://ohdear.app/uptime-statistics>)
+
+Over 6 hours: 0.4 % [S19](<https://ohdear.app/uptime-statistics>)
+
+Monitoring detects a symptom; avoided loss additionally requires a relevant check, delivered alert and timely human or automated response. These are separate dependencies.
+
+Short incidents can still be expensive for payments, and a long incident can be harmless on a low-traffic site. Duration alone cannot price value.
+
+Sell a specific reliable outcome and define responsibility. Avoid unsupported claims about money saved or prevented downtime.
+
+## Buyer value and comparable workloads
+
+Compare the cost of completing the job, not isolated sticker prices. Scenarios below are calculations, not vendor quotes or measured savings.
+
+Scenario / assumptions: Agency reporting: 20 clients; 15 min/client/month saved; labor USD 30/h · Calculation: 20 × 15 ÷ 60 × 30 = USD 150/month gross time value · Decision meaning: At USD 79/month, only USD 71 remains before onboarding, checking output and switching costs. Willingness to pay is unknown.
+
+Scenario / assumptions: Functional checks: 10 flows, every 5 min, 30-day month · Calculation: 10 × 12 × 24 × 30 = 86,400 executions; 3 parallel locations = 259,200 · Decision meaning: A run quota, monitor quota and per-site plan are not interchangeable. Duration billing and retries may add usage. [S15](<https://www.checklyhq.com/pricing/>)
+
+Scenario / assumptions: Availability: one endpoint, every 5 min vs every 1 min · Calculation: 8,640 vs 43,200 scheduled executions per 30 days, before retries · Decision meaning: Five times the executions does not imply five times the buyer value. Incident length and response delay matter. [S18](<https://uptimerobot.com/blog/your-ai-agent-can-now-set-up-uptime-monitoring-no-signup-required/>)
+
+A viable price must fit between incremental buyer value and the supplier’s cost to serve. The prior USD 29/79 ladder only tests supplier economics; this chapter exposes the buyer-side constraint.
+
+Time saved may be redeployed rather than reduce payroll. Do not count the same avoided work both as cash savings and recovered revenue.
+
+Before choosing a plan, specify endpoints/flows, locations, interval, duration, seats, retention, subscribers and overages. Leave configured totals unknown until the full basket is verified.
+
+## Entry options: compare the business, not just the feature
+
+Qualitative judgments under the two-founder / no-owned-channel assumption. No numerical opportunity score is invented.
+
+Option: Generic low-cost monitor · Reason it might win: Simple onboarding; broad audience · Closest countercase: Free commercial SaaS and open-source alternatives · Decision: Do not fund a parity build [S18](<https://uptimerobot.com/blog/your-ai-agent-can-now-set-up-uptime-monitoring-no-signup-required/>) [S4](<https://github.com/louislam/uptime-kuma>)
+
+Option: Agency-branded suite · Reason it might win: Repeat client reporting and access management · Closest countercase: Oh Dear and UptimeRobot already address the segment · Decision: Reject positioning alone as differentiation [S6](<https://ohdear.app/for/web-agencies>) [S7](<https://ohdear.app/features/client-reporting>) [S8](<https://uptimerobot.com/agency/>) [S14](<https://ohdear.app/pricing>)
+
+Option: AI setup assistant · Reason it might win: Reduce configuration effort · Closest countercase: Incumbent agent setup is already documented · Decision: Treat as a feature, not a proven moat [S18](<https://uptimerobot.com/blog/your-ai-agent-can-now-set-up-uptime-monitoring-no-signup-required/>)
+
+Option: Read-only mixed-stack reporting · Reason it might win: Preserve installed monitors; reduce consolidation work · Closest countercase: Native reports and tool consolidation may remove the need · Decision: Conditional candidate, not a build recommendation [S14](<https://ohdear.app/pricing>) [S17](<https://www.checklyhq.com/case-study/consensys/>)
+
+Option: Setup / migration service first · Reason it might win: Potentially monetize a finite task before recurring software · Closest countercase: Service labor limits scale; no customers or payment established · Decision: Only relevant with existing domain access; outside current evidence [S16](<https://www.checklyhq.com/case-study/truelayer/>)
+
+The cheapest build is not necessarily the cheapest business. An add-on avoids a probe network but inherits integrations and support. Services change the business model rather than prove SaaS potential.
+
+A founder with existing agency customers, a proprietary workflow or proven distribution could rationally choose differently. This report has no evidence of those advantages.
+
+Current choice: stop generic development. Preserve the mixed-stack idea only as a narrow, reversible research option.
+
+## Market potential: from websites to paying organizations
+
+The denominator is an organization with an unmet job and reachable buying process. Websites, stars and outage events are different units.
+
+Filter: Category universe · What must be established: Organizations that operate relevant services, in a specified geography · Current knowledge / consequence: Unknown; do not multiply all websites by a subscription price
+
+Filter: Serviceable job · What must be established: A mixed-stack report not adequately solved by native tooling · Current knowledge / consequence: Unproven; exclude single-vendor customers already well served [S14](<https://ohdear.app/pricing>) [S17](<https://www.checklyhq.com/case-study/consensys/>)
+
+Filter: Reachable buyer · What must be established: Named route, buyer authority and repeatable acquisition effort · Current knowledge / consequence: No qualified account list; required contacts are not available leads
+
+Filter: Economic minimum · What must be established: Enough retained accounts within support and acquisition capacity · Current knowledge / consequence: Assumed USD 29 plan needs 314 accounts but supports 240; USD 79 needs 89 with 10 min support/account
+
+An attractive global market can still be inaccessible. Conversely, a small reachable niche may sustain two founders. Until the qualified denominator exists, thresholds are more defensible than a TAM headline.
+
+No market growth rate or revenue share is estimated. Case studies demonstrate mechanisms, not prevalence or willingness to pay for this product.
+
+The alternative remains inconclusive on scale. A favorable cost scenario alone cannot upgrade it to “worth building.”
+
+## Operating risks that change product scope
+
+These are engineering and business judgments tied to observed category behavior, not measured incident probabilities.
+
+Failure mode: Stale or missing upstream data · Consequence: A green report can falsely imply everything is healthy · Scope / acceptance boundary: Show source time and unknown state; never convert missing data to uptime [S20](<https://ohdear.app/case-studies/there-there>)
+
+Failure mode: False alert / correlated failure · Consequence: Support load and lost trust; one probe is not proof of customer impact · Scope / acceptance boundary: Read-only initial slice; preserve upstream event context and ownership [S13](<https://status.betterstack.com/incident/1097882>) [S19](<https://ohdear.app/uptime-statistics>)
+
+Failure mode: Tenant and credential confusion · Consequence: Wrong client report or cross-tenant exposure · Scope / acceptance boundary: Per-tenant credentials, mapping review, isolated exports, revocation test
+
+Failure mode: Connector/API changes · Consequence: Maintenance grows with connector versions, not only customer count · Scope / acceptance boundary: Cap supported connectors; version fixtures and test rate limits [S15](<https://www.checklyhq.com/pricing/>)
+
+Failure mode: Onboarding consumes support capacity · Consequence: Growth can exhaust labor before steady-state break-even · Scope / acceptance boundary: At 2 h onboarding × 10 new accounts, only 20 of 40 h remain: 120 existing accounts at 10 min each
+
+The existing 240-account capacity is a steady-state ceiling. It excludes onboarding and cannot describe a growth month without adjustment. Integration support also makes a constant cost per account optimistic.
+
+Better automation or narrower connectors could reduce work; higher touch onboarding could increase it. Neither is measured here.
+
+If a narrow prototype is later justified, start with historical, read-only reports. Exclude paging, SLA promises and automatic client delivery until reliability and tenant isolation are established.
 
 ## Validation experiments
 
@@ -403,14 +560,88 @@ Coverage is still supply-heavy: two historical discussions share an ecosystem; o
 
 ## Gaps and sampling limitations
 
-- Seven deliberately selected products are not a representative market sample.
+- Eight deliberately selected products are not a representative market sample.
 - No interviews, paid experiments, campaigns, or hands-on product tests were performed.
 - No qualified-account, conversion, retention, CAC, or delivery-cost baseline; no market-size dollars were fabricated.
-- Two discussions come from one ecosystem plus one vendor-selected customer story; independent demand coverage is still limited.
+- Two discussions share one ecosystem; four customer cases are vendor-published, including one related-party case. Outage-duration data cover one vendor-monitored cohort, not the internet.
 - Prices are public-page observations, not guaranteed checkout totals; no original-page archive is included.
-- Coverage is still supply-heavy: two historical discussions share an ecosystem; one customer story is vendor-selected. Payment, retention, qualified-account counts and actual CAC remain unknown. The report can reject the scoped clone, but cannot certify a profitable alternative.
+- Richer cases explain demand mechanisms, but independent demand coverage remains limited. Payment, retention, qualified-account counts and actual CAC are unknown. The report can reject the scoped clone, but cannot certify a profitable alternative.
 - Oh Dear marketing retrospective returned HTTP 410 and was not used as evidence. UptimeRobot client-work article could not be re-extracted reliably; the readable agency FAQ supports only the limited partnership distinction.
 - Base-case prices retained from 2026-11-28 are dated references, not verified checkout offers on 2026-11-29. No search-volume/CPC/market-share dataset was obtained.
+
+## Claim ledger
+
+\[C1\] supported / low — Public material establishes at least one shared-service permission problem. Its prevalence and willingness to pay in the target segment remain unknown. [S5](<https://github.com/louislam/uptime-kuma/issues/128>)
+
+One historical first-person request supports problem existence but not market-wide prevalence. Study the narrower shared-operations job before proposing a permissions product.
+
+\[C2\] supported / medium — The sample includes free SaaS and self-hosted alternatives, creating substitution pressure for a generic monitoring entrant. [S1](<https://uptimerobot.com/pricing/>) [S2](<https://betterstack.com/pricing>) [S4](<https://github.com/louislam/uptime-kuma>)
+
+Multiple official sources establish available approaches; experience, reliability, and market share were not tested. Establish a specific switching reason and distribution advantage.
+
+\[C3\] supported / medium — Published plans show charging by monitoring frequency, quota, and team capabilities. An entrant’s revenue potential depends on a reachable segment and differentiation. [S1](<https://uptimerobot.com/pricing/>) [S2](<https://betterstack.com/pricing>) [S3](<https://www.openstatus.dev/pricing>)
+
+Public prices support the supply structure; entrant potential is an analytical inference, not a revenue fact. Do not multiply a listed price by an arbitrary industry population.
+
+\[C4\] hypothesis / low — Developer communities and template integrations are possible initial channels.
+
+Reach, acquisition cost, and conversion were not measured. Keep the route hypothetical until qualified customer access is established.
+
+\[C5\] hypothesis / low — A lower price alone may not induce switching; self-hosting users may prefer control and self-maintenance. [S1](<https://uptimerobot.com/pricing/>) [S2](<https://betterstack.com/pricing>) [S4](<https://github.com/louislam/uptime-kuma>)
+
+This risk is inferred from free and self-hosted alternatives, not demonstrated buyer interviews. Assess switching effort, data-control preferences, and buyer budget.
+
+\[C6\] supported / medium — Conflicting SSL descriptions prevent a definite statement about free-plan eligibility. [S1](<https://uptimerobot.com/pricing/>)
+
+The conflict was visible on the same page; it was retained rather than resolved by assumption. Recheck decision-relevant plan details before procurement or equivalence claims.
+
+\[C7\] unknown / low — Qualified paying-account, conversion, and retention baselines are unavailable, so credible segment TAM/SAM/SOM cannot be calculated.
+
+The targeted collection did not establish the required scale inputs. Keep market-size dollars unknown while still giving a conditional directional recommendation.
+
+\[C8\] supported / medium — Agency permissions, branded pages and reporting already have named suppliers; an agency label alone is not a defensible wedge. [S6](<https://ohdear.app/for/web-agencies>) [S7](<https://ohdear.app/features/client-reporting>) [S8](<https://uptimerobot.com/agency/>) [S14](<https://ohdear.app/pricing>)
+
+Linked public observations support the bounded statement; the commercial implication is an analytical inference. Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay.
+
+\[C9\] supported / medium — A vendor-selected case supports a concrete adoption trigger: discovering an unnoticed failure. It does not establish willingness to switch or pay a new entrant. [S12](<https://betterstack.com/customers/clearmyinbox/>)
+
+Linked public observations support the bounded statement; the commercial implication is an analytical inference. Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay.
+
+\[C10\] supported / medium — Central aggregation and access control appear in public requests, but the sample is concentrated in one open-source ecosystem. [S5](<https://github.com/louislam/uptime-kuma/issues/128>) [S11](<https://github.com/louislam/uptime-kuma/issues/84>)
+
+Linked public observations support the bounded statement; the commercial implication is an analytical inference. Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay.
+
+\[C11\] supported / medium — Monitoring requires reliability operations, alert quality and auth maintenance; the operational commitment exceeds a dashboard MVP. [S13](<https://status.betterstack.com/incident/1097882>) [S5](<https://github.com/louislam/uptime-kuma/issues/128>)
+
+Linked public observations support the bounded statement; the commercial implication is an analytical inference. Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay.
+
+\[C12\] supported / medium — Pricing units vary across sites, responder licenses and audience quotas; generic per-monitor comparison misses the buyer’s actual bill. [S10](<https://www.atlassian.com/software/statuspage/pricing>) [S2](<https://betterstack.com/pricing>) [S14](<https://ohdear.app/pricing>)
+
+Linked public observations support the bounded statement; the commercial implication is an analytical inference. Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay.
+
+\[C13\] supported / medium — Public status pages can expose a vendor to prospects, while agency landing pages show incumbents already pursue that segment. Channel yield is unmeasured. [S12](<https://betterstack.com/customers/clearmyinbox/>) [S8](<https://uptimerobot.com/agency/>) [S6](<https://ohdear.app/for/web-agencies>)
+
+Linked public observations support the bounded statement; the commercial implication is an analytical inference. Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay.
+
+\[C14\] hypothesis / low — A read-only integration for teams already running several monitoring stacks is a possible narrower job, not a demonstrated market gap. [S11](<https://github.com/louislam/uptime-kuma/issues/84>) [S6](<https://ohdear.app/for/web-agencies>) [S3](<https://www.openstatus.dev/pricing>) [S4](<https://github.com/louislam/uptime-kuma>)
+
+Linked public observations support the bounded statement; the commercial implication is an analytical inference. Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay.
+
+\[C15\] hypothesis / low — An upstream feature or bundled provider can erase a thin add-on advantage; permissions alone should not anchor a new company. [S5](<https://github.com/louislam/uptime-kuma/issues/128>) [S6](<https://ohdear.app/for/web-agencies>) [S3](<https://www.openstatus.dev/pricing>)
+
+Linked public observations support the bounded statement; the commercial implication is an analytical inference. Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay.
+
+\[C16\] hypothesis / low — For a two-person team without a distribution advantage, the public evidence favors stopping a generic clone and investigating only a bounded integration opportunity. [S1](<https://uptimerobot.com/pricing/>) [S4](<https://github.com/louislam/uptime-kuma>) [S6](<https://ohdear.app/for/web-agencies>) [S8](<https://uptimerobot.com/agency/>) [S13](<https://status.betterstack.com/incident/1097882>)
+
+Linked public observations support the bounded statement; the commercial implication is an analytical inference. Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay.
+
+\[C17\] supported / medium — Instatus supplies a bundled alternative with free team access; adding a team feature alone does not establish differentiation. [S9](<https://instatus.com/pricing>)
+
+Linked public observations support the bounded statement; the commercial implication is an analytical inference. Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay.
+
+\[C18\] supported / medium — Automation and consolidation are documented reasons for adopting a synthetic-monitoring provider; this does not prove demand for a new reporting add-on. [S15](<https://www.checklyhq.com/pricing/>) [S16](<https://www.checklyhq.com/case-study/truelayer/>) [S17](<https://www.checklyhq.com/case-study/consensys/>)
+
+Supplier-published cases; outcomes not independently verified. Compare the actual workflow and consolidation alternative.
 
 ## Evidence ledger
 
@@ -502,6 +733,30 @@ Public description; usage quality, adoption and realized economic value were not
 
 Public description; usage quality, adoption and realized economic value were not tested.
 
+\[E23\] fact / competition / 2026-11-29 — Checkly supplies API and Playwright monitoring with run-based quotas and monitoring-as-code tooling. [S15](<https://www.checklyhq.com/pricing/>)
+
+Current product and quota structure; billing-toggle totals are not an equivalent-cost quote.
+
+\[E24\] fact / demand / 2026-11-29 — TrueLayer reports selecting Checkly for Terraform automation and tag-based PagerDuty routing; its reported monitoring effort fell 60%. [S16](<https://www.checklyhq.com/case-study/truelayer/>)
+
+Vendor-selected customer story; reported outcomes, no independent invoice or causal audit.
+
+\[E25\] fact / demand / 2026-11-29 — Consensys reports consolidating synthetic monitoring around Checkly alongside self-hosted observability, with a reported 40% bill reduction. [S17](<https://www.checklyhq.com/case-study/consensys/>)
+
+Vendor-selected enterprise case; not representative of small teams.
+
+\[E26\] fact / competition / 2026-11-29 — UptimeRobot documents agent-assisted setup and a commercially usable free tier: 50 monitors at five-minute intervals. [S18](<https://uptimerobot.com/blog/your-ai-agent-can-now-set-up-uptime-monitoring-no-signup-required/>)
+
+Published/updated 2026-07-29; setup flow inspected as documentation, not executed.
+
+\[E27\] fact / demand / 2026-01 to 2026-11 — Oh Dear reports 2,826,015 outages in its January–November 2026 monitored cohort: 98.8% under one hour, 0.8% one to six hours and 0.4% over six hours. [S19](<https://ohdear.app/uptime-statistics>)
+
+Vendor monitored-site cohort, January–November 2026; selected population, unaudited raw data, not a census or spending dataset.
+
+\[E28\] fact / demand / 2026-11-29 — The There There case describes an externally unreachable server while internal health remained normal; the page discloses a shared founder relationship. [S20](<https://ohdear.app/case-studies/there-there>)
+
+Related-party example: the quoted Spatie founder is also an Oh Dear co-founder. Not independent buyer validation.
+
 ## Sources
 
 \[S1\] UptimeRobot pricing · UptimeRobot · official · accessed 2026-11-28 · published unknown [S1](<https://uptimerobot.com/pricing/>)
@@ -560,6 +815,30 @@ One vendor-reported incident; not a comparative reliability statistic.
 
 Per-site plan structure verified; configured numeric quote not retained.
 
+\[S15\] Checkly pricing and billing units · Checkly · official · accessed 2026-11-29 · published unknown [S15](<https://www.checklyhq.com/pricing/>)
+
+Current product and quota structure; billing-toggle totals are not an equivalent-cost quote.
+
+\[S16\] TrueLayer external monitoring case · Checkly · official · accessed 2026-11-29 · published unknown [S16](<https://www.checklyhq.com/case-study/truelayer/>)
+
+Vendor-selected customer story; reported outcomes, no independent invoice or causal audit.
+
+\[S17\] Consensys consolidation case · Checkly · official · accessed 2026-11-29 · published unknown [S17](<https://www.checklyhq.com/case-study/consensys/>)
+
+Vendor-selected enterprise case; not representative of small teams.
+
+\[S18\] Agent-assisted monitoring setup · UptimeRobot · official · accessed 2026-11-29 · published 2026-07-29 [S18](<https://uptimerobot.com/blog/your-ai-agent-can-now-set-up-uptime-monitoring-no-signup-required/>)
+
+Published/updated 2026-07-29; setup flow inspected as documentation, not executed.
+
+\[S19\] State of website uptime, 2026 · Oh Dear · official · accessed 2026-11-29 · published unknown [S19](<https://ohdear.app/uptime-statistics>)
+
+Vendor monitored-site cohort, January–November 2026; selected population, unaudited raw data, not a census or spending dataset.
+
+\[S20\] There There external outage case · Oh Dear · official · accessed 2026-11-29 · published unknown [S20](<https://ohdear.app/case-studies/there-there>)
+
+Related-party example: the quoted Spatie founder is also an Oh Dear co-founder. Not independent buyer validation.
+
 ## Search log
 
 | Query | Channel | Outcome | Note |
@@ -576,5 +855,6 @@ Per-site plan structure verified; configured numeric quote not retained.
 | site.github.com uptime monitoring false positives status issue | public web search + opened source body | read | Followed discovery to official Better Stack incident; no comparative failure rate. |
 | Oh Dear marketing retrospective URL | public web search + opened source body | blocked | HTTP 410; excluded from factual synthesis. |
 | Oh Dear pricing / OpenStatus pricing / Better Stack pricing / Uptime Kuma repository | public web search + opened source body | read | Read current plan units and maintained project docs. |
+| Checkly pricing, TrueLayer and Consensys cases; UptimeRobot agent setup; Oh Dear uptime cohort and There There case | public web search + opened primary source bodies | read | Added buyer mechanisms, adjacent workflow competition, sample limitations and related-party disclosure. No logged-in tests. |
 
 Checks cover structure and arithmetic, not source authenticity or semantic correctness.

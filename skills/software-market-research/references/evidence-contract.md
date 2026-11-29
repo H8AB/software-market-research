@@ -95,3 +95,7 @@ Fields:
 - `claim_ids`: existing claims supporting the context; an empty list is allowed for an entirely assumed illustrative model.
 
 See market-sizing.md for arithmetic and interpretation. Non-positive contribution has no finite break-even; zero support capacity has no feasible price within that capacity. The exporter distinguishes these from zero required customers.
+
+## Full report chapters
+
+An optional root `dossier` array adds evidence-linked chapters and bounded numeric charts. See [report completeness](report-completeness.md) for the schema, interpretation requirements and offline/print acceptance. Existing research without this array remains supported.

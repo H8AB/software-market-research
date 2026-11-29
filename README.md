@@ -8,9 +8,15 @@ A portable Agent Skill for Codex, Claude Code / Claude, and WorkBuddy. It resear
 
 ![Decision economics: required accounts versus support capacity](examples/entry-economics.svg)
 
+## Read the complete example
+
+**[Download English HTML](https://github.com/H8AB/software-market-research/releases/latest/download/report.en.html)** · **[下载中文 HTML](https://github.com/H8AB/software-market-research/releases/latest/download/report.zh-CN.html)** · **[Complete report bundle](https://github.com/H8AB/software-market-research/releases/latest/download/market-research-reports.zip)**
+
+Download the HTML and open it in a browser. It includes all charts, images, analysis and source records offline. The bundle adds both languages, research JSON, original referenced images, Markdown, evidence CSV and SHA-256 checksums. Skill installation ZIPs are separate; they do not contain this research example. Historical versioned reports remain snapshots of earlier releases.
+
 ## Visual analysis, short annotations
 
-The primary report exposes buyer switching paths, competitive structure, unit-economics thresholds, acquisition bottlenecks and thesis/counterevidence pairs alongside decision flowcharts and evidence matrices. Short annotations explain the mechanism; screenshots and complete source ledgers stay expandable.
+The primary report exposes buyer switching paths, competitive structure, unit-economics thresholds, acquisition bottlenecks and thesis/counterevidence pairs alongside decision flowcharts and evidence matrices. Short annotations explain the mechanism; screenshots, assumptions and complete source ledgers are visible by default and retained for printing.
 
 Every report displays its version in the page title and header. The exporter creates both a convenience report.html and an explicitly versioned filename, so an older downloaded copy is easy to distinguish.
 
@@ -63,7 +69,7 @@ python3 skills/software-market-research/scripts/research.py validate examples/up
 python3 skills/software-market-research/scripts/research.py render examples/uptime-scan.json --out runs/monitoring
 ~~~
 
-Open runs/monitoring/report-v0.4.0.en.html. The [public-source example](examples/uptime-scan.json) compares seven monitoring alternatives across solo developers, small SaaS teams and agencies. It recommends against an undifferentiated general monitoring product under the stated two-person-team assumptions. The deeper sample also finds that the obvious agency wedge already has suppliers. A transparent assumed-cost model compares required customers with service capacity; it is not a revenue forecast. This is a targeted demonstration, not a full market census.
+Open runs/monitoring/report-v0.5.0.en.html. The [public-source example](examples/uptime-scan.json) compares eight monitoring alternatives across solo developers, small SaaS teams and agencies. It recommends against an undifferentiated general monitoring product under the stated two-person-team assumptions. The expanded report defines five buyer jobs, compares entry alternatives, explains buyer value and workload units, and audits four vendor-published cases (one related-party). The deeper sample also finds that the obvious agency wedge already has suppliers. A transparent assumed-cost model compares required customers with service capacity; it is not a revenue forecast. This is a targeted demonstration, not a full market census.
 
 For Chinese, render examples/uptime-scan.zh-CN.json into a different directory. The generated filename ends in .zh-CN.html.
 

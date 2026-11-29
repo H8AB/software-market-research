@@ -153,7 +153,8 @@ class ResearchTests(unittest.TestCase):
             self.assertTrue('data:image/jpeg;base64,' in page, 'Screenshots must be embedded offline')
             self.assertIn('&lt;script&gt;', page)
             self.assertIn('<svg role="img"', page)
-            self.assertTrue('<details' in page, 'Full analysis must remain expandable')
+            self.assertIn('id="full-analysis"', page)
+            self.assertNotIn('<details', page, 'The complete report must not depend on disclosures')
             with (Path(directory) / 'evidence.csv').open(encoding='utf-8-sig', newline='') as f:
                 rows = list(csv.reader(f))
             self.assertTrue(rows[1][3].startswith("'="))

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "meta": {
-    "topic": "Website monitoring: the economics of entry",
+    "topic": "Website monitoring: complete market-entry report",
     "stage": "idea",
     "markets": [
       "Global English-speaking developer market (not country-segmented)"
@@ -18,7 +18,7 @@
     "decision_question": "Can a two-person entrant win in generic monitoring, agency monitoring, or a narrow integration workflow?",
     "constraints": [
       "Targeted public-source research; no logged-in product tests or private financial records.",
-      "Seven named products, two community threads from one ecosystem, and one vendor-published customer case; not a market census.",
+      "Eight named products; four vendor-published cases (one related-party), two historical threads and one vendor outage cohort. Not a representative survey.",
       "Assume two founders without an owned distribution channel. Economics use stated planning inputs, not observed operating results."
     ],
     "assumptions": [
@@ -166,6 +166,66 @@
       "accessed_at": "2026-11-29",
       "published_at": null,
       "note": "Per-site plan structure verified; configured numeric quote not retained."
+    },
+    {
+      "id": "S15",
+      "title": "Checkly pricing and billing units",
+      "url": "https://www.checklyhq.com/pricing/",
+      "publisher": "Checkly",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": null,
+      "note": "Current product and quota structure; billing-toggle totals are not an equivalent-cost quote."
+    },
+    {
+      "id": "S16",
+      "title": "TrueLayer external monitoring case",
+      "url": "https://www.checklyhq.com/case-study/truelayer/",
+      "publisher": "Checkly",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": null,
+      "note": "Vendor-selected customer story; reported outcomes, no independent invoice or causal audit."
+    },
+    {
+      "id": "S17",
+      "title": "Consensys consolidation case",
+      "url": "https://www.checklyhq.com/case-study/consensys/",
+      "publisher": "Checkly",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": null,
+      "note": "Vendor-selected enterprise case; not representative of small teams."
+    },
+    {
+      "id": "S18",
+      "title": "Agent-assisted monitoring setup",
+      "url": "https://uptimerobot.com/blog/your-ai-agent-can-now-set-up-uptime-monitoring-no-signup-required/",
+      "publisher": "UptimeRobot",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": "2026-07-29",
+      "note": "Published/updated 2026-07-29; setup flow inspected as documentation, not executed."
+    },
+    {
+      "id": "S19",
+      "title": "State of website uptime, 2026",
+      "url": "https://ohdear.app/uptime-statistics",
+      "publisher": "Oh Dear",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": null,
+      "note": "Vendor monitored-site cohort, January–November 2026; selected population, unaudited raw data, not a census or spending dataset."
+    },
+    {
+      "id": "S20",
+      "title": "There There external outage case",
+      "url": "https://ohdear.app/case-studies/there-there",
+      "publisher": "Oh Dear",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": null,
+      "note": "Related-party example: the quoted Spatie founder is also an Oh Dear co-founder. Not independent buyer validation."
     }
   ],
   "evidence": [
@@ -366,6 +426,60 @@
       "dimension": "competition",
       "period": "2026-11-29",
       "limitations": "Public description; usage quality, adoption and realized economic value were not tested."
+    },
+    {
+      "id": "E23",
+      "source_id": "S15",
+      "observation": "Checkly supplies API and Playwright monitoring with run-based quotas and monitoring-as-code tooling.",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "2026-11-29",
+      "limitations": "Current product and quota structure; billing-toggle totals are not an equivalent-cost quote."
+    },
+    {
+      "id": "E24",
+      "source_id": "S16",
+      "observation": "TrueLayer reports selecting Checkly for Terraform automation and tag-based PagerDuty routing; its reported monitoring effort fell 60%.",
+      "kind": "fact",
+      "dimension": "demand",
+      "period": "2026-11-29",
+      "limitations": "Vendor-selected customer story; reported outcomes, no independent invoice or causal audit."
+    },
+    {
+      "id": "E25",
+      "source_id": "S17",
+      "observation": "Consensys reports consolidating synthetic monitoring around Checkly alongside self-hosted observability, with a reported 40% bill reduction.",
+      "kind": "fact",
+      "dimension": "demand",
+      "period": "2026-11-29",
+      "limitations": "Vendor-selected enterprise case; not representative of small teams."
+    },
+    {
+      "id": "E26",
+      "source_id": "S18",
+      "observation": "UptimeRobot documents agent-assisted setup and a commercially usable free tier: 50 monitors at five-minute intervals.",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "2026-11-29",
+      "limitations": "Published/updated 2026-07-29; setup flow inspected as documentation, not executed."
+    },
+    {
+      "id": "E27",
+      "source_id": "S19",
+      "observation": "Oh Dear reports 2,826,015 outages in its January–November 2026 monitored cohort: 98.8% under one hour, 0.8% one to six hours and 0.4% over six hours.",
+      "kind": "fact",
+      "dimension": "demand",
+      "period": "2026-01 to 2026-11",
+      "limitations": "Vendor monitored-site cohort, January–November 2026; selected population, unaudited raw data, not a census or spending dataset."
+    },
+    {
+      "id": "E28",
+      "source_id": "S20",
+      "observation": "The There There case describes an externally unreachable server while internal health remained normal; the page discloses a shared founder relationship.",
+      "kind": "fact",
+      "dimension": "demand",
+      "period": "2026-11-29",
+      "limitations": "Related-party example: the quoted Spatie founder is also an Oh Dear co-founder. Not independent buyer validation."
     }
   ],
   "claims": [
@@ -575,13 +689,27 @@
       "confidence": "medium",
       "confidence_reason": "Linked public observations support the bounded statement; the commercial implication is an analytical inference.",
       "implication": "Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay."
+    },
+    {
+      "id": "C18",
+      "text": "Automation and consolidation are documented reasons for adopting a synthetic-monitoring provider; this does not prove demand for a new reporting add-on.",
+      "status": "supported",
+      "evidence_ids": [
+        "E23",
+        "E24",
+        "E25"
+      ],
+      "confidence": "medium",
+      "confidence_reason": "Supplier-published cases; outcomes not independently verified.",
+      "implication": "Compare the actual workflow and consolidation alternative."
     }
   ],
   "sections": {
     "demand": [
       "C1",
       "C9",
-      "C10"
+      "C10",
+      "C18"
     ],
     "competition": [
       "C2",
@@ -698,6 +826,18 @@
       "unknowns": [
         "Subscriber migration and full configured cost not tested."
       ]
+    },
+    {
+      "name": "Checkly",
+      "relationship": "adjacent",
+      "positioning": "Code-based API and browser workflows.",
+      "pricing": "Run quotas and plan limits; full configured cost not verified.",
+      "evidence_ids": [
+        "E23"
+      ],
+      "unknowns": [
+        "Comparable total cost and product usability not tested."
+      ]
     }
   ],
   "market_model": null,
@@ -740,12 +880,12 @@
     }
   ],
   "gaps": [
-    "Seven deliberately selected products are not a representative market sample.",
+    "Eight deliberately selected products are not a representative market sample.",
     "No interviews, paid experiments, campaigns, or hands-on product tests were performed.",
     "No qualified-account, conversion, retention, CAC, or delivery-cost baseline; no market-size dollars were fabricated.",
-    "Two discussions come from one ecosystem plus one vendor-selected customer story; independent demand coverage is still limited.",
+    "Two discussions share one ecosystem; four customer cases are vendor-published, including one related-party case. Outage-duration data cover one vendor-monitored cohort, not the internet.",
     "Prices are public-page observations, not guaranteed checkout totals; no original-page archive is included.",
-    "Coverage is still supply-heavy: two historical discussions share an ecosystem; one customer story is vendor-selected. Payment, retention, qualified-account counts and actual CAC remain unknown. The report can reject the scoped clone, but cannot certify a profitable alternative.",
+    "Richer cases explain demand mechanisms, but independent demand coverage remains limited. Payment, retention, qualified-account counts and actual CAC are unknown. The report can reject the scoped clone, but cannot certify a profitable alternative.",
     "Oh Dear marketing retrospective returned HTTP 410 and was not used as evidence. UptimeRobot client-work article could not be re-extracted reliably; the readable agency FAQ supports only the limited partnership distinction.",
     "Base-case prices retained from 2026-11-28 are dated references, not verified checkout offers on 2026-11-29. No search-volume/CPC/market-share dataset was obtained."
   ],
@@ -821,11 +961,17 @@
       "channel": "public web search + opened source body",
       "outcome": "read",
       "note": "Read current plan units and maintained project docs."
+    },
+    {
+      "query": "Checkly pricing, TrueLayer and Consensys cases; UptimeRobot agent setup; Oh Dear uptime cohort and There There case",
+      "channel": "public web search + opened primary source bodies",
+      "outcome": "read",
+      "note": "Added buyer mechanisms, adjacent workflow competition, sample limitations and related-party disclosure. No logged-in tests."
     }
   ],
   "visuals": {
     "headline": "Demand is real. The entry case is weak.",
-    "summary": "Reject the generic clone; agency features are already supplied. Any narrower workflow must clear switching, distribution and support-cost hurdles.",
+    "summary": "Demand exists, but generic monitoring, agency suites and AI setup already have suppliers. Entry depends on incremental buyer value, switching cost and operating capacity.",
     "hero_image": null,
     "journey": [
       {
@@ -1318,6 +1464,15 @@
         "claim_ids": [
           "C12"
         ]
+      },
+      {
+        "name": "Checkly",
+        "wins_on": "Developer workflow and automated setup",
+        "switching_cost": "Code, alert routing and operational ownership",
+        "entrant_response": "A generic automation or AI wrapper is insufficient",
+        "claim_ids": [
+          "C18"
+        ]
       }
     ],
     "channels": [
@@ -1432,7 +1587,7 @@
         ]
       }
     ],
-    "limits": "Coverage is still supply-heavy: two historical discussions share an ecosystem; one customer story is vendor-selected. Payment, retention, qualified-account counts and actual CAC remain unknown. The report can reject the scoped clone, but cannot certify a profitable alternative.",
+    "limits": "Supply documentation is stronger than independent buyer evidence. Four vendor-published cases include one related-party example; two historical discussions share an ecosystem. Actual payment, retention, reachable-account counts and CAC remain unknown.",
     "economics": {
       "currency": "USD",
       "paying_unit": "One paying organization",
@@ -1477,5 +1632,442 @@
         "Contact-to-paid rates of 1%, 3% and 5% are sensitivity assumptions, not measured conversion. Actual reachable accounts and CAC are unknown."
       ]
     }
-  }
+  },
+  "dossier": [
+    {
+      "group": "context",
+      "title": "Market boundaries: five jobs, different buying decisions",
+      "takeaway": "Define the buyer job before counting vendors. A monitor, an incident platform and a client report do not have the same value proposition.",
+      "reasoning": "A founder can compete on a narrow job without rebuilding every layer. The relevant competitor is the buyer’s complete current workflow, including manual handoffs.",
+      "counterpoint": "A larger bundle is not automatically a better product. Buyers may still value simplicity, but the time saved must exceed migration and another subscription.",
+      "implication": "Reject the undifferentiated full-stack build. Evaluate each narrower job against its closest incumbent and substitute.",
+      "columns": [
+        "Job / layer",
+        "Economic reason to buy",
+        "Observed supply / entrant implication"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Availability detection",
+            "Discover an external failure before users report it.",
+            "UptimeRobot, Uptime Kuma: free and self-hosted baselines constrain a generic clone."
+          ],
+          "evidence_ids": [
+            "E26",
+            "E28",
+            "E4"
+          ]
+        },
+        {
+          "cells": [
+            "Functional / transaction monitoring",
+            "A successful HTTP response can still hide a broken business flow.",
+            "Checkly: code and browser workflows already exist. A vertical promise needs specific coverage."
+          ],
+          "evidence_ids": [
+            "E23"
+          ]
+        },
+        {
+          "cells": [
+            "Response coordination",
+            "Route the right incident to the right owner and preserve history.",
+            "Better Stack: replacing alert rules and ownership introduces migration work."
+          ],
+          "evidence_ids": [
+            "E19",
+            "E15"
+          ]
+        },
+        {
+          "cells": [
+            "Customer communication",
+            "Explain service status to subscribers and stakeholders.",
+            "Statuspage and Instatus: communications budgets are not monitor counts."
+          ],
+          "evidence_ids": [
+            "E12",
+            "E13"
+          ]
+        },
+        {
+          "cells": [
+            "Portfolio accountability",
+            "Reduce repeated reporting and make managed service work visible.",
+            "Oh Dear: native client reporting means an agency label alone adds little."
+          ],
+          "evidence_ids": [
+            "E22"
+          ]
+        }
+      ],
+      "chart": null
+    },
+    {
+      "group": "demand",
+      "title": "Demand evidence: what buyers actually changed",
+      "takeaway": "Adoption stories reveal mechanisms. They do not establish how common the problem is or what a new entrant can charge.",
+      "reasoning": "Demand separates into detection, automation and coordination. A paid switch needs a cost or risk improvement at one of these points, not another feature checklist.",
+      "counterpoint": "All four stories are published by suppliers. Multiple customer names are not multiple independent research publishers; selection bias remains material.",
+      "implication": "Demand for the category is supported; payment for the proposed mixed-stack add-on remains unproven. Keep those conclusions separate.",
+      "columns": [
+        "Observed case",
+        "Mechanism / interpretation",
+        "Boundary"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "ClearMyInbox / Better Stack",
+            "A missed outage creates urgency; external detection becomes part of operations.",
+            "Vendor-selected; actual payment and a comparable control group are absent."
+          ],
+          "evidence_ids": [
+            "E15"
+          ]
+        },
+        {
+          "cells": [
+            "TrueLayer / Checkly",
+            "Automating setup and alert ownership matters beyond checking availability.",
+            "Enterprise workflow; the reported 60% effort saving cannot be transferred to a two-person customer."
+          ],
+          "evidence_ids": [
+            "E24"
+          ]
+        },
+        {
+          "cells": [
+            "Consensys / Checkly",
+            "Tool consolidation can win against a multi-vendor workflow.",
+            "Reported 40% bill reduction; also counterevidence to selling yet another aggregation layer."
+          ],
+          "evidence_ids": [
+            "E25"
+          ]
+        },
+        {
+          "cells": [
+            "There There / Oh Dear",
+            "Internal health and external reachability differ.",
+            "Related-party founder relationship: useful technical example, weak independent purchasing evidence."
+          ],
+          "evidence_ids": [
+            "E28"
+          ]
+        }
+      ],
+      "chart": null
+    },
+    {
+      "group": "demand",
+      "title": "Problem frequency is not a revenue forecast",
+      "takeaway": "A real monitored cohort helps characterize failure duration; it does not measure the addressable software market.",
+      "reasoning": "Monitoring detects a symptom; avoided loss additionally requires a relevant check, delivered alert and timely human or automated response. These are separate dependencies.",
+      "counterpoint": "Short incidents can still be expensive for payments, and a long incident can be harmless on a low-traffic site. Duration alone cannot price value.",
+      "implication": "Sell a specific reliable outcome and define responsibility. Avoid unsupported claims about money saved or prevented downtime.",
+      "columns": [
+        "Signal",
+        "Interpretation",
+        "Product consequence"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Most recorded incidents are short",
+            "Alerting on every failed request could create noise; confirmation and suppression matter.",
+            "Judge useful alerts and missed events, not just minimum interval."
+          ],
+          "evidence_ids": [
+            "E27"
+          ]
+        },
+        {
+          "cells": [
+            "Long incidents are uncommon by count",
+            "Count share does not equal customer loss or downtime share.",
+            "Prioritization needs business impact and recovery workflow."
+          ],
+          "evidence_ids": [
+            "E27"
+          ]
+        },
+        {
+          "cells": [
+            "Sampling boundary",
+            "Sites already using a monitoring vendor are selected; exact site denominator and raw records were not collected.",
+            "No internet-wide outage rate, YoY growth, revenue or TAM is inferred."
+          ],
+          "evidence_ids": [
+            "E27"
+          ]
+        }
+      ],
+      "chart": {
+        "title": "Duration distribution in the vendor cohort",
+        "unit": "%",
+        "maximum": 100,
+        "basis": "Oh Dear; 2,826,015 recorded outages, Jan–Nov 2026. Percentage of incidents, not sites or losses. Zero-based bars; small tails retain numeric labels.",
+        "items": [
+          {
+            "label": "Under 1 hour",
+            "value": 98.8,
+            "evidence_ids": [
+              "E27"
+            ]
+          },
+          {
+            "label": "1–6 hours",
+            "value": 0.8,
+            "evidence_ids": [
+              "E27"
+            ]
+          },
+          {
+            "label": "Over 6 hours",
+            "value": 0.4,
+            "evidence_ids": [
+              "E27"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "demand",
+      "title": "Buyer value and comparable workloads",
+      "takeaway": "Compare the cost of completing the job, not isolated sticker prices. Scenarios below are calculations, not vendor quotes or measured savings.",
+      "reasoning": "A viable price must fit between incremental buyer value and the supplier’s cost to serve. The prior USD 29/79 ladder only tests supplier economics; this chapter exposes the buyer-side constraint.",
+      "counterpoint": "Time saved may be redeployed rather than reduce payroll. Do not count the same avoided work both as cash savings and recovered revenue.",
+      "implication": "Before choosing a plan, specify endpoints/flows, locations, interval, duration, seats, retention, subscribers and overages. Leave configured totals unknown until the full basket is verified.",
+      "columns": [
+        "Scenario / assumptions",
+        "Calculation",
+        "Decision meaning"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Agency reporting: 20 clients; 15 min/client/month saved; labor USD 30/h",
+            "20 × 15 ÷ 60 × 30 = USD 150/month gross time value",
+            "At USD 79/month, only USD 71 remains before onboarding, checking output and switching costs. Willingness to pay is unknown."
+          ],
+          "evidence_ids": []
+        },
+        {
+          "cells": [
+            "Functional checks: 10 flows, every 5 min, 30-day month",
+            "10 × 12 × 24 × 30 = 86,400 executions; 3 parallel locations = 259,200",
+            "A run quota, monitor quota and per-site plan are not interchangeable. Duration billing and retries may add usage."
+          ],
+          "evidence_ids": [
+            "E23"
+          ]
+        },
+        {
+          "cells": [
+            "Availability: one endpoint, every 5 min vs every 1 min",
+            "8,640 vs 43,200 scheduled executions per 30 days, before retries",
+            "Five times the executions does not imply five times the buyer value. Incident length and response delay matter."
+          ],
+          "evidence_ids": [
+            "E26"
+          ]
+        }
+      ],
+      "chart": null
+    },
+    {
+      "group": "options",
+      "title": "Entry options: compare the business, not just the feature",
+      "takeaway": "Qualitative judgments under the two-founder / no-owned-channel assumption. No numerical opportunity score is invented.",
+      "reasoning": "The cheapest build is not necessarily the cheapest business. An add-on avoids a probe network but inherits integrations and support. Services change the business model rather than prove SaaS potential.",
+      "counterpoint": "A founder with existing agency customers, a proprietary workflow or proven distribution could rationally choose differently. This report has no evidence of those advantages.",
+      "implication": "Current choice: stop generic development. Preserve the mixed-stack idea only as a narrow, reversible research option.",
+      "columns": [
+        "Option",
+        "Reason it might win",
+        "Closest countercase",
+        "Decision"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Generic low-cost monitor",
+            "Simple onboarding; broad audience",
+            "Free commercial SaaS and open-source alternatives",
+            "Do not fund a parity build"
+          ],
+          "evidence_ids": [
+            "E26",
+            "E4"
+          ]
+        },
+        {
+          "cells": [
+            "Agency-branded suite",
+            "Repeat client reporting and access management",
+            "Oh Dear and UptimeRobot already address the segment",
+            "Reject positioning alone as differentiation"
+          ],
+          "evidence_ids": [
+            "E9",
+            "E10",
+            "E11",
+            "E22"
+          ]
+        },
+        {
+          "cells": [
+            "AI setup assistant",
+            "Reduce configuration effort",
+            "Incumbent agent setup is already documented",
+            "Treat as a feature, not a proven moat"
+          ],
+          "evidence_ids": [
+            "E26"
+          ]
+        },
+        {
+          "cells": [
+            "Read-only mixed-stack reporting",
+            "Preserve installed monitors; reduce consolidation work",
+            "Native reports and tool consolidation may remove the need",
+            "Conditional candidate, not a build recommendation"
+          ],
+          "evidence_ids": [
+            "E22",
+            "E25"
+          ]
+        },
+        {
+          "cells": [
+            "Setup / migration service first",
+            "Potentially monetize a finite task before recurring software",
+            "Service labor limits scale; no customers or payment established",
+            "Only relevant with existing domain access; outside current evidence"
+          ],
+          "evidence_ids": [
+            "E24"
+          ]
+        }
+      ],
+      "chart": null
+    },
+    {
+      "group": "options",
+      "title": "Market potential: from websites to paying organizations",
+      "takeaway": "The denominator is an organization with an unmet job and reachable buying process. Websites, stars and outage events are different units.",
+      "reasoning": "An attractive global market can still be inaccessible. Conversely, a small reachable niche may sustain two founders. Until the qualified denominator exists, thresholds are more defensible than a TAM headline.",
+      "counterpoint": "No market growth rate or revenue share is estimated. Case studies demonstrate mechanisms, not prevalence or willingness to pay for this product.",
+      "implication": "The alternative remains inconclusive on scale. A favorable cost scenario alone cannot upgrade it to “worth building.”",
+      "columns": [
+        "Filter",
+        "What must be established",
+        "Current knowledge / consequence"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Category universe",
+            "Organizations that operate relevant services, in a specified geography",
+            "Unknown; do not multiply all websites by a subscription price"
+          ],
+          "evidence_ids": []
+        },
+        {
+          "cells": [
+            "Serviceable job",
+            "A mixed-stack report not adequately solved by native tooling",
+            "Unproven; exclude single-vendor customers already well served"
+          ],
+          "evidence_ids": [
+            "E22",
+            "E25"
+          ]
+        },
+        {
+          "cells": [
+            "Reachable buyer",
+            "Named route, buyer authority and repeatable acquisition effort",
+            "No qualified account list; required contacts are not available leads"
+          ],
+          "evidence_ids": []
+        },
+        {
+          "cells": [
+            "Economic minimum",
+            "Enough retained accounts within support and acquisition capacity",
+            "Assumed USD 29 plan needs 314 accounts but supports 240; USD 79 needs 89 with 10 min support/account"
+          ],
+          "evidence_ids": []
+        }
+      ],
+      "chart": null
+    },
+    {
+      "group": "delivery",
+      "title": "Operating risks that change product scope",
+      "takeaway": "These are engineering and business judgments tied to observed category behavior, not measured incident probabilities.",
+      "reasoning": "The existing 240-account capacity is a steady-state ceiling. It excludes onboarding and cannot describe a growth month without adjustment. Integration support also makes a constant cost per account optimistic.",
+      "counterpoint": "Better automation or narrower connectors could reduce work; higher touch onboarding could increase it. Neither is measured here.",
+      "implication": "If a narrow prototype is later justified, start with historical, read-only reports. Exclude paging, SLA promises and automatic client delivery until reliability and tenant isolation are established.",
+      "columns": [
+        "Failure mode",
+        "Consequence",
+        "Scope / acceptance boundary"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Stale or missing upstream data",
+            "A green report can falsely imply everything is healthy",
+            "Show source time and unknown state; never convert missing data to uptime"
+          ],
+          "evidence_ids": [
+            "E28"
+          ]
+        },
+        {
+          "cells": [
+            "False alert / correlated failure",
+            "Support load and lost trust; one probe is not proof of customer impact",
+            "Read-only initial slice; preserve upstream event context and ownership"
+          ],
+          "evidence_ids": [
+            "E16",
+            "E27"
+          ]
+        },
+        {
+          "cells": [
+            "Tenant and credential confusion",
+            "Wrong client report or cross-tenant exposure",
+            "Per-tenant credentials, mapping review, isolated exports, revocation test"
+          ],
+          "evidence_ids": []
+        },
+        {
+          "cells": [
+            "Connector/API changes",
+            "Maintenance grows with connector versions, not only customer count",
+            "Cap supported connectors; version fixtures and test rate limits"
+          ],
+          "evidence_ids": [
+            "E23"
+          ]
+        },
+        {
+          "cells": [
+            "Onboarding consumes support capacity",
+            "Growth can exhaust labor before steady-state break-even",
+            "At 2 h onboarding × 10 new accounts, only 20 of 40 h remain: 120 existing accounts at 10 min each"
+          ],
+          "evidence_ids": []
+        }
+      ],
+      "chart": null
+    }
+  ]
 }

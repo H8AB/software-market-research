@@ -102,6 +102,8 @@ def validate(data):
         root_keys += ("visuals",)
     if isinstance(data, dict) and "analysis" in data:
         root_keys += ("analysis",)
+    if isinstance(data, dict) and "dossier" in data:
+        root_keys += ("dossier",)
     if not c.obj(data, "$", root_keys):
         return c
     if data.get("schema_version") != "1.0":
@@ -293,6 +295,8 @@ def validate(data):
 
     from analysis_depth import validate_depth
     validate_depth(data, c)
+    from report_dossier import validate_dossier
+    validate_dossier(data, c)
     if c.errors:
         return c
 
@@ -486,11 +490,13 @@ def render(data, out, source_dir=None):
     r.heading(tr("决策建议", "Decision"))
     r.para(decision["recommendation"] + ": " + decision["rationale"])
     r.para(tr("依据结论：", "Claim references: ") + ", ".join(decision["claim_ids"]))
+    scope_start = len(r.html)
     r.heading(tr("范围与假设", "Scope and assumptions"))
     r.bullets([tr("付费者：", "Buyer: ") + brief["buyer"], tr("任务：", "Job: ") + brief["job"],
                tr("决策问题：", "Question: ") + brief["decision_question"]] + brief["constraints"] + brief["assumptions"])
     if brief["product_url"]:
         r.para(tr("研究产品", "Product"), [("Product", brief["product_url"])])
+    detail_blocks = list(r.html[scope_start:])
     labels = ("市场需求", "竞争情况", "市场潜力", "分发与获客", "风险") if zh else ("Demand", "Competition", "Market potential", "Distribution", "Risks")
     for key, label in zip(DIMENSIONS, labels):
         r.heading(label)
@@ -499,6 +505,7 @@ def render(data, out, source_dir=None):
             r.para(f"[{cid}] {claim['status']} · {claim['confidence']} — {claim['text']}", links(claim["evidence_ids"]))
             r.para(claim["confidence_reason"] + " / " + claim["implication"])
             r.para(tr("证据：", "Evidence: ") + ", ".join(claim["evidence_ids"]))
+    catalog_start = len(r.html)
     if data["competitors"]:
         r.heading(tr("竞品与替代方案", "Competitors and substitutes"))
         for comp in data["competitors"]:
@@ -534,8 +541,12 @@ def render(data, out, source_dir=None):
         for step in plan["milestones"]:
             r.para(f"{step['name']}: {step['deliverable']} / gate: {step['gate']} / {step['effort_days']} person-days (estimate)")
         r.para("Claims: " + ", ".join(plan["claim_ids"]))
+    detail_blocks.extend(r.html[catalog_start:])
     from analysis_depth import append_depth
     append_depth(r, data.get("analysis"), tr, links, claims)
+    from report_dossier import append_dossier
+    append_dossier(r, data.get("dossier"), links)
+    audit_start = len(r.html)
     r.heading(tr("验证实验", "Validation experiments"))
     for i, exp in enumerate(data["experiments"], 1):
         r.heading(f"{i}. {exp['hypothesis']}", 3)
@@ -546,6 +557,10 @@ def render(data, out, source_dir=None):
     r.bullets(decision["counterarguments"] + decision["revisit_triggers"])
     r.heading(tr("未知项与采样限制", "Gaps and sampling limitations"))
     r.bullets(data["gaps"])
+    r.heading(tr("判断台账", "Claim ledger"))
+    for claim in data['claims']:
+        r.para(f"[{claim['id']}] {claim['status']} / {claim['confidence']} — {claim['text']}", links(claim['evidence_ids']))
+        r.para(claim['confidence_reason'] + " " + claim['implication'])
     r.heading(tr("证据台账", "Evidence ledger"))
     for e in data["evidence"]:
         r.para(f"[{e['id']}] {e['kind']} / {e['dimension']} / {e['period']} — {e['observation']}", links([e["id"]]))
@@ -563,11 +578,11 @@ def render(data, out, source_dir=None):
         r.bullets(checks.warnings)
     r.para(tr("检查仅覆盖结构与算术，不能证明来源真实性或结论正确。", "Checks cover structure and arithmetic, not source authenticity or semantic correctness."))
     out.mkdir(parents=True, exist_ok=True)
-    (out / "report.md").write_text("\n".join(r.markdown), encoding="utf-8")
-    # Keep the primary HTML concise; the complete audit trail stays expandable.
-    page = decision_html(data, "\n".join(r.html), checks.warnings, media)
-    (out / "report.html").write_text(page, encoding="utf-8")
-    (out / versioned_html).write_text(page, encoding="utf-8")
+    (out / "report.md").write_bytes("\n".join(r.markdown).encode("utf-8"))
+    # Include the complete audit trail in ordinary visible document flow.
+    page = decision_html(data, "\n".join(detail_blocks + r.html[audit_start:]), checks.warnings, media)
+    (out / "report.html").write_bytes(page.encode("utf-8"))
+    (out / versioned_html).write_bytes(page.encode("utf-8"))
     def cell(value):
         value = str(value)
         return "'" + value if value.lstrip().startswith(("=", "+", "-", "@")) or value.startswith(("\t", "\r", "\n")) else value

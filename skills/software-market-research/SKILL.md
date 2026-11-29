@@ -3,7 +3,7 @@ name: software-market-research
 description: Research software markets for developers deciding what to build, whether to enter a category, or how to reposition an existing product. Analyze public evidence on demand, competition, market potential, distribution, and implementation constraints, then produce a visual HTML build-decision report.
 license: MIT
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
 ---
 
 # Software Market Research
@@ -59,7 +59,7 @@ The primary artifact is a **chart-led HTML analytical report**, not an essay wit
 - Use a decision-reasoning flowchart, opportunity/constraints mind map, and sourced competitor matrix as primary analytical views. Add price/scenario charts only when compatible data exists.
 - Expose buyer switching paths, competitive structure, economic thresholds, distribution bottlenecks and counterevidence in the main views. Explain conditional execution with bounded scope and continuation/stop gates.
 - Give every chart a self-contained title, units where quantitative, source references, and assumptions. Connectors in qualitative diagrams do not imply causality, weights, or probabilities.
-- Use one-line annotations. Put complete prose, source ledgers, conflicts, and counterarguments in an expandable appendix. Screenshots and illustrations are supporting evidence, not substitutes for analytical diagrams.
+- Use short annotations. Put complete prose, source ledgers, conflicts, and counterarguments in an always-visible appendix that survives offline reading and print. Screenshots and illustrations are supporting evidence, not substitutes for analytical diagrams.
 - Never fabricate scores, coordinate rankings, market sizes, or trends to fill a chart. Use a qualitative relationship diagram where numbers are unavailable.
 - Use real public-page screenshots with source/date and an accurate observation label. An AI illustration must never impersonate real product UI.
 - Make SVG charts readable offline and on narrow screens. Version the filename so readers can distinguish old downloaded copies.
@@ -82,3 +82,5 @@ The scripts require Python 3.9+ standard library and perform no research or mode
 Set complete only after research and synthesis are finished. Run validate --strict before sharing; disclose unresolved warnings rather than inventing data to remove them. A proceed recommendation does not authorize building, outreach, purchases, or publishing.
 
 Before delivery, inspect the actual HTML: diagrams and labels must be readable, sources traceable, the recommendation conditional where needed, and the file version obvious. Mechanical checks do not establish source truth or semantic correctness.
+
+For a full decision report, use the optional `dossier` chapters described in [report completeness](references/report-completeness.md). Cover category boundaries, buyer-value mechanisms, evidence quality, realistic alternatives and delivery risks where they change the decision. All substantive content must be visible by default and retained when printed. Verify the downloaded release artifact, not only the working copy.

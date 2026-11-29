@@ -1,3 +1,7 @@
+[下载最新完整中文报告](https://github.com/H8AB/software-market-research/releases/latest/download/report.zh-CN.html) · [中英文报告资料包](https://github.com/H8AB/software-market-research/releases/latest/download/market-research-reports.zip)
+
+HTML 内置所有图表、截图、分析与来源，默认完整展示，支持离线阅读和打印。技能安装 ZIP 与报告资料包分别提供。
+
 # Software Market Research
 
 **帮助软件开发者决定：值不值得做；如果值得，怎么做。**
@@ -16,7 +20,7 @@
 - **能做多大**：有依据的市场基数、低中高情景、触达和交付能力；缺数据时明确保留未知。
 - **怎么开始**：最小功能、定价假设、首批客户渠道、阶段验收与最低成本验证实验。
 
-HTML 默认**图表和分析图解为主、文字为辅**：决策流程图、机会思维图、竞品证据矩阵和价格图；值得做时再给产品路线图。截图与插画放在补充证据中。每幅图只配短注，完整分析放进可展开附录。图片全部内嵌，可离线打开，无需外部字体、脚本或 CDN。
+HTML 默认**图表和分析图解为主、文字为辅**：决策流程图、机会思维图、竞品证据矩阵和价格图；值得做时再给产品路线图。截图与插画放在补充证据中。每幅图只配短注，完整分析和来源附录直接显示，打印时保留。图片全部内嵌，可离线打开，无需外部字体、脚本或 CDN。
 
 ![公开资料示例报告预览](examples/report-preview.png)
 
@@ -43,8 +47,8 @@ WorkBuddy 使用专用 ZIP；Claude 网页/支持技能的客户端使用 standa
 
 ```sh
 python3 tools/package_skill.py
-# dist/software-market-research-0.4.0-standard.zip
-# dist/software-market-research-0.4.0-workbuddy.zip
+# dist/software-market-research-0.5.0-standard.zip
+# dist/software-market-research-0.5.0-workbuddy.zip
 ```
 
 ## 本地报告工具
@@ -67,7 +71,7 @@ python3 skills/software-market-research/scripts/research.py render runs/my-marke
 
 ## 试跑案例
 
-[网站监控市场决策示例](examples/uptime-scan.zh-CN.json) 读取了 14 个公开来源、覆盖 7 个产品。它不是完整市场调查，`demo: true`，结论是**不建议两人团队再做同质化通用监控产品**，并解释免费替代、差异和获客条件。报告保留历史用户需求、价格冲突和缺失的规模数据；更窄方向的实验只是可选后续。
+[网站监控市场决策示例](examples/uptime-scan.zh-CN.json) 读取了 20 个公开来源、覆盖 8 个产品。它不是完整市场调查，`demo: true`，结论是**不建议两人团队再做同质化通用监控产品**，并解释免费替代、差异和获客条件。报告保留历史用户需求、价格冲突和缺失的规模数据；更窄方向的实验只是可选后续。
 
 ```sh
 python3 skills/software-market-research/scripts/research.py validate examples/uptime-scan.json --strict
@@ -109,4 +113,4 @@ docs/                            产品设计、平台适配、版本路线
 MIT License。研究方法和代码可复用；第三方来源内容仍适用其原有权利与使用条款。
 
 
-v0.4.0 补充客户付费触发、迁移成本、竞争回应、渠道阻力、反证及条件路线。示例扩展至 7 个产品与 14 个来源；经济图表为显式假设下的生存门槛，不代表市场规模或收入预测。
+v0.5.0 补充客户付费触发、迁移成本、竞争回应、渠道阻力、反证及条件路线。示例扩展至 8 个产品与 20 个来源；经济图表为显式假设下的生存门槛，不代表市场规模或收入预测。

@@ -24,3 +24,5 @@ jobs:
       - run: python skills/software-market-research/scripts/research.py validate examples/uptime-scan.json --strict
       - run: python skills/software-market-research/scripts/research.py render examples/uptime-scan.json --out runs/ci-report
       - run: python tools/package_skill.py
+      - run: python skills/software-market-research/scripts/research.py validate examples/uptime-scan.zh-CN.json --strict
+      - run: python tools/package_reports.py

@@ -68,7 +68,7 @@ def depth_html(analysis, section, cite, zh=False):
         for rate, contacts in result['required_contacts']:
             body += '<div><small>' + e(f'{rate:.0%}' + t(' 转付费假设', ' assumed contact-to-paid')) + '</small><strong>' + e(f'{contacts:,}' if contacts is not None else '—') + '</strong></div>'
         body += '</div><p>' + e(t('这些是所需触达量，不代表实际可触达客户。', 'These are required contacts, not an estimate of reachable customers.')) + '</p></div></div>'
-        body += '<details><summary>' + e(t('核对全部假设、成本边界与公式', 'Inspect all assumptions and cost boundaries')) + '</summary><ul>'
+        body += '<details open><summary>' + e(t('核对全部假设、成本边界与公式', 'Inspect all assumptions and cost boundaries')) + '</summary><ul>'
         numeric = f'Variable cost: {currency} {econ["variable_cost_per_account"]}/account/month; fee: {econ["payment_fee_rate"]:.1%}; labor: {currency} {econ["hourly_support_cost"]}/hour; onboarding: {econ["onboarding_hours"]} hours/account.'
         body += '<li>' + e(numeric) + '</li>'
         for value in econ['assumptions'] + econ['limitations']:

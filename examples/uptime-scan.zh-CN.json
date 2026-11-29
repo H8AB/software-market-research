@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "meta": {
-    "topic": "网站监控市场：进入机会与生存门槛",
+    "topic": "网站监控市场：完整进入决策报告",
     "stage": "idea",
     "markets": [
       "全球英语开发者市场（未按国家细分）"
@@ -18,7 +18,7 @@
     "decision_question": "两人团队能否切入通用监控、代理商监控或更窄的集成工作流？",
     "constraints": [
       "定向公开资料研究；未登录实测产品，未获取私人经营数据。",
-      "7 个产品、同一生态的 2 个社区讨论、1 个厂商发布的客户案例；不是市场普查。",
+      "8 个产品；4 个供应商发布案例（1 个关联方）、2 个历史讨论及 1 份厂商故障样本，不是代表性调查。",
       "假设两位创始人没有自有渠道；经济测算使用规划输入，不是已观测经营数据。"
     ],
     "assumptions": [
@@ -166,6 +166,66 @@
       "accessed_at": "2026-11-29",
       "published_at": null,
       "note": "已核实按网站数分档；未保留具体配置金额。"
+    },
+    {
+      "id": "S15",
+      "title": "Checkly pricing and billing units",
+      "url": "https://www.checklyhq.com/pricing/",
+      "publisher": "Checkly",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": null,
+      "note": "Current product and quota structure; billing-toggle totals are not an equivalent-cost quote."
+    },
+    {
+      "id": "S16",
+      "title": "TrueLayer external monitoring case",
+      "url": "https://www.checklyhq.com/case-study/truelayer/",
+      "publisher": "Checkly",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": null,
+      "note": "Vendor-selected customer story; reported outcomes, no independent invoice or causal audit."
+    },
+    {
+      "id": "S17",
+      "title": "Consensys consolidation case",
+      "url": "https://www.checklyhq.com/case-study/consensys/",
+      "publisher": "Checkly",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": null,
+      "note": "Vendor-selected enterprise case; not representative of small teams."
+    },
+    {
+      "id": "S18",
+      "title": "Agent-assisted monitoring setup",
+      "url": "https://uptimerobot.com/blog/your-ai-agent-can-now-set-up-uptime-monitoring-no-signup-required/",
+      "publisher": "UptimeRobot",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": "2026-07-29",
+      "note": "Published/updated 2026-07-29; setup flow inspected as documentation, not executed."
+    },
+    {
+      "id": "S19",
+      "title": "State of website uptime, 2026",
+      "url": "https://ohdear.app/uptime-statistics",
+      "publisher": "Oh Dear",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": null,
+      "note": "Vendor monitored-site cohort, January–November 2026; selected population, unaudited raw data, not a census or spending dataset."
+    },
+    {
+      "id": "S20",
+      "title": "There There external outage case",
+      "url": "https://ohdear.app/case-studies/there-there",
+      "publisher": "Oh Dear",
+      "source_type": "official",
+      "accessed_at": "2026-11-29",
+      "published_at": null,
+      "note": "Related-party example: the quoted Spatie founder is also an Oh Dear co-founder. Not independent buyer validation."
     }
   ],
   "evidence": [
@@ -366,6 +426,60 @@
       "dimension": "competition",
       "period": "2026-11-29",
       "limitations": "公开描述；未验证体验质量、采用规模或实际经济价值。"
+    },
+    {
+      "id": "E23",
+      "source_id": "S15",
+      "observation": "Checkly 提供 API、Playwright 监控，按运行量计量，并提供监控即代码工具。",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "2026-11-29",
+      "limitations": "Current product and quota structure; billing-toggle totals are not an equivalent-cost quote."
+    },
+    {
+      "id": "E24",
+      "source_id": "S16",
+      "observation": "TrueLayer 案例称，选择 Checkly 的原因包括 Terraform 自动化与按标签路由 PagerDuty；监控投入时间据称减少 60%。",
+      "kind": "fact",
+      "dimension": "demand",
+      "period": "2026-11-29",
+      "limitations": "Vendor-selected customer story; reported outcomes, no independent invoice or causal audit."
+    },
+    {
+      "id": "E25",
+      "source_id": "S17",
+      "observation": "Consensys 案例称，将合成监控整合到 Checkly，并保留自托管可观测系统；相关监控账单据称下降 40%。",
+      "kind": "fact",
+      "dimension": "demand",
+      "period": "2026-11-29",
+      "limitations": "Vendor-selected enterprise case; not representative of small teams."
+    },
+    {
+      "id": "E26",
+      "source_id": "S18",
+      "observation": "UptimeRobot 文档已提供智能体辅助设置，并说明免费方案可商用：50 个监控、5 分钟间隔。",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "2026-11-29",
+      "limitations": "Published/updated 2026-07-29; setup flow inspected as documentation, not executed."
+    },
+    {
+      "id": "E27",
+      "source_id": "S19",
+      "observation": "Oh Dear 公布的 2026 年 1—11 月受监控样本包含 2,826,015 次故障：98.8% 在 1 小时内结束，0.8% 持续 1—6 小时，0.4% 超过 6 小时。",
+      "kind": "fact",
+      "dimension": "demand",
+      "period": "2026-01 to 2026-11",
+      "limitations": "Vendor monitored-site cohort, January–November 2026; selected population, unaudited raw data, not a census or spending dataset."
+    },
+    {
+      "id": "E28",
+      "source_id": "S20",
+      "observation": "There There 案例描述：内部健康检查正常，但服务器从外部不可达；页面披露了双方共同创始人的关联。",
+      "kind": "fact",
+      "dimension": "demand",
+      "period": "2026-11-29",
+      "limitations": "Related-party example: the quoted Spatie founder is also an Oh Dear co-founder. Not independent buyer validation."
     }
   ],
   "claims": [
@@ -575,13 +689,27 @@
       "confidence": "medium",
       "confidence_reason": "公开观察支持有限范围陈述；商业含义属于分析推断。",
       "implication": "据此选择范围与门槛，不推算市场份额或已证实的付费意愿。"
+    },
+    {
+      "id": "C18",
+      "text": "自动化与整合是公开案例中的采用理由，但不证明新的汇报附加层具有需求。",
+      "status": "supported",
+      "evidence_ids": [
+        "E23",
+        "E24",
+        "E25"
+      ],
+      "confidence": "medium",
+      "confidence_reason": "供应商发布的案例，结果未经独立核实。",
+      "implication": "对比真实流程及工具整合替代方案。"
     }
   ],
   "sections": {
     "demand": [
       "C1",
       "C9",
-      "C10"
+      "C10",
+      "C18"
     ],
     "competition": [
       "C2",
@@ -698,6 +826,18 @@
       "unknowns": [
         "未测试订阅者迁移和完整配置费用。"
       ]
+    },
+    {
+      "name": "Checkly",
+      "relationship": "adjacent",
+      "positioning": "代码化 API 与浏览器工作流。",
+      "pricing": "按运行量及套餐配额，完整配置成本未核实。",
+      "evidence_ids": [
+        "E23"
+      ],
+      "unknowns": [
+        "未测试可比总成本与实际使用体验。"
+      ]
     }
   ],
   "market_model": null,
@@ -740,12 +880,12 @@
     }
   ],
   "gaps": [
-    "7 个定向选择的产品并非代表性市场抽样。",
+    "8 个定向选择的产品并非代表性市场抽样。",
     "没有执行用户访谈、付费试验、渠道投放或产品试用。",
     "目标付费账户规模、转化、留存、CAC 与真实交付成本未知；未估市场总额，仅做显式假设的运营门槛测算。",
-    "两个社区讨论来自同一开源生态，另有一个厂商客户案例，仍缺独立的广泛需求样本。",
+    "两个讨论来自同一生态；四个客户案例由厂商发布，其中一个涉及关联方。故障时长数据来自一家厂商的监控客户群，不能代表互联网整体。",
     "价格仅为访问时网页快照，不保证结账总价；未保留网页原文镜像。",
-    "证据仍偏供给侧：两个历史讨论来自同一生态，客户案例由厂商选取。付费、留存、合格客户数量与真实 CAC 仍未知。报告能否定当前复制方案，不能保证另一方向盈利。",
+    "需求机制的案例更丰富，但独立需求覆盖仍有限。付费、留存、合格客户数量与真实 CAC 未知。报告能否定当前复制方案，不能保证另一方向盈利。",
     "Oh Dear 营销复盘返回 HTTP 410，未作为证据。UptimeRobot 客户服务文章未能可靠再次提取，仅使用可读代理商 FAQ 的有限合作模式说明。",
     "保留的 2026-11-28 价格为带日期参照，并非 2026-11-29 结算报价；未取得搜索量、CPC 或市场份额数据集。"
   ],
@@ -821,11 +961,17 @@
       "channel": "public web search + opened source body",
       "outcome": "read",
       "note": "读取当前定价单位和项目文档。"
+    },
+    {
+      "query": "Checkly pricing, TrueLayer and Consensys cases; UptimeRobot agent setup; Oh Dear uptime cohort and There There case",
+      "channel": "public web search + opened primary source bodies",
+      "outcome": "read",
+      "note": "Added buyer mechanisms, adjacent workflow competition, sample limitations and related-party disclosure. No logged-in tests."
     }
   ],
   "visuals": {
     "headline": "需求存在，当前进入方案不成立",
-    "summary": "不立项通用复制品；代理商功能也已有供给。更窄的流程机会，仍需跨过迁移、获客和支持成本三道门槛。",
+    "summary": "需求存在，但通用监控、代理商套件和 AI 配置都有现有供给。先比较买方增量价值、迁移成本与经营容量，再决定是否进入。",
     "hero_image": null,
     "journey": [
       {
@@ -1318,6 +1464,15 @@
         "claim_ids": [
           "C12"
         ]
+      },
+      {
+        "name": "Checkly",
+        "wins_on": "开发流程与自动化配置",
+        "switching_cost": "代码、告警路由与运营责任",
+        "entrant_response": "通用自动化或 AI 包装不足以差异化",
+        "claim_ids": [
+          "C18"
+        ]
       }
     ],
     "channels": [
@@ -1432,7 +1587,7 @@
         ]
       }
     ],
-    "limits": "证据仍偏供给侧：两个历史讨论来自同一生态，客户案例由厂商选取。付费、留存、合格客户数量与真实 CAC 仍未知。报告能否定当前复制方案，不能保证另一方向盈利。",
+    "limits": "供给文档比独立买方证据更充分。4 个供应商案例中包含 1 个关联方案例，2 个历史讨论来自同一生态。真实付费、留存、可触达组织数与 CAC 仍未知。",
     "economics": {
       "currency": "USD",
       "paying_unit": "一个付费组织",
@@ -1477,5 +1632,442 @@
         "1%、3%、5% 触达到付费率仅用于敏感性测算，不是已测转化；真实可触达客户与 CAC 未知。"
       ]
     }
-  }
+  },
+  "dossier": [
+    {
+      "group": "context",
+      "title": "市场边界：五种任务，五种购买逻辑",
+      "takeaway": "先定义客户任务，再统计竞品。监控探针、事件平台与客户报告的价值不同。",
+      "reasoning": "创业团队可以只服务一个任务；真正的竞争对象是客户当前的完整流程，包括人工衔接。",
+      "counterpoint": "功能多不必然更好。简洁仍可能有价值，但节约的时间必须超过迁移与新增订阅的负担。",
+      "implication": "不投入无差别的全栈复制品；更窄的任务应分别对比最接近的竞品与替代办法。",
+      "columns": [
+        "任务 / 层次",
+        "付费价值",
+        "现有供给 / 进入含义"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "可用性检测",
+            "在用户投诉前发现外部故障。",
+            "UptimeRobot、Uptime Kuma：免费与自托管构成通用产品的竞争基线。"
+          ],
+          "evidence_ids": [
+            "E26",
+            "E28",
+            "E4"
+          ]
+        },
+        {
+          "cells": [
+            "功能 / 交易流程检测",
+            "HTTP 成功并不等于核心业务流程可用。",
+            "Checkly 已提供代码与浏览器流程；垂直方案必须明确额外覆盖的任务。"
+          ],
+          "evidence_ids": [
+            "E23"
+          ]
+        },
+        {
+          "cells": [
+            "响应协同",
+            "将故障交给正确负责人，并保留处理记录。",
+            "Better Stack：替换告警规则与责任分工会增加迁移成本。"
+          ],
+          "evidence_ids": [
+            "E19",
+            "E15"
+          ]
+        },
+        {
+          "cells": [
+            "客户沟通",
+            "向订阅者与客户解释服务状态。",
+            "Statuspage、Instatus：沟通预算不能直接换算成探针数量。"
+          ],
+          "evidence_ids": [
+            "E12",
+            "E13"
+          ]
+        },
+        {
+          "cells": [
+            "多客户交付汇报",
+            "减少重复汇报，让托管服务的工作可见。",
+            "Oh Dear 已有客户报告，“面向代理商”本身不足以形成优势。"
+          ],
+          "evidence_ids": [
+            "E22"
+          ]
+        }
+      ],
+      "chart": null
+    },
+    {
+      "group": "demand",
+      "title": "需求证据：客户究竟改变了什么",
+      "takeaway": "采用案例可以解释购买机制，不能证明问题普遍程度或新产品的可收价格。",
+      "reasoning": "需求分为故障发现、自动化与协同。付费切换必须改善其中一处成本或风险。",
+      "counterpoint": "四个案例均由供应商发布。客户名字增加不等于独立研究来源增加，选择偏差仍明显。",
+      "implication": "类别需求有材料支持；拟议混合工具附加层的付费需求仍未被证明，两者应分别下结论。",
+      "columns": [
+        "公开案例",
+        "机制 / 推断",
+        "边界"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "ClearMyInbox / Better Stack",
+            "未察觉的故障产生紧迫性，外部检测进入日常运营。",
+            "供应商选取的案例，缺少真实付费记录与对照组。"
+          ],
+          "evidence_ids": [
+            "E15"
+          ]
+        },
+        {
+          "cells": [
+            "TrueLayer / Checkly",
+            "自动配置与告警归属的价值超出“检测在线”。",
+            "企业级流程；不能把案例中 60% 的工时节省套用给两人客户。"
+          ],
+          "evidence_ids": [
+            "E24"
+          ]
+        },
+        {
+          "cells": [
+            "Consensys / Checkly",
+            "整合工具可能胜过多供应商拼接流程。",
+            "账单降幅据称为 40%；同时反驳“再增加一个聚合层就有价值”。"
+          ],
+          "evidence_ids": [
+            "E25"
+          ]
+        },
+        {
+          "cells": [
+            "There There / Oh Dear",
+            "内部健康与外部可达性不同。",
+            "存在创始人关联：可解释技术问题，不能作为独立购买验证。"
+          ],
+          "evidence_ids": [
+            "E28"
+          ]
+        }
+      ],
+      "chart": null
+    },
+    {
+      "group": "demand",
+      "title": "问题频率不等于收入预测",
+      "takeaway": "真实受监控样本有助于理解故障持续时间，不能用来推算软件可服务市场。",
+      "reasoning": "监控发现症状；避免损失还取决于检测是否相关、告警是否送达、是否及时响应。",
+      "counterpoint": "支付场景的短故障也可能昂贵，低流量站点的长故障也可能影响有限，时长不能单独决定价值。",
+      "implication": "围绕明确且可靠的结果定义产品与责任，避免无依据地宣称节约金额或避免停机。",
+      "columns": [
+        "信号",
+        "解读",
+        "产品含义"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "样本故障大多较短",
+            "每次失败都告警可能制造噪音，确认与抑制机制很重要。",
+            "评估有效告警与漏报，而非只比检测间隔。"
+          ],
+          "evidence_ids": [
+            "E27"
+          ]
+        },
+        {
+          "cells": [
+            "长故障在数量上较少",
+            "次数占比不等于客户损失或停机时长占比。",
+            "优先级需要结合业务影响与恢复流程。"
+          ],
+          "evidence_ids": [
+            "E27"
+          ]
+        },
+        {
+          "cells": [
+            "采样边界",
+            "样本是已经使用该厂商的站点；未取得精确站点分母与原始记录。",
+            "不外推全网故障率、同比增长、收入或 TAM。"
+          ],
+          "evidence_ids": [
+            "E27"
+          ]
+        }
+      ],
+      "chart": {
+        "title": "供应商受监控样本的故障时长分布",
+        "unit": "%",
+        "maximum": 100,
+        "basis": "Oh Dear；2026 年 1—11 月，2,826,015 次记录故障。分母是故障次数，不是站点或损失；条形从零起，尾部保留数值。",
+        "items": [
+          {
+            "label": "1 小时内",
+            "value": 98.8,
+            "evidence_ids": [
+              "E27"
+            ]
+          },
+          {
+            "label": "1—6 小时",
+            "value": 0.8,
+            "evidence_ids": [
+              "E27"
+            ]
+          },
+          {
+            "label": "超过 6 小时",
+            "value": 0.4,
+            "evidence_ids": [
+              "E27"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "group": "demand",
+      "title": "买方价值与可比工作负载",
+      "takeaway": "比较完成任务的成本，不能只对比套餐标价。下列为演算场景，并非供应商报价或实测收益。",
+      "reasoning": "可行价格必须同时满足增量买方价值与供方服务成本。USD 29/79 梯度只检验供方经济性，此处补足买方约束。",
+      "counterpoint": "节省的时间可能用于其他任务，而非减少工资支出；不能将同一项工时同时计算为现金节省与新增收入。",
+      "implication": "选择套餐前明确端点/流程、地区、间隔、时长、席位、留存、订阅者和超额费用；完整配置未经核实，不填写确定总价。",
+      "columns": [
+        "场景 / 假设",
+        "计算",
+        "决策含义"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "代理商汇报：20 个客户，每客户每月节省 15 分钟；人工 USD 30/小时",
+            "20 × 15 ÷ 60 × 30 = USD 150/月的毛工时价值",
+            "月费 USD 79 后，仅余 USD 71，尚未扣除上手、审核和切换成本；不代表愿付价。"
+          ],
+          "evidence_ids": []
+        },
+        {
+          "cells": [
+            "功能检测：10 条流程，每 5 分钟一次，按 30 天计",
+            "10 × 12 × 24 × 30 = 86,400 次；3 地并行则为 259,200 次",
+            "运行次数、监控数量、站点套餐不能互换；执行时长与重试可能增加用量。"
+          ],
+          "evidence_ids": [
+            "E23"
+          ]
+        },
+        {
+          "cells": [
+            "可用性：一个端点，每 5 分钟与每 1 分钟",
+            "30 天分别为 8,640 与 43,200 次计划执行，未计重试",
+            "执行量五倍不代表价值五倍，还取决于故障时长与响应延迟。"
+          ],
+          "evidence_ids": [
+            "E26"
+          ]
+        }
+      ],
+      "chart": null
+    },
+    {
+      "group": "options",
+      "title": "进入方案：比较生意，而非只比较功能",
+      "takeaway": "以下为“两名创始人、无自有渠道”假设下的定性判断，不编造机会评分。",
+      "reasoning": "开发最便宜不等于经营最便宜。附加层省去探针网络，但承担接口与支持；服务业务则改变了商业模式。",
+      "counterpoint": "已有代理商客户、专属流程或经过验证的渠道，可能改变选择；本报告尚无这些优势的证据。",
+      "implication": "当前选择：停止通用产品开发；混合工具方案仅保留为范围小、可撤回的研究选项。",
+      "columns": [
+        "方案",
+        "可能赢的理由",
+        "最强反证",
+        "判断"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "通用低价监控",
+            "上手简单，受众宽",
+            "已有可商用免费 SaaS 与开源替代",
+            "不投入功能平齐的复制品"
+          ],
+          "evidence_ids": [
+            "E26",
+            "E4"
+          ]
+        },
+        {
+          "cells": [
+            "代理商品牌套件",
+            "重复的客户汇报与权限管理",
+            "Oh Dear 与 UptimeRobot 已覆盖该人群",
+            "不能以人群定位本身作为差异"
+          ],
+          "evidence_ids": [
+            "E9",
+            "E10",
+            "E11",
+            "E22"
+          ]
+        },
+        {
+          "cells": [
+            "AI 配置助手",
+            "减少配置工时",
+            "现有厂商已提供智能体配置流程",
+            "视为功能，不是已证明的壁垒"
+          ],
+          "evidence_ids": [
+            "E26"
+          ]
+        },
+        {
+          "cells": [
+            "只读混合工具汇报",
+            "保留既有监控，减少汇总工作",
+            "原生报告与工具整合可能消除需求",
+            "条件候选，不是开发建议"
+          ],
+          "evidence_ids": [
+            "E22",
+            "E25"
+          ]
+        },
+        {
+          "cells": [
+            "先提供配置 / 迁移服务",
+            "先为有限任务收费，再考虑持续软件",
+            "人工服务不易扩张，目前没有已验证客户或付费",
+            "有行业触达资源时才有意义，当前证据不足"
+          ],
+          "evidence_ids": [
+            "E24"
+          ]
+        }
+      ],
+      "chart": null
+    },
+    {
+      "group": "options",
+      "title": "市场潜力：从网站数量到付费组织",
+      "takeaway": "分母应是存在未满足任务且能够触达购买流程的组织；网站、星标和故障次数不是同一单位。",
+      "reasoning": "全球市场大也可能无法进入；小而可触达的细分可能养活两名创始人。合格分母缺失时，经营门槛比 TAM 大数字更可信。",
+      "counterpoint": "不估计市场增长率或收入份额。案例解释机制，不能量化普遍程度或此产品的愿付价。",
+      "implication": "替代方案的规模判断仍不充分，成本情景有利不能单独升级为“值得开发”。",
+      "columns": [
+        "筛选层",
+        "必须确认什么",
+        "当前认识 / 影响"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "类别总体",
+            "特定地区运营相关服务的组织数",
+            "未知；不能将全网网站数乘以月费"
+          ],
+          "evidence_ids": []
+        },
+        {
+          "cells": [
+            "可服务任务",
+            "原生工具未妥善解决的混合工具汇报任务",
+            "未证明；排除单一工具已能满足的客户"
+          ],
+          "evidence_ids": [
+            "E22",
+            "E25"
+          ]
+        },
+        {
+          "cells": [
+            "可触达买方",
+            "明确渠道、采购权限和可重复获客工时",
+            "无合格客户名单；所需触达量不等于现成线索"
+          ],
+          "evidence_ids": []
+        },
+        {
+          "cells": [
+            "经营最低规模",
+            "足够留存客户，且不超过支持与获客容量",
+            "假设 USD 29 方案需 314 客户但只能支持 240；USD 79、每客户支持 10 分钟时需 89 客户"
+          ],
+          "evidence_ids": []
+        }
+      ],
+      "chart": null
+    },
+    {
+      "group": "delivery",
+      "title": "会改变产品范围的运营风险",
+      "takeaway": "以下为结合类别特征的工程与商业判断，不代表已测得的事故概率。",
+      "reasoning": "原先的 240 客户容量是稳态上限，未计上手，不能直接用于增长月份；接口支持也使固定单客户成本偏乐观。",
+      "counterpoint": "更好自动化或更窄接口范围可减少工时，更复杂上手可增加工时，目前都未实测。",
+      "implication": "若后续证据支持原型，先做历史、只读报告；可靠性与租户隔离明确前，不承诺告警、SLA 或自动发给客户。",
+      "columns": [
+        "失效方式",
+        "后果",
+        "范围 / 验收边界"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "上游数据过期或缺失",
+            "绿色报告可能错误暗示一切正常",
+            "显示来源时间与未知状态，缺失数据不能转换为正常"
+          ],
+          "evidence_ids": [
+            "E28"
+          ]
+        },
+        {
+          "cells": [
+            "误报 / 相关性故障",
+            "增加支持成本并损害信任；一个探针失败不等于客户受损",
+            "初期只读，保留上游事件上下文与责任归属"
+          ],
+          "evidence_ids": [
+            "E16",
+            "E27"
+          ]
+        },
+        {
+          "cells": [
+            "租户与凭证混淆",
+            "报告发错客户或跨租户泄露",
+            "每租户独立凭证、映射审核、导出隔离、撤销测试"
+          ],
+          "evidence_ids": []
+        },
+        {
+          "cells": [
+            "连接器 / API 变更",
+            "维护量随接口版本增加，不仅随客户数增加",
+            "限制连接器数量，保存版本样本并检查限流"
+          ],
+          "evidence_ids": [
+            "E23"
+          ]
+        },
+        {
+          "cells": [
+            "上手占用支持容量",
+            "可能尚未达到稳态盈亏点就耗尽工时",
+            "若 10 个新客户各需 2 小时上手，40 小时只余 20 小时：每客户 10 分钟仅支持 120 个存量客户"
+          ],
+          "evidence_ids": []
+        }
+      ],
+      "chart": null
+    }
+  ]
 }
