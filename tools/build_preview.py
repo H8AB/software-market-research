@@ -23,8 +23,8 @@ def build():
         svg+=f'<rect x="30" y="{y}" width="1140" height="{height}" rx="14" fill="white" stroke="#d9e3ef"/>'
         chart=chart.replace('<svg ', f'<svg width="930" height="{chart_height}" ', 1)
         svg+=f'<g transform="translate(72 {y+12}) scale(1.13)">'+chart+'</g>'
-    svg+=text(44,1572,'Read the full report: Releases → Assets → report.en.html or report.zh-CN.html',width=140,size=15,weight='600')
-    svg+=text(44,1602,'github.com/H8AB/software-market-research · Public-source example · Publisher evidence and model assumptions are disclosed',width=150,size=12,color='#6c7e97')
+    svg+=text(44,1572,'Open the full example in examples/uptime-report/ · report.en.html or report.zh-CN.html',width=140,size=15,weight='600')
+    svg+=text(44,1602,'Research as of ' + data['meta']['as_of'] + ' · See the report for the sample, sources and assumptions',width=150,size=12,color='#6c7e97')
     svg+='</g></svg>'
     target=ROOT/'examples/report-preview.svg'
     target.write_bytes(svg.encode('utf-8'))

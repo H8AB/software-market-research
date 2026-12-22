@@ -102,6 +102,14 @@ class DecisionDepthTests(unittest.TestCase):
         self.assertEqual(research.validate(cn).warnings, [])
         for collection in ('sources', 'evidence', 'claims'):
             self.assertEqual([x['id'] for x in cn[collection]], [x['id'] for x in self.data[collection]])
+        self.assertEqual(cn['meta']['as_of'], self.data['meta']['as_of'])
+        self.assertEqual(cn['sections'], self.data['sections'])
+        for collection, keys in [('sources', ('url', 'accessed_at', 'published_at', 'publisher', 'source_type')),
+                                 ('evidence', ('source_id', 'dimension', 'kind')),
+                                 ('claims', ('evidence_ids', 'confidence', 'status'))]:
+            for left, right in zip(cn[collection], self.data[collection]):
+                for key in keys:
+                    self.assertEqual(left[key], right[key], (collection, left['id'], key))
         self.assertEqual(unit_economics(cn['analysis']['economics']), unit_economics(self.econ))
 
 

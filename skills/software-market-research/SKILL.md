@@ -14,6 +14,12 @@ Use the host's existing search, browsing, files, and authorized connectors. Do n
 
 The repository is English-first. Match the report language to the user's request; do not translate identifiers or enum values.
 
+## First use
+
+Start from one sentence about an idea or an existing product URL. Infer a reasonable initial audience and state assumptions. If a missing detail would reverse the decision, ask one focused question. Handle research, JSON, validation and export yourself. Do not ask the user to run the scripts or supply a source list.
+
+Lead with the decision and one link to the finished HTML. State the next action and the strongest limitation in a sentence. Put the date, scope, decisive assumptions and uncertainties beside the conclusion or chart. Keep detailed source records in the appendix. For a stop decision, the first action should test a reversal condition without starting development.
+
 ## Scope the decision
 
 Extract the category or product URL, idea/existing stage, geography, user and buyer, decision question, team resources, budget, and time horizon. Ask only about missing information that materially changes the direction. Otherwise state assumptions and proceed. For a broad category, choose an explicit initial segment.
@@ -71,18 +77,17 @@ Populate visuals with concise labels, evidence-linked highlights, and an optiona
 
 ## Export
 
-Use the [JSON template](assets/research-template.json). Run:
+Complete the [research data](assets/research-template.json) in a writable run folder. Validate and export in one command.
 
 ~~~sh
-python3 <skill-dir>/scripts/research.py validate <run-dir>/research.json
-python3 <skill-dir>/scripts/research.py render <run-dir>/research.json --out <run-dir>/report
+python3 <skill-dir>/scripts/research.py render <run-dir>/research.json --strict
 ~~~
 
-Create a draft with research.py init <new-dir> --topic "Category" --stage idea --market "Region" --language en. Draft gaps are expected.
+Return the file indicated by `report`. The exporter selects a new output folder beside the JSON. Use `--out` for a specific destination. To start a draft, use `research.py init <new-dir> --topic "Category"`. Set scope, stage and language in the research data. Draft gaps are expected.
 
 The scripts require Python 3.9+ standard library and perform no research or model calls. They create a versioned HTML, report.html, Markdown, and evidence CSV. If execution is unavailable, follow the same research contract in text and state which checks were not run.
 
-Set complete only after research and synthesis are finished. Run validate --strict before sharing; disclose unresolved warnings rather than inventing data to remove them. A proceed recommendation does not authorize building, outreach, purchases, or publishing.
+Set complete only after research and synthesis are finished. Strict rendering performs validation before writing. Disclose unresolved warnings without inventing data. A proceed recommendation does not authorize building, outreach, purchases, or publishing.
 
 Before delivery, inspect the actual HTML: diagrams and labels must be readable, sources traceable, the recommendation conditional where needed, and the file version obvious. Mechanical checks do not establish source truth or semantic correctness.
 

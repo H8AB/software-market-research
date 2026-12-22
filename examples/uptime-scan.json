@@ -6,7 +6,7 @@
     "markets": [
       "Global English-speaking developer market (not country-segmented)"
     ],
-    "as_of": "2026-11-29",
+    "as_of": "2026-12-20",
     "language": "en",
     "status": "complete",
     "coverage": "live",
@@ -18,7 +18,7 @@
     "decision_question": "Can a two-person entrant win in generic monitoring, agency monitoring, or a narrow integration workflow?",
     "constraints": [
       "Targeted public-source research; no logged-in product tests or private financial records.",
-      "Eight named products; four vendor-published cases (one related-party), two historical threads and one vendor outage cohort. Not a representative survey.",
+      "Ten selected products, four vendor stories including one related party, three discussion threads, one review, one service offer and one vendor cohort. No representative survey.",
       "Assume two founders without an owned distribution channel. Economics use stated planning inputs, not observed operating results."
     ],
     "assumptions": [
@@ -33,7 +33,7 @@
       "url": "https://uptimerobot.com/pricing/",
       "publisher": "UptimeRobot",
       "source_type": "official",
-      "accessed_at": "2026-11-28",
+      "accessed_at": "2026-12-20",
       "published_at": null,
       "note": "Dynamic plan configuration and billing toggles may change display. Conflicting SSL descriptions remain unresolved; checkout was not verified."
     },
@@ -43,7 +43,7 @@
       "url": "https://betterstack.com/pricing",
       "publisher": "Better Stack",
       "source_type": "official",
-      "accessed_at": "2026-11-29",
+      "accessed_at": "2026-12-20",
       "published_at": null,
       "note": "Official product description, not an independent usability or reliability test."
     },
@@ -53,7 +53,7 @@
       "url": "https://www.openstatus.dev/pricing",
       "publisher": "OpenStatus",
       "source_type": "official",
-      "accessed_at": "2026-11-29",
+      "accessed_at": "2026-12-20",
       "published_at": null,
       "note": "Official product description, not an independent usability or reliability test."
     },
@@ -63,7 +63,7 @@
       "url": "https://github.com/louislam/uptime-kuma",
       "publisher": "Uptime Kuma project",
       "source_type": "official",
-      "accessed_at": "2026-11-29",
+      "accessed_at": "2026-12-20",
       "published_at": null,
       "note": "Project documentation and installation approaches were inspected; no deployment was tested and stars are not treated as customers."
     },
@@ -73,9 +73,9 @@
       "url": "https://github.com/louislam/uptime-kuma/issues/128",
       "publisher": "Uptime Kuma community participants",
       "source_type": "customer",
-      "accessed_at": "2026-11-29",
+      "accessed_at": "2026-12-20",
       "published_at": "2021-07-30",
-      "note": "Historical feature request and maintainer context. It supports expressed demand, not current feature absence or willingness to pay."
+      "note": "Issue body, timeline on 2026-01-11 and pinned update on 2026-01-13. Reactions refer to the opening post and may change."
     },
     {
       "id": "S6",
@@ -83,7 +83,7 @@
       "url": "https://ohdear.app/for/web-agencies",
       "publisher": "Oh Dear",
       "source_type": "official",
-      "accessed_at": "2026-11-29",
+      "accessed_at": "2026-12-20",
       "published_at": null,
       "note": "Public page read; vendor statements do not establish realized buyer outcomes."
     },
@@ -93,7 +93,7 @@
       "url": "https://ohdear.app/features/client-reporting",
       "publisher": "Oh Dear",
       "source_type": "official",
-      "accessed_at": "2026-11-29",
+      "accessed_at": "2026-12-20",
       "published_at": null,
       "note": "Public page read; vendor statements do not establish realized buyer outcomes."
     },
@@ -103,7 +103,7 @@
       "url": "https://uptimerobot.com/agency/",
       "publisher": "UptimeRobot",
       "source_type": "official",
-      "accessed_at": "2026-11-29",
+      "accessed_at": "2026-12-20",
       "published_at": null,
       "note": "Public page read; vendor statements do not establish realized buyer outcomes."
     },
@@ -113,9 +113,9 @@
       "url": "https://instatus.com/pricing",
       "publisher": "Instatus",
       "source_type": "official",
-      "accessed_at": "2026-11-29",
+      "accessed_at": "2026-12-20",
       "published_at": null,
-      "note": "Feature text readable; dynamic paid price not extracted reliably."
+      "note": "Separate headline monthly price from the annual plan's monthly equivalent. Team members and on-call staff are different quotas."
     },
     {
       "id": "S10",
@@ -123,7 +123,7 @@
       "url": "https://www.atlassian.com/software/statuspage/pricing",
       "publisher": "Atlassian",
       "source_type": "official",
-      "accessed_at": "2026-11-29",
+      "accessed_at": "2026-12-20",
       "published_at": null,
       "note": "Public page read; vendor statements do not establish realized buyer outcomes."
     },
@@ -133,7 +133,7 @@
       "url": "https://github.com/louislam/uptime-kuma/issues/84",
       "publisher": "Uptime Kuma community participants",
       "source_type": "customer",
-      "accessed_at": "2026-11-29",
+      "accessed_at": "2026-12-20",
       "published_at": "2021-07-19",
       "note": "Self-selected historical request, same ecosystem as S5; reactions are not customer counts."
     },
@@ -143,9 +143,9 @@
       "url": "https://betterstack.com/customers/clearmyinbox/",
       "publisher": "Better Stack",
       "source_type": "official",
-      "accessed_at": "2026-11-29",
-      "published_at": "2026-08-10",
-      "note": "Named customer story selected and published by the vendor; not independent verification or proof of payment."
+      "accessed_at": "2026-12-20",
+      "published_at": null,
+      "note": "No publication date confirmed in the case body. Better Stack selected the story. No invoice reviewed."
     },
     {
       "id": "S13",
@@ -153,7 +153,7 @@
       "url": "https://status.betterstack.com/incident/1097882",
       "publisher": "Better Stack",
       "source_type": "official",
-      "accessed_at": "2026-11-29",
+      "accessed_at": "2026-12-20",
       "published_at": "2026-10-21",
       "note": "One vendor-reported incident; not a comparative reliability statistic."
     },
@@ -163,7 +163,7 @@
       "url": "https://ohdear.app/pricing",
       "publisher": "Oh Dear",
       "source_type": "official",
-      "accessed_at": "2026-11-29",
+      "accessed_at": "2026-12-20",
       "published_at": null,
       "note": "Per-site plan structure verified; configured numeric quote not retained."
     },
@@ -173,7 +173,7 @@
       "url": "https://www.checklyhq.com/pricing/",
       "publisher": "Checkly",
       "source_type": "official",
-      "accessed_at": "2026-11-29",
+      "accessed_at": "2026-12-20",
       "published_at": null,
       "note": "Current product and quota structure; billing-toggle totals are not an equivalent-cost quote."
     },
@@ -183,7 +183,7 @@
       "url": "https://www.checklyhq.com/case-study/truelayer/",
       "publisher": "Checkly",
       "source_type": "official",
-      "accessed_at": "2026-11-29",
+      "accessed_at": "2026-12-20",
       "published_at": null,
       "note": "Vendor-selected customer story; reported outcomes, no independent invoice or causal audit."
     },
@@ -193,7 +193,7 @@
       "url": "https://www.checklyhq.com/case-study/consensys/",
       "publisher": "Checkly",
       "source_type": "official",
-      "accessed_at": "2026-11-29",
+      "accessed_at": "2026-12-20",
       "published_at": null,
       "note": "Vendor-selected enterprise case; not representative of small teams."
     },
@@ -203,19 +203,19 @@
       "url": "https://uptimerobot.com/blog/your-ai-agent-can-now-set-up-uptime-monitoring-no-signup-required/",
       "publisher": "UptimeRobot",
       "source_type": "official",
-      "accessed_at": "2026-11-29",
-      "published_at": "2026-07-29",
-      "note": "Published/updated 2026-07-29; setup flow inspected as documentation, not executed."
+      "accessed_at": "2026-12-20",
+      "published_at": null,
+      "note": "Page labeled updated 2026-07-29. Same publisher as S1 and S8. Setup was not executed."
     },
     {
       "id": "S19",
-      "title": "State of website uptime, 2026",
+      "title": "Oh Dear website uptime statistics (2026 tab)",
       "url": "https://ohdear.app/uptime-statistics",
       "publisher": "Oh Dear",
       "source_type": "official",
-      "accessed_at": "2026-11-29",
+      "accessed_at": "2026-12-20",
       "published_at": null,
-      "note": "Vendor monitored-site cohort, January–November 2026; selected population, unaudited raw data, not a census or spending dataset."
+      "note": "Read 2026 overview, duration table, site frequency, Method and FAQ together. Selected monitored sites, unknown exact site count and weighting. No immutable snapshot or raw records."
     },
     {
       "id": "S20",
@@ -223,20 +223,70 @@
       "url": "https://ohdear.app/case-studies/there-there",
       "publisher": "Oh Dear",
       "source_type": "official",
-      "accessed_at": "2026-11-29",
+      "accessed_at": "2026-12-20",
       "published_at": null,
       "note": "Related-party example: the quoted Spatie founder is also an Oh Dear co-founder. Not independent buyer validation."
+    },
+    {
+      "id": "S21",
+      "title": "MainWP uptime monitoring",
+      "url": "https://mainwp.com/mainwp-uptime-monitoring/",
+      "publisher": "MainWP",
+      "source_type": "official",
+      "accessed_at": "2026-12-20",
+      "published_at": null,
+      "note": "Read comparison and client reports sections. A supported provider list leaves the join behavior open."
+    },
+    {
+      "id": "S22",
+      "title": "Using multiple uptime monitoring services",
+      "url": "https://community.mainwp.com/t/using-multiple-uptime-monitoring-services/4470",
+      "publisher": "MainWP community participants",
+      "source_type": "customer",
+      "accessed_at": "2026-12-20",
+      "published_at": "2022-01-29",
+      "note": "One question and its next-day reply describe a historical setup. One thread counts once."
+    },
+    {
+      "id": "S23",
+      "title": "WP Client Reports plugin listing",
+      "url": "https://wordpress.org/plugins/wp-client-reports/",
+      "publisher": "WP Client Reports",
+      "source_type": "official",
+      "accessed_at": "2026-12-20",
+      "published_at": null,
+      "note": "Pro Version Features section. Developer listing hosted on WordPress.org."
+    },
+    {
+      "id": "S24",
+      "title": "Amazing Reports! Lots of Integrations!",
+      "url": "https://wordpress.org/support/topic/amazing-reports-lots-of-integrations/",
+      "publisher": "WordPress.org reviewer",
+      "source_type": "customer",
+      "accessed_at": "2026-12-20",
+      "published_at": "2020-02-17",
+      "note": "Date shown in the S23 reviews list. The permalink and that excerpt are the same review. Author affiliation unverified."
+    },
+    {
+      "id": "S25",
+      "title": "WordPress maintenance plans",
+      "url": "https://www.inspry.com/wordpress-services/wordpress-maintenance-and-support/",
+      "publisher": "Inspry",
+      "source_type": "official",
+      "accessed_at": "2026-12-20",
+      "published_at": null,
+      "note": "WordPress Maintenance tier. Service provider's advertised offer, no transactions observed."
     }
   ],
   "evidence": [
     {
       "id": "E1",
       "source_id": "S1",
-      "observation": "The free plan lists 50 monitors and a five-minute interval; paid Solo offers a shorter interval.",
+      "observation": "Free lists 50 monitors with five-minute checks for personal and commercial use. Solo lists 60-second checks.",
       "kind": "fact",
       "dimension": "competition",
-      "period": "Page observed 2026-11-28",
-      "limitations": "Plan-page claims only; alert accuracy was not tested."
+      "period": "2026-12-20",
+      "limitations": "Advertised limits. No performance or eligibility test."
     },
     {
       "id": "E2",
@@ -244,7 +294,7 @@
       "observation": "The personal-project free tier lists 10 monitors/heartbeats and one status page.",
       "kind": "fact",
       "dimension": "competition",
-      "period": "Page observed 2026-11-28",
+      "period": "2026-12-20",
       "limitations": "Vendor-defined free-tier eligibility is not evidence of customer or revenue scale."
     },
     {
@@ -253,7 +303,7 @@
       "observation": "Starter lists USD 30/month or USD 300/year, equivalent to USD 25/month on annual billing.",
       "kind": "fact",
       "dimension": "competition",
-      "period": "Page observed 2026-11-28",
+      "period": "2026-12-20",
       "limitations": "Billing cadences are separate; taxes, add-ons, and checkout totals were not verified."
     },
     {
@@ -262,26 +312,26 @@
       "observation": "The open-source project documents a self-hosted monitoring tool and Docker deployment.",
       "kind": "fact",
       "dimension": "competition",
-      "period": "Page observed 2026-11-28",
+      "period": "2026-12-20",
       "limitations": "Self-hosting still entails infrastructure, upgrades, backups, and maintenance; total cost is unmeasured."
     },
     {
       "id": "E5",
       "source_id": "S5",
-      "observation": "A user co-hosting services with friends asked to restrict edits to other users’ monitors and notification settings.",
+      "observation": "On 2021-07-30 one person co-hosting with friends requested roles so friends could add monitors without editing others’ monitors or notifications.",
       "kind": "fact",
       "dimension": "demand",
-      "period": "Original request: 2021-07-30; pinned maintainer note: 2026-01-13; accessed: 2026-11-28",
-      "limitations": "A self-selected historical request does not establish current segment prevalence or willingness to pay."
+      "period": "2021-07-30",
+      "limitations": "One feature request. No evidence of agency reporting, purchase intent or prevalence."
     },
     {
       "id": "E6",
       "source_id": "S1",
-      "observation": "The same pricing page contains conflicting descriptions of free SSL eligibility.",
+      "observation": "The Free feature list mentions SSL and domain expiry. The comparison text suggests paid access for SSL monitoring.",
       "kind": "fact",
       "dimension": "risks",
-      "period": "Page observed 2026-11-28",
-      "limitations": "Current logged-in functionality and plan configuration were not tested."
+      "period": "2026-12-20",
+      "limitations": "Icons and distinct SSL checks may explain the ambiguity. Free entitlement remains unverified."
     },
     {
       "id": "E7",
@@ -289,7 +339,7 @@
       "observation": "The observed annual comparison lists Solo from USD 108/year; the entry Solo tier lists 10 monitors.",
       "kind": "fact",
       "dimension": "competition",
-      "period": "Page observed 2026-11-28",
+      "period": "2026-12-20",
       "limitations": "USD 108/12 = USD 9/month on annual billing. Other products have different quotas; checkout totals were not verified."
     },
     {
@@ -298,44 +348,44 @@
       "observation": "The pricing FAQ lists a free Hobby plan with one monitor, one status page, and a minimum ten-minute interval.",
       "kind": "fact",
       "dimension": "competition",
-      "period": "Page observed 2026-11-28",
+      "period": "2026-12-20",
       "limitations": "Public plan description, not hands-on testing; quotas differ from paid Starter."
     },
     {
       "id": "E9",
       "source_id": "S6",
-      "observation": "Agency offering includes restricted client access, site grouping and per-client routing.",
+      "observation": "Oh Dear describes site-specific guest access, grouping by tags and routing by site.",
       "kind": "fact",
       "dimension": "competition",
-      "period": "2026-11-29",
-      "limitations": "Public description; usage quality, adoption and realized economic value were not tested."
+      "period": "2026-12-20",
+      "limitations": "No tenant isolation or adoption test."
     },
     {
       "id": "E10",
       "source_id": "S7",
-      "observation": "Monthly client reports support brand styling and selected recipients; a powered-by mark remains.",
+      "observation": "Monthly reports are enabled per monitor for up to five recipients. They cover the previous month and support a logo and color. Vendor attribution remains.",
       "kind": "fact",
       "dimension": "competition",
-      "period": "2026-11-29",
-      "limitations": "Public description; usage quality, adoption and realized economic value were not tested."
+      "period": "2026-12-20",
+      "limitations": "Partial branding. Delivery and multi-provider coverage untested."
     },
     {
       "id": "E11",
       "source_id": "S8",
-      "observation": "Team advertises up to 100 branded status pages; Scale advertises unlimited pages.",
+      "observation": "UptimeRobot lists up to 100 white-label status pages on Team and unlimited pages on Scale.",
       "kind": "fact",
       "dimension": "competition",
-      "period": "2026-11-29",
-      "limitations": "Public description; usage quality, adoption and realized economic value were not tested."
+      "period": "2026-12-20",
+      "limitations": "A public status page does not establish a monthly client report workflow."
     },
     {
       "id": "E12",
       "source_id": "S9",
-      "observation": "Starter lists 15 monitors and 5 team members; paid tiers add quotas, shorter checks and access controls.",
+      "observation": "Instatus Starter lists 15 monitors, 5 team members and 2 people on call. Pro displays USD 20/month per team or USD 15/month billed yearly.",
       "kind": "fact",
       "dimension": "competition",
-      "period": "2026-11-29",
-      "limitations": "Public description; usage quality, adoption and realized economic value were not tested."
+      "period": "2026-12-20",
+      "limitations": "Headline and annual comparison. Extras and checkout unverified."
     },
     {
       "id": "E13",
@@ -343,26 +393,26 @@
       "observation": "Public Hobby is USD 29/month; free includes 100 subscribers and 25 components. Higher tiers add audience and governance features.",
       "kind": "fact",
       "dimension": "competition",
-      "period": "2026-11-29",
+      "period": "2026-12-20",
       "limitations": "Public description; usage quality, adoption and realized economic value were not tested."
     },
     {
       "id": "E14",
       "source_id": "S11",
-      "observation": "A user requests centrally aggregated checks from remote executors in different locations.",
+      "observation": "Issue #84 requests remote checks from multiple locations feeding a single central Uptime Kuma instance.",
       "kind": "fact",
       "dimension": "demand",
-      "period": "2021-07-19 request; accessed 2026-11-29",
-      "limitations": "A historical request from the same ecosystem as the permissions issue; no prevalence or budget estimate."
+      "period": "2021-07-19",
+      "limitations": "Same project as #128. Multiple locations do not imply multiple providers or agency buying."
     },
     {
       "id": "E15",
       "source_id": "S12",
-      "observation": "A named founder describes an unnoticed API outage followed by monitoring adoption; other startups’ status pages influenced the choice.",
+      "observation": "In Better Stack’s story a solo founder reports discovering a roughly two-week API outage via a bill, seeing peers’ status pages and adding three monitors and a page.",
       "kind": "fact",
       "dimension": "demand",
-      "period": "Case updated 2026-08-10; accessed 2026-11-29",
-      "limitations": "Vendor-selected testimonial, not independent outcome or payment verification."
+      "period": "Case date unknown",
+      "limitations": "Vendor selection. No verified loss, payment or adoption rate."
     },
     {
       "id": "E16",
@@ -370,17 +420,17 @@
       "observation": "The provider reported erroneous single-region downtime notifications and recommended multi-region monitoring after a network incident.",
       "kind": "fact",
       "dimension": "risks",
-      "period": "Incident 2026-10-21; accessed 2026-11-29",
+      "period": "2026-10-21",
       "limitations": "One incident establishes an operational failure mode, not a vendor-wide error rate."
     },
     {
       "id": "E17",
       "source_id": "S5",
-      "observation": "A January 2026 maintainer note points to auth redesign and review/maintenance constraints.",
+      "observation": "Issue #128 was Open with 348 thumbs-up and 37 rocket reactions on the opening post. The timeline marks it blocked by BetterAuth #6200 on Jan 11. The Jan 13 update links #6200 and #6276 and discusses review effort.",
       "kind": "fact",
       "dimension": "risks",
-      "period": "Maintainer note 2026-01-13; accessed 2026-11-29",
-      "limitations": "Roadmap intent is not a delivered feature or a dependable implementation date."
+      "period": "2026-01-11 to 2026-01-13 updates / 2026-12-20 status and reactions",
+      "limitations": "Same thread as E5. Reactions may overlap and change. No customer count, shipping commitment or product test."
     },
     {
       "id": "E18",
@@ -388,17 +438,17 @@
       "observation": "The agency FAQ distinguishes monitoring clients from reselling a monitoring platform under a partnership model.",
       "kind": "fact",
       "dimension": "risks",
-      "period": "2026-11-29",
+      "period": "2026-12-20",
       "limitations": "Product positioning, not a legal interpretation or a confirmed integration agreement."
     },
     {
       "id": "E19",
       "source_id": "S2",
-      "observation": "Responder licenses show USD 34 and USD 29 monthly figures alongside billing toggles, with add-ons elsewhere on the page.",
+      "observation": "Better Stack Responder displays USD 34 per license per month on monthly billing and USD 29 per month on annual billing.",
       "kind": "fact",
       "dimension": "competition",
-      "period": "2026-11-29",
-      "limitations": "Cadence-dependent license display is not a configured all-in team quote."
+      "period": "2026-12-20",
+      "limitations": "Monitoring quotas and add-ons require separate costing."
     },
     {
       "id": "E20",
@@ -406,7 +456,7 @@
       "observation": "Paid plans list unlimited team members, private locations at higher tiers and separately priced white-label options.",
       "kind": "fact",
       "dimension": "competition",
-      "period": "2026-11-29",
+      "period": "2026-12-20",
       "limitations": "Public description; usage quality, adoption and realized economic value were not tested."
     },
     {
@@ -415,26 +465,26 @@
       "observation": "The current repository documents multiple status pages and domain mapping.",
       "kind": "fact",
       "dimension": "competition",
-      "period": "2026-11-29",
+      "period": "2026-12-20",
       "limitations": "Public description; usage quality, adoption and realized economic value were not tested."
     },
     {
       "id": "E22",
       "source_id": "S14",
-      "observation": "Plans scale with monitored sites and include unlimited users; feature bundles target agency operations.",
+      "observation": "Oh Dear lists 10, 25 and 50 site/server allowances on Freelance, Studio and Agency with unlimited users.",
       "kind": "fact",
       "dimension": "competition",
-      "period": "2026-11-29",
-      "limitations": "Public description; usage quality, adoption and realized economic value were not tested."
+      "period": "2026-12-20",
+      "limitations": "Use capacities only. No configured billing quote."
     },
     {
       "id": "E23",
       "source_id": "S15",
-      "observation": "Checkly supplies API and Playwright monitoring with run-based quotas and monitoring-as-code tooling.",
+      "observation": "Checkly Starter lists 25,000 API runs and 3,000 browser runs per month. The page describes Playwright and checks as code.",
       "kind": "fact",
       "dimension": "competition",
-      "period": "2026-11-29",
-      "limitations": "Current product and quota structure; billing-toggle totals are not an equivalent-cost quote."
+      "period": "2026-12-20",
+      "limitations": "Different run types and billing rules. No equal-cost estimate."
     },
     {
       "id": "E24",
@@ -442,7 +492,7 @@
       "observation": "TrueLayer reports selecting Checkly for Terraform automation and tag-based PagerDuty routing; its reported monitoring effort fell 60%.",
       "kind": "fact",
       "dimension": "demand",
-      "period": "2026-11-29",
+      "period": "Case period unverified",
       "limitations": "Vendor-selected customer story; reported outcomes, no independent invoice or causal audit."
     },
     {
@@ -451,26 +501,26 @@
       "observation": "Consensys reports consolidating synthetic monitoring around Checkly alongside self-hosted observability, with a reported 40% bill reduction.",
       "kind": "fact",
       "dimension": "demand",
-      "period": "2026-11-29",
+      "period": "Case period unverified",
       "limitations": "Vendor-selected enterprise case; not representative of small teams."
     },
     {
       "id": "E26",
       "source_id": "S18",
-      "observation": "UptimeRobot documents agent-assisted setup and a commercially usable free tier: 50 monitors at five-minute intervals.",
+      "observation": "UptimeRobot describes agent setup with email confirmation and commercial free use subject to fair use, with 50 monitors every five minutes.",
       "kind": "fact",
       "dimension": "competition",
-      "period": "2026-11-29",
-      "limitations": "Published/updated 2026-07-29; setup flow inspected as documentation, not executed."
+      "period": "Page updated 2026-07-29",
+      "limitations": "Same supplier as E1. No setup or account creation performed."
     },
     {
       "id": "E27",
       "source_id": "S19",
-      "observation": "Oh Dear reports 2,826,015 outages in its January–November 2026 monitored cohort: 98.8% under one hour, 0.8% one to six hours and 0.4% over six hours.",
+      "observation": "Oh Dear recorded 2,877,729 outages on monitored sites. Of those events, 98.8% recovered within an hour, 0.8% in 1–6 hours and 0.4% after six hours. Median recovery was 1.9 minutes.",
       "kind": "fact",
       "dimension": "demand",
-      "period": "2026-01 to 2026-11",
-      "limitations": "Vendor monitored-site cohort, January–November 2026; selected population, unaudited raw data, not a census or spending dataset."
+      "period": "2026-01 – 2026-11",
+      "limitations": "2026 tab read 2026-12-20. One-minute HTTP checks, second-location confirmation, first failure to first success. Events under one minute excluded. Rounded shares, no raw logs."
     },
     {
       "id": "E28",
@@ -478,30 +528,87 @@
       "observation": "The There There case describes an externally unreachable server while internal health remained normal; the page discloses a shared founder relationship.",
       "kind": "fact",
       "dimension": "demand",
-      "period": "2026-11-29",
+      "period": "Case period unverified",
       "limitations": "Related-party example: the quoted Spatie founder is also an Oh Dear co-founder. Not independent buyer validation."
+    },
+    {
+      "id": "E29",
+      "source_id": "S21",
+      "observation": "MainWP lists a free add-on for Uptime Robot, Better Uptime, NodePing or Site24x7. Pro Reports lists branded uptime ratios, incident counts and response times.",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "2026-12-20",
+      "limitations": "Page does not establish concurrent imports in one client's report."
+    },
+    {
+      "id": "E30",
+      "source_id": "S22",
+      "observation": "A MainWP poster asked about five sites on each of two services. A reply described one selected API list at a time while both services could keep alerting.",
+      "kind": "fact",
+      "dimension": "demand",
+      "period": "2022-01-29 – 2022-01-30",
+      "limitations": "One historical question about separate site groups. No same-client report, current restriction or budget established."
+    },
+    {
+      "id": "E31",
+      "source_id": "S23",
+      "observation": "WP Client Reports lists branding, weekly or monthly scheduled delivery and Uptime Robot and Pingdom integrations for Pro.",
+      "kind": "fact",
+      "dimension": "competition",
+      "period": "2026-12-20",
+      "limitations": "Product listing. Concurrent data reconciliation unverified."
+    },
+    {
+      "id": "E32",
+      "source_id": "S24",
+      "observation": "A reviewer describes emailing clients a month of maintenance activity including updates and uptime.",
+      "kind": "fact",
+      "dimension": "demand",
+      "period": "2020-02-17",
+      "limitations": "One self-selected review. No independent confirmation of use, payment, time saved or two-provider reporting."
+    },
+    {
+      "id": "E33",
+      "source_id": "S25",
+      "observation": "Inspry advertises WordPress maintenance at $199/month including updates, security, backups, uptime monitoring and a monthly work report.",
+      "kind": "fact",
+      "dimension": "potential",
+      "period": "2026-12-20",
+      "limitations": "Bundled service asking price. Sales, software spend and inclusion of uptime in the report are unknown."
+    },
+    {
+      "id": "E34",
+      "source_id": "S19",
+      "observation": "In the same Oh Dear sample, 67.3% of monitored sites had at least one outage. Average uptime across monitored sites was 98.74%.",
+      "kind": "fact",
+      "dimension": "demand",
+      "period": "2026-01 – 2026-11",
+      "limitations": "Sites are the denominator for incidence. Uptime uses online time divided by observed time. Exact site count and averaging weights unverified. No generalization to all sites or agencies."
     }
   ],
   "claims": [
     {
       "id": "C1",
-      "text": "Public material establishes at least one shared-service permission problem. Its prevalence and willingness to pay in the target segment remain unknown.",
+      "text": "One Uptime Kuma thread requests restricted editing for friends sharing services.",
       "status": "supported",
       "evidence_ids": [
-        "E5"
+        "E5",
+        "E17"
       ],
       "confidence": "low",
-      "confidence_reason": "One historical first-person request supports problem existence but not market-wide prevalence.",
-      "implication": "Study the narrower shared-operations job before proposing a permissions product."
+      "confidence_reason": "The request and reactions come from the same thread. The author describes no agency buying decision.",
+      "implication": "Do not infer reporting needs or payment from roles or reactions."
     },
     {
       "id": "C2",
-      "text": "The sample includes free SaaS and self-hosted alternatives, creating substitution pressure for a generic monitoring entrant.",
+      "text": "Free hosted tiers and a self-hosted option cover basic checks in this sample.",
       "status": "supported",
       "evidence_ids": [
         "E1",
         "E2",
-        "E4"
+        "E4",
+        "E8",
+        "E26"
       ],
       "confidence": "medium",
       "confidence_reason": "Multiple official sources establish available approaches; experience, reliability, and market share were not tested.",
@@ -509,12 +616,14 @@
     },
     {
       "id": "C3",
-      "text": "Published plans show charging by monitoring frequency, quota, and team capabilities. An entrant’s revenue potential depends on a reachable segment and differentiation.",
+      "text": "Published offers vary by monitoring interval, quotas and team entitlements.",
       "status": "supported",
       "evidence_ids": [
         "E1",
-        "E2",
-        "E3"
+        "E3",
+        "E7",
+        "E12",
+        "E20"
       ],
       "confidence": "medium",
       "confidence_reason": "Public prices support the supply structure; entrant potential is an analytical inference, not a revenue fact.",
@@ -544,7 +653,7 @@
     },
     {
       "id": "C6",
-      "text": "Conflicting SSL descriptions prevent a definite statement about free-plan eligibility.",
+      "text": "The public pricing text does not resolve which SSL checks are free.",
       "status": "supported",
       "evidence_ids": [
         "E6"
@@ -564,7 +673,7 @@
     },
     {
       "id": "C8",
-      "text": "Agency permissions, branded pages and reporting already have named suppliers; an agency label alone is not a defensible wedge.",
+      "text": "Oh Dear advertises scoped access and monthly reports with attribution. UptimeRobot lists white-label status pages.",
       "status": "supported",
       "evidence_ids": [
         "E9",
@@ -573,43 +682,43 @@
         "E22"
       ],
       "confidence": "medium",
-      "confidence_reason": "Linked public observations support the bounded statement; the commercial implication is an analytical inference.",
-      "implication": "Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay."
+      "confidence_reason": "Two official descriptions concern different deliverables.",
+      "implication": "Check the required output and branding separately."
     },
     {
       "id": "C9",
-      "text": "A vendor-selected case supports a concrete adoption trigger: discovering an unnoticed failure. It does not establish willingness to switch or pay a new entrant.",
+      "text": "One vendor story connects a missed API outage to monitoring adoption.",
       "status": "supported",
       "evidence_ids": [
         "E15"
       ],
-      "confidence": "medium",
-      "confidence_reason": "Linked public observations support the bounded statement; the commercial implication is an analytical inference.",
-      "implication": "Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay."
+      "confidence": "low",
+      "confidence_reason": "A selected story cannot identify typical behavior or causal effects.",
+      "implication": "Use late detection as a possible trigger. Budget remains unknown."
     },
     {
       "id": "C10",
-      "text": "Central aggregation and access control appear in public requests, but the sample is concentrated in one open-source ecosystem.",
+      "text": "Two Uptime Kuma requests address roles and multi-location probes feeding one system.",
       "status": "supported",
       "evidence_ids": [
         "E5",
         "E14"
       ],
-      "confidence": "medium",
-      "confidence_reason": "Linked public observations support the bounded statement; the commercial implication is an analytical inference.",
-      "implication": "Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay."
+      "confidence": "low",
+      "confidence_reason": "Both requests originated in 2021 in one project.",
+      "implication": "Keep probe location, vendor count and client reporting separate."
     },
     {
       "id": "C11",
-      "text": "Monitoring requires reliability operations, alert quality and auth maintenance; the operational commitment exceeds a dashboard MVP.",
-      "status": "supported",
+      "text": "Alert quality and access-control changes could consume recurring engineering time.",
+      "status": "hypothesis",
       "evidence_ids": [
         "E16",
         "E17"
       ],
-      "confidence": "medium",
-      "confidence_reason": "Linked public observations support the bounded statement; the commercial implication is an analytical inference.",
-      "implication": "Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay."
+      "confidence": "low",
+      "confidence_reason": "One incident and one project dependency give no effort distribution.",
+      "implication": "Cost the alerting and reporting paths separately."
     },
     {
       "id": "C12",
@@ -621,48 +730,52 @@
         "E22"
       ],
       "confidence": "medium",
-      "confidence_reason": "Linked public observations support the bounded statement; the commercial implication is an analytical inference.",
-      "implication": "Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay."
+      "confidence_reason": "Published units are identifiable. Equivalent configured totals are missing.",
+      "implication": "Compare one fixed workload before ranking costs."
     },
     {
       "id": "C13",
-      "text": "Public status pages can expose a vendor to prospects, while agency landing pages show incumbents already pursue that segment. Channel yield is unmeasured.",
+      "text": "A founder cites peers’ status pages. Two vendors publish agency-specific offers.",
       "status": "supported",
       "evidence_ids": [
         "E15",
         "E11",
         "E9"
       ],
-      "confidence": "medium",
-      "confidence_reason": "Linked public observations support the bounded statement; the commercial implication is an analytical inference.",
-      "implication": "Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay."
+      "confidence": "low",
+      "confidence_reason": "One discovery account supplies no conversion denominator.",
+      "implication": "Keep acquisition cost and qualified reach unknown."
     },
     {
       "id": "C14",
-      "text": "A read-only integration for teams already running several monitoring stacks is a possible narrower job, not a demonstrated market gap.",
+      "text": "An agency retaining two providers for one client might value a reconciled monthly report.",
       "status": "hypothesis",
       "evidence_ids": [
-        "E14",
-        "E9",
-        "E20",
-        "E21"
+        "E10",
+        "E25",
+        "E29",
+        "E30",
+        "E31",
+        "E32"
       ],
       "confidence": "low",
-      "confidence_reason": "Linked public observations support the bounded statement; the commercial implication is an analytical inference.",
-      "implication": "Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay."
+      "confidence_reason": "A historical question concerns separate site groups. Existing tools advertise integrations. Consolidation may remove the job.",
+      "implication": "Test a shared reporting period, missing data and client isolation against native exports."
     },
     {
       "id": "C15",
       "text": "An upstream feature or bundled provider can erase a thin add-on advantage; permissions alone should not anchor a new company.",
       "status": "hypothesis",
       "evidence_ids": [
+        "E10",
         "E17",
-        "E9",
-        "E20"
+        "E20",
+        "E29",
+        "E31"
       ],
       "confidence": "low",
-      "confidence_reason": "Linked public observations support the bounded statement; the commercial implication is an analytical inference.",
-      "implication": "Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay."
+      "confidence_reason": "Adjacent suppliers already bundle parts. Future roadmap and timing remain unknown.",
+      "implication": "Check whether one native export removes the proposed advantage."
     },
     {
       "id": "C16",
@@ -673,22 +786,24 @@
         "E4",
         "E9",
         "E11",
-        "E16"
+        "E16",
+        "E29",
+        "E31"
       ],
       "confidence": "low",
-      "confidence_reason": "Linked public observations support the bounded statement; the commercial implication is an analytical inference.",
-      "implication": "Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay."
+      "confidence_reason": "Established supply raises the switching hurdle. Team capacity and channel access are assumed.",
+      "implication": "Reopen only with a buyer, incremental value and a feasible channel."
     },
     {
       "id": "C17",
-      "text": "Instatus supplies a bundled alternative with free team access; adding a team feature alone does not establish differentiation.",
+      "text": "Instatus Starter lists five team members and two on-call staff.",
       "status": "supported",
       "evidence_ids": [
         "E12"
       ],
       "confidence": "medium",
-      "confidence_reason": "Linked public observations support the bounded statement; the commercial implication is an analytical inference.",
-      "implication": "Use this to choose scope and gates; do not infer market share or demonstrated willingness to pay."
+      "confidence_reason": "One plan comparison defines both quotas.",
+      "implication": "Price the actual on-call roster."
     },
     {
       "id": "C18",
@@ -702,6 +817,43 @@
       "confidence": "medium",
       "confidence_reason": "Supplier-published cases; outcomes not independently verified.",
       "implication": "Compare the actual workflow and consolidation alternative."
+    },
+    {
+      "id": "C19",
+      "text": "MainWP and WP Client Reports list external monitoring integrations and branded client reporting.",
+      "status": "supported",
+      "evidence_ids": [
+        "E29",
+        "E31"
+      ],
+      "confidence": "medium",
+      "confidence_reason": "Two product descriptions establish advertised coverage.",
+      "implication": "Check simultaneous aggregation before describing a gap."
+    },
+    {
+      "id": "C20",
+      "text": "Frequency, avoidable work and standalone willingness to pay for a two-provider client report remain unknown.",
+      "status": "unknown",
+      "evidence_ids": [
+        "E30",
+        "E32",
+        "E33"
+      ],
+      "confidence": "low",
+      "confidence_reason": "A question, a review and a service bundle concern different jobs. No verified standalone transaction.",
+      "implication": "No paid demand or obtainable market can be inferred."
+    },
+    {
+      "id": "C21",
+      "text": "Oh Dear reports a 1.9-minute median outage duration in its monitored cohort for Jan–Nov 2026.",
+      "status": "supported",
+      "evidence_ids": [
+        "E27",
+        "E34"
+      ],
+      "confidence": "medium",
+      "confidence_reason": "One vendor dataset. Incident duration, affected sites and time online have different bases.",
+      "implication": "No site-wide extrapolation, avoided loss or revenue estimate."
     }
   ],
   "sections": {
@@ -709,13 +861,16 @@
       "C1",
       "C9",
       "C10",
-      "C18"
+      "C18",
+      "C20",
+      "C21"
     ],
     "competition": [
       "C2",
       "C8",
       "C16",
-      "C17"
+      "C17",
+      "C19"
     ],
     "potential": [
       "C3",
@@ -739,7 +894,7 @@
       "name": "UptimeRobot",
       "relationship": "direct",
       "positioning": "General external availability monitoring and status pages.",
-      "pricing": "Observed 2026-11-28: free USD 0; Solo annual comparison starts at USD 108/year. Dynamic configuration and taxes were not verified.",
+      "pricing": "Observed 2026-12-20: free USD 0; Solo annual comparison starts at USD 108/year. Dynamic configuration and taxes were not verified.",
       "evidence_ids": [
         "E1",
         "E6",
@@ -754,7 +909,7 @@
       "name": "Better Stack",
       "relationship": "adjacent",
       "positioning": "Broader platform combining monitoring with incident management.",
-      "pricing": "Personal free tier; responder display USD 34/29 per license/month depending on cadence; monitoring/add-ons require a configured total.",
+      "pricing": "Better Stack Responder displays USD 34 per license per month on monthly billing and USD 29 per month on annual billing. Monitoring quotas and add-ons require separate costing.",
       "evidence_ids": [
         "E2",
         "E19"
@@ -767,9 +922,10 @@
       "name": "OpenStatus",
       "relationship": "direct",
       "positioning": "Monitoring and status pages.",
-      "pricing": "Observed 2026-11-28: Starter USD 30/month or USD 300/year. Taxes and add-on costs were not verified.",
+      "pricing": "Observed 2026-12-20: Starter USD 30/month or USD 300/year. Taxes and add-on costs were not verified.",
       "evidence_ids": [
         "E3",
+        "E8",
         "E20"
       ],
       "unknowns": [
@@ -780,7 +936,7 @@
       "name": "Uptime Kuma",
       "relationship": "substitute",
       "positioning": "Self-hosted open-source monitoring alternative.",
-      "pricing": "Observed 2026-11-28: open-source software; infrastructure and maintenance cost is unknown, not zero total cost.",
+      "pricing": "Observed 2026-12-20: open-source software; infrastructure and maintenance cost is unknown, not zero total cost.",
       "evidence_ids": [
         "E4",
         "E21"
@@ -807,19 +963,19 @@
       "name": "Instatus",
       "relationship": "direct",
       "positioning": "Bundled monitoring, status pages and on-call.",
-      "pricing": "Free Starter observed; dynamic paid base price not reliably extracted.",
+      "pricing": "Instatus Starter lists 15 monitors, 5 team members and 2 people on call. Pro displays USD 20/month per team or USD 15/month billed yearly.",
       "evidence_ids": [
         "E12"
       ],
       "unknowns": [
-        "Do not use a search-title price as a verified quote."
+        "Headline and annual comparison. Extras and checkout unverified."
       ]
     },
     {
       "name": "Atlassian Statuspage",
       "relationship": "adjacent",
       "positioning": "Incident communication and controlled audiences.",
-      "pricing": "Public Hobby USD 29/month, observed 2026-11-29; not an equivalent monitor bundle.",
+      "pricing": "Public Hobby USD 29/month, observed 2026-12-20; not an equivalent monitor bundle.",
       "evidence_ids": [
         "E13"
       ],
@@ -838,213 +994,287 @@
       "unknowns": [
         "Comparable total cost and product usability not tested."
       ]
+    },
+    {
+      "name": "MainWP",
+      "relationship": "adjacent",
+      "positioning": "Managed WordPress sites and reporting",
+      "pricing": "Free monitoring add-on. Pro Reports belongs to MainWP Pro. Configured total unknown.",
+      "evidence_ids": [
+        "E29",
+        "E30"
+      ],
+      "unknowns": [
+        "Page does not establish concurrent imports in one client's report."
+      ]
+    },
+    {
+      "name": "WP Client Reports",
+      "relationship": "adjacent",
+      "positioning": "Scheduled WordPress reports with monitoring integrations",
+      "pricing": "Lite and Pro. Scheduling and integrations listed for Pro. Total cost unverified.",
+      "evidence_ids": [
+        "E31",
+        "E32"
+      ],
+      "unknowns": [
+        "Product listing. Concurrent data reconciliation unverified."
+      ]
     }
   ],
   "market_model": null,
   "build_plan": null,
   "decision": {
     "recommendation": "stop",
-    "rationale": "Do not build the generic monitor under the stated two-person/no-channel assumptions. Free substitutes cover entry needs; incumbents also cover the obvious agency wedge. Consider a read-only mixed-stack workflow only if a specific unsatisfied job and economical delivery are established. The evidence supports conditional rejection, not the claim that this entire market is unattractive.",
+    "rationale": "Stop the generic monitor for two founders with no owned channel. Free checks and existing client reporting leave no demonstrated reason to switch. A single-client, two-provider report remains a research question. No standalone payment or reachable buyer base was verified.",
     "claim_ids": [
       "C2",
+      "C7",
       "C8",
-      "C9",
       "C11",
       "C14",
-      "C16"
+      "C16",
+      "C19",
+      "C20"
     ],
     "counterarguments": [
-      "Observed adoption after an outage shows that new demand still occurs; competition does not make every entry irrational.",
+      "A missed outage may prompt adoption. A historical reviewer also describes communicating uptime to clients. Either job could matter without requiring a new product.",
       "A team with an owned agency customer base or a valuable existing integration could have a different acquisition cost and recommendation.",
       "A public feature page can overstate practical fit. A narrow workflow may remain underserved even when a feature is listed."
     ],
     "revisit_triggers": [
-      "Public demos/docs reveal a repeated mixed-stack task with no adequate current workflow; otherwise abandon the proposed add-on.",
+      "Reconsider only if independent records show repeated same-client reconciliation, inadequate substitutes, measurable net savings and standalone budget. Stop if native exports suffice.",
       "Replace assumed economics with a scoped support/hosting estimate and a concrete qualified-account access route; recompute capacity and acquisition budget."
     ]
   },
   "experiments": [
     {
-      "hypothesis": "Optional follow-up: a shared-incident workflow could justify a narrower product.",
-      "method": "If exploring further, recruit eight teams with a recent incident and review the actual workflow. No interviews or outreach have been performed.",
-      "metric": "Repeated concrete losses and teams accepting a clearly priced pilot.",
-      "pass_threshold": "Exploratory only: at least 4/8 describe the same repeated loss and at least two accept a priced pilot; not a statistical market estimate.",
-      "fail_action": "Stop or change the segment if existing solutions suffice or no buyer accepts the pilot price.",
-      "cost_days": 3,
+      "hypothesis": "Optional desk check of a same-client reporting gap",
+      "method": "Compare dated public sample exports from both WordPress tools against one client, two providers and one month. Record unknown fields separately.",
+      "metric": "Provider attribution, common period, missing intervals and review effort.",
+      "pass_threshold": "Further research only if observable manual reconciliation remains after available exports. Payment requires separate evidence.",
+      "fail_action": "Stop if native output suffices. Keep undocumented behavior unknown.",
+      "cost_days": 1,
       "claim_ids": [
-        "C1",
-        "C3",
-        "C4",
-        "C5"
+        "C14",
+        "C19",
+        "C20"
       ]
     }
   ],
   "gaps": [
-    "Eight deliberately selected products are not a representative market sample.",
-    "No interviews, paid experiments, campaigns, or hands-on product tests were performed.",
-    "No qualified-account, conversion, retention, CAC, or delivery-cost baseline; no market-size dollars were fabricated.",
-    "Two discussions share one ecosystem; four customer cases are vendor-published, including one related-party case. Outage-duration data cover one vendor-monitored cohort, not the internet.",
-    "Prices are public-page observations, not guaranteed checkout totals; no original-page archive is included.",
-    "Richer cases explain demand mechanisms, but independent demand coverage remains limited. Payment, retention, qualified-account counts and actual CAC are unknown. The report can reject the scoped clone, but cannot certify a profitable alternative.",
-    "Oh Dear marketing retrospective returned HTTP 410 and was not used as evidence. UptimeRobot client-work article could not be re-extracted reliably; the readable agency FAQ supports only the limited partnership distinction.",
-    "Base-case prices retained from 2026-11-28 are dated references, not verified checkout offers on 2026-11-29. No search-volume/CPC/market-share dataset was obtained."
+    "The sample favors English-language vendors and WordPress tools. Four vendor stories include a related party. Two of three discussion threads share one project.",
+    "Clones, stars, reactions and feature requests cannot identify buying organizations. The lone review is self-selected. No outreach, trials, checkout or transaction verification.",
+    "Oh Dear’s 2026 tab covers Jan–Nov. Site count, weighting and raw logs unavailable for independent reproduction. No generalization to the web or to small teams.",
+    "No verified budget for this add-on, need frequency, conversion, retention, CAC or support workload. Market size remains unknown.",
+    "Public terms may change. No archived originals, checkout or live integration tests. Screenshots retain their November capture dates."
   ],
   "search_log": [
+    {
+      "query": "S1–S20",
+      "channel": "direct public page reads",
+      "outcome": "read",
+      "note": "Reopened the original URLs and checked pricing, requests, cases and incident periods."
+    },
+    {
+      "query": "https://ohdear.app/uptime-statistics",
+      "channel": "direct public page reads",
+      "outcome": "read",
+      "note": "S19 2026 tab checked against duration and site panels. Earlier total unresolved."
+    },
+    {
+      "query": "agency uptime reporting existing UptimeRobot integration client reports monthly MainWP Better Uptime multiple providers",
+      "channel": "public web search",
+      "outcome": "read",
+      "note": "S21–S22 distinguish current listing from historical constraints."
+    },
+    {
+      "query": "site:mainwp.com/kb \"Advanced Uptime Monitor\" \"one\" API selected providers monitors at a time",
+      "channel": "public web search",
+      "outcome": "no_results",
+      "note": "No conclusive current single-client aggregation specification found."
+    },
+    {
+      "query": "WP Client Reports / Pro Version Features / Reviews",
+      "channel": "direct public page reads",
+      "outcome": "read",
+      "note": "Read S23 listing and followed the S24 review permalink."
+    },
+    {
+      "query": "web agency wordpress maintenance plans \"uptime monitoring\" \"monthly report\" per month agency care price client site services",
+      "channel": "public web search",
+      "outcome": "read",
+      "note": "S25 offered service bundle. No transaction shown."
+    },
+    {
+      "query": "RFP website maintenance \"uptime monitoring\" \"monthly\" reporting maintenance reports website support filetype:pdf uptime monthly reports site:org",
+      "channel": "public web search",
+      "outcome": "no_results",
+      "note": "No verified standalone add-on purchase retained. Search scope is limited."
+    },
+    {
+      "query": "site:news.ycombinator.com \"UptimeRobot\" \"pay\" uptime paid switched monitoring free \"we use\"",
+      "channel": "public web search",
+      "outcome": "no_results",
+      "note": "No usable verification of two-provider reporting spend."
+    },
     {
       "query": "site:uptimerobot.com pricing",
       "channel": "public web search + page read",
       "outcome": "read",
-      "note": "Read plan details and inspect free/paid terms."
+      "note": "2026-11-29 archive · Read plan details and inspect free/paid terms."
     },
     {
       "query": "site:betterstack.com uptime pricing",
       "channel": "public web search + page read",
       "outcome": "read",
-      "note": "Read official pricing."
+      "note": "2026-11-29 archive · Read official pricing."
     },
     {
       "query": "site:openstatus.dev pricing",
       "channel": "public web search + page read",
       "outcome": "read",
-      "note": "Read monthly and annual pricing separately."
+      "note": "2026-11-29 archive · Read monthly and annual pricing separately."
     },
     {
       "query": "site:github.com louislam uptime-kuma issues multi user support",
       "channel": "public web search + page read",
       "outcome": "read",
-      "note": "Read repository and issue #128; do not infer current feature absence."
+      "note": "2026-11-29 archive · Read repository and issue #128; do not infer current feature absence."
     },
     {
       "query": "site.ohdear.app agencies monitoring client sites reporting",
       "channel": "public web search + opened source body",
       "outcome": "read",
-      "note": "Found existing agency features; refutes an unoccupied agency wedge."
+      "note": "2026-11-29 archive · Found existing agency features; refutes an unoccupied agency wedge."
     },
     {
       "query": "site.uptimerobot.com agency client monitoring multi user",
       "channel": "public web search + opened source body",
       "outcome": "read",
-      "note": "Read agency FAQ; differentiate brand pages from platform resale."
+      "note": "2026-11-29 archive · Read agency FAQ; differentiate brand pages from platform resale."
     },
     {
       "query": "site.instatus.com pricing status page teammates",
       "channel": "public web search + opened source body",
       "outcome": "read",
-      "note": "Read feature limits; dynamic base price remains unknown."
+      "note": "2026-11-29 archive · Read feature limits; dynamic base price remains unknown."
     },
     {
       "query": "Atlassian Statuspage pricing / Uptime Kuma remote executors #84",
       "channel": "public web search + opened source body",
       "outcome": "read",
-      "note": "Read official price page and original community request."
+      "note": "2026-11-29 archive · Read official price page and original community request."
     },
     {
       "query": "site.betterstack.com customers incident monitoring case study",
       "channel": "public web search + opened source body",
       "outcome": "read",
-      "note": "Read vendor-selected ClearMyInbox case; treat as reported adoption."
+      "note": "2026-11-29 archive · Read vendor-selected ClearMyInbox case; treat as reported adoption."
     },
     {
       "query": "site.github.com uptime monitoring false positives status issue",
       "channel": "public web search + opened source body",
       "outcome": "read",
-      "note": "Followed discovery to official Better Stack incident; no comparative failure rate."
+      "note": "2026-11-29 archive · Followed discovery to official Better Stack incident; no comparative failure rate."
     },
     {
       "query": "Oh Dear marketing retrospective URL",
       "channel": "public web search + opened source body",
       "outcome": "blocked",
-      "note": "HTTP 410; excluded from factual synthesis."
+      "note": "2026-11-29 archive · HTTP 410; excluded from factual synthesis."
     },
     {
       "query": "Oh Dear pricing / OpenStatus pricing / Better Stack pricing / Uptime Kuma repository",
       "channel": "public web search + opened source body",
       "outcome": "read",
-      "note": "Read current plan units and maintained project docs."
+      "note": "2026-11-29 archive · Read current plan units and maintained project docs."
     },
     {
       "query": "Checkly pricing, TrueLayer and Consensys cases; UptimeRobot agent setup; Oh Dear uptime cohort and There There case",
       "channel": "public web search + opened primary source bodies",
       "outcome": "read",
-      "note": "Added buyer mechanisms, adjacent workflow competition, sample limitations and related-party disclosure. No logged-in tests."
+      "note": "2026-11-29 archive · Added buyer mechanisms, adjacent workflow competition, sample limitations and related-party disclosure. No logged-in tests."
     }
   ],
   "visuals": {
-    "headline": "Demand is real. The entry case is weak.",
-    "summary": "Demand exists, but generic monitoring, agency suites and AI setup already have suppliers. Entry depends on incremental buyer value, switching cost and operating capacity.",
+    "headline": "Another uptime monitor offers little reason to switch",
+    "summary": "For two founders without a sales channel, free checks and existing client reports make entry difficult. Would agencies pay to merge two providers’ data? That remains unverified.",
     "hero_image": null,
     "journey": [
       {
-        "title": "Shared operations",
-        "caption": "People maintain services together",
+        "title": "Agency hypothesis",
+        "caption": "One client keeps two tools",
         "icon": "team",
         "claim_ids": [
-          "C1"
+          "C14"
         ]
       },
       {
-        "title": "Add monitors",
-        "caption": "Each person manages their monitors",
+        "title": "Compare sources",
+        "caption": "Align the reporting window",
         "icon": "monitor",
         "claim_ids": [
-          "C1"
+          "C14"
         ]
       },
       {
-        "title": "Notify the team",
-        "caption": "Notification settings should stay safe",
+        "title": "Flag missing data",
+        "caption": "Keep unknown periods visible",
         "icon": "bell",
         "claim_ids": [
-          "C1"
+          "C11",
+          "C14"
         ]
       },
       {
-        "title": "Bound permissions",
-        "caption": "Who may change which resources?",
+        "title": "Review by client",
+        "caption": "Test isolation and net savings",
         "icon": "lock",
         "claim_ids": [
-          "C1"
+          "C14",
+          "C20"
         ]
       }
     ],
     "highlights": [
       {
         "dimension": "demand",
-        "title": "A real adoption trigger",
-        "caption": "An unnoticed outage prompted adoption; payment to a new entrant is unproven.",
+        "title": "Payment remains unknown",
+        "caption": "One review describes client reports. No verified add-on purchase.",
         "claim_ids": [
-          "C9"
+          "C20"
         ]
       },
       {
         "dimension": "competition",
-        "title": "Agency wedge is occupied",
-        "caption": "Named vendors already cover client access, branding and reports.",
+        "title": "Suppliers cover reporting",
+        "caption": "Two WordPress tools list monitor integrations and client reports.",
         "claim_ids": [
-          "C8"
+          "C19"
         ]
       },
       {
         "dimension": "potential",
-        "title": "Economics before TAM",
-        "caption": "Required customers and support capacity can conflict; no defensible TAM baseline.",
+        "title": "Market size unknown",
+        "caption": "Buyer count, conversion and retention are unmeasured.",
         "claim_ids": [
-          "C7",
-          "C12"
+          "C7"
         ]
       },
       {
         "dimension": "distribution",
-        "title": "Discovery is not acquisition",
-        "caption": "Public pages show a route; owned reach and conversion remain unknown.",
+        "title": "Reach is unmeasured",
+        "caption": "One story mentions status pages. Conversion is unknown.",
         "claim_ids": [
+          "C4",
           "C13"
         ]
       },
       {
         "dimension": "risks",
-        "title": "Operations are the product",
-        "caption": "False alerts and auth maintenance outlast the dashboard build.",
+        "title": "Support could be costly",
+        "caption": "False alerts and access changes may require ongoing work.",
         "claim_ids": [
           "C11"
         ]
@@ -1159,7 +1389,7 @@
         "amount": 29,
         "currency": "USD",
         "unit": "month reference (billing cadence below)",
-        "billing_note": "Statuspage: USD 29/month on public Hobby, observed 2026-11-29; communications product, not an equivalent monitoring bundle.",
+        "billing_note": "Statuspage: USD 29/month on public Hobby, observed 2026-12-20; communications product, not an equivalent monitoring bundle.",
         "evidence_ids": [
           "E13"
         ]
@@ -1320,9 +1550,11 @@
               ]
             },
             {
-              "label": "Paid price unverified",
-              "state": "unknown",
-              "evidence_ids": []
+              "label": "Pro per team",
+              "state": "observed",
+              "evidence_ids": [
+                "E12"
+              ]
             }
           ]
         },
@@ -1351,12 +1583,90 @@
               ]
             }
           ]
+        },
+        {
+          "name": "Checkly",
+          "cells": [
+            {
+              "label": "API + browser runs",
+              "state": "observed",
+              "evidence_ids": [
+                "E23"
+              ]
+            },
+            {
+              "label": "Checks as code",
+              "state": "observed",
+              "evidence_ids": [
+                "E23"
+              ]
+            },
+            {
+              "label": "Run quotas",
+              "state": "observed",
+              "evidence_ids": [
+                "E23"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "MainWP",
+          "cells": [
+            {
+              "label": "Free monitor add-on",
+              "state": "observed",
+              "evidence_ids": [
+                "E29"
+              ]
+            },
+            {
+              "label": "Branded reports",
+              "state": "observed",
+              "evidence_ids": [
+                "E29"
+              ]
+            },
+            {
+              "label": "Pro for reports",
+              "state": "observed",
+              "evidence_ids": [
+                "E29"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "WP Client Reports",
+          "cells": [
+            {
+              "label": "WordPress plugin",
+              "state": "observed",
+              "evidence_ids": [
+                "E31"
+              ]
+            },
+            {
+              "label": "Scheduled reports",
+              "state": "observed",
+              "evidence_ids": [
+                "E31"
+              ]
+            },
+            {
+              "label": "Pro integrations",
+              "state": "observed",
+              "evidence_ids": [
+                "E31"
+              ]
+            }
+          ]
         }
       ]
     }
   },
   "analysis": {
-    "synthesis": "The decisive update: client permissions and branded reports are already supplied. A smaller segment only helps if its job, switching reason and acquisition route are different.",
+    "synthesis": "The strongest counterexample to a new reporting tool is an existing WordPress workflow. Its integrations are documented. A repeated, costly gap after using them remains unverified.",
     "segments": [
       {
         "name": "Solo / hobby",
@@ -1385,14 +1695,16 @@
       },
       {
         "name": "Agency / managed clients",
-        "buyer": "Agency owner buys; staff and clients use",
+        "buyer": "Possible buyer is an agency owner. Budget unverified",
         "trigger": "Portfolio grows; access and reporting repeat",
-        "workaround": "Oh Dear and UptimeRobot agency workflows",
-        "paid_switch": "A distinct mixed-stack job, not ordinary branding or permissions",
+        "workaround": "Native reports, WordPress plugins or manual exports",
+        "paid_switch": "One client needs two providers and measurable savings after review",
         "verdict": "Agency-only positioning is insufficient. A narrow integration remains a hypothesis.",
         "claim_ids": [
           "C8",
-          "C14"
+          "C14",
+          "C19",
+          "C20"
         ]
       }
     ],
@@ -1423,7 +1735,7 @@
         "switching_cost": "Notification configuration and retained history",
         "entrant_response": "“Team” or “private checks” alone is not novel",
         "claim_ids": [
-          "C14",
+          "C3",
           "C15"
         ]
       },
@@ -1431,7 +1743,7 @@
         "name": "Uptime Kuma",
         "wins_on": "Self-hosted control; open-source entry",
         "switching_cost": "Local data and maintenance preferences",
-        "entrant_response": "Aggregation demand does not prove SaaS demand",
+        "entrant_response": "A probe request cannot establish SaaS buying intent",
         "claim_ids": [
           "C2",
           "C10",
@@ -1472,6 +1784,26 @@
         "entrant_response": "A generic automation or AI wrapper is insufficient",
         "claim_ids": [
           "C18"
+        ]
+      },
+      {
+        "name": "MainWP",
+        "wins_on": "Managed WordPress sites and reporting",
+        "switching_cost": "Existing site lists and report templates",
+        "entrant_response": "Check whether the same report can join two providers",
+        "claim_ids": [
+          "C19",
+          "C14"
+        ]
+      },
+      {
+        "name": "WP Client Reports",
+        "wins_on": "Scheduled WordPress reports with monitoring integrations",
+        "switching_cost": "Client history and delivery preferences",
+        "entrant_response": "Compare the actual maintenance report before adding another tool",
+        "claim_ids": [
+          "C19",
+          "C20"
         ]
       }
     ],
@@ -1515,7 +1847,7 @@
       {
         "thesis": "“The category is too crowded to enter”",
         "support": "Free and bundled substitutes reduce generic pricing power",
-        "counterevidence": "An observed customer still adopted after a costly unnoticed failure",
+        "counterevidence": "A vendor story describes adoption after late detection. Cost is unverified.",
         "resolution": "Reject this team’s generic clone, not all future entrants",
         "reversal": "A documented owned channel or unmet high-value job changes the case",
         "claim_ids": [
@@ -1525,15 +1857,15 @@
         ]
       },
       {
-        "thesis": "“Agency collaboration is the gap”",
-        "support": "Public requests show access and aggregation problems",
-        "counterevidence": "Named vendors already provide client scoping and reports",
-        "resolution": "Reject the broad agency wedge; investigate a specific mixed-stack task",
-        "reversal": "Read current docs and demos: continue only if the exact workflow remains unsolved",
+        "thesis": "Do agencies need a separate reporting tool?",
+        "support": "One reviewer reports sending uptime to clients. A separate question covers two site groups.",
+        "counterevidence": "MainWP and WP Client Reports already list integrations. Changing providers could remove the join.",
+        "resolution": "Same-client reconciliation remains unverified.",
+        "reversal": "Require evidence of repeated manual work, insufficient exports and a separate budget.",
         "claim_ids": [
-          "C8",
-          "C10",
-          "C14"
+          "C14",
+          "C19",
+          "C20"
         ]
       },
       {
@@ -1552,13 +1884,15 @@
     "execution": [
       {
         "stage": "Resolve the exact job",
-        "deliverable": "Map one mixed-stack reporting task against native features, APIs and export workflows",
+        "deliverable": "Can MainWP or WP Client Reports combine two providers for one client in the same month? Check how each export handles missing data and manual review.",
         "effort": "2–3 person-days, estimate",
         "dependency": "Current public docs and versioned examples; access not assumed",
-        "gate": "Stop if a native workflow already solves it; record remaining cost if it does not",
+        "gate": "Stop if either export suffices. Otherwise, verify recurring time costs and a separate budget before building.",
         "claim_ids": [
           "C8",
-          "C14"
+          "C14",
+          "C19",
+          "C20"
         ]
       },
       {
@@ -1587,7 +1921,7 @@
         ]
       }
     ],
-    "limits": "Supply documentation is stronger than independent buyer evidence. Four vendor-published cases include one related-party example; two historical discussions share an ecosystem. Actual payment, retention, reachable-account counts and CAC remain unknown.",
+    "limits": "The sample favors English-language vendors and WordPress. One of four vendor stories involves a related party. Buyer counts, acquisition costs and support time are unknown.",
     "economics": {
       "currency": "USD",
       "paying_unit": "One paying organization",
@@ -1698,7 +2032,9 @@
             "Oh Dear: native client reporting means an agency label alone adds little."
           ],
           "evidence_ids": [
-            "E22"
+            "E10",
+            "E29",
+            "E31"
           ]
         }
       ],
@@ -1706,11 +2042,11 @@
     },
     {
       "group": "demand",
-      "title": "Demand evidence: what buyers actually changed",
-      "takeaway": "Adoption stories reveal mechanisms. They do not establish how common the problem is or what a new entrant can charge.",
+      "title": "What public accounts can establish",
+      "takeaway": "A service offer, a review and a technical request describe different tasks. None identifies the paying market for this add-on.",
       "reasoning": "Demand separates into detection, automation and coordination. A paid switch needs a cost or risk improvement at one of these points, not another feature checklist.",
-      "counterpoint": "All four stories are published by suppliers. Multiple customer names are not multiple independent research publishers; selection bias remains material.",
-      "implication": "Demand for the category is supported; payment for the proposed mixed-stack add-on remains unproven. Keep those conclusions separate.",
+      "counterpoint": "Four supplier stories include two Checkly cases and one related-party case. The independent status of the reviewer is unverified.",
+      "implication": "The sources document offers and individual accounts. Prevalence, unmet work and payment remain unknown.",
       "columns": [
         "Observed case",
         "Mechanism / interpretation",
@@ -1756,6 +2092,48 @@
           "evidence_ids": [
             "E28"
           ]
+        },
+        {
+          "cells": [
+            "Uptime Kuma #128 / #84",
+            "Role restrictions and geographically distributed checks were requested.",
+            "Two 2021 requests in one project. Reactions and clones cannot validate agency demand."
+          ],
+          "evidence_ids": [
+            "E5",
+            "E17",
+            "E14"
+          ]
+        },
+        {
+          "cells": [
+            "MainWP community",
+            "A 2022 question splits ten sites between two services.",
+            "Different site groups. No evidence of one combined client report or current limitations."
+          ],
+          "evidence_ids": [
+            "E30"
+          ]
+        },
+        {
+          "cells": [
+            "WP Client Reports",
+            "One reviewer describes sending uptime alongside maintenance work.",
+            "One 2020 review gives no frequency, payment or labor baseline."
+          ],
+          "evidence_ids": [
+            "E32"
+          ]
+        },
+        {
+          "cells": [
+            "Inspry maintenance",
+            "$199/month bundles site maintenance, monitoring and a work report.",
+            "Service offer only. Do not use it as a software budget."
+          ],
+          "evidence_ids": [
+            "E33"
+          ]
         }
       ],
       "chart": null,
@@ -1763,10 +2141,10 @@
     },
     {
       "group": "demand",
-      "title": "Problem frequency is not a revenue forecast",
-      "takeaway": "A real monitored cohort helps characterize failure duration; it does not measure the addressable software market.",
+      "title": "Oh Dear outages by event, site and time",
+      "takeaway": "Jan–Nov 2026 • Read 2026-12-20 • Only sites monitored by Oh Dear. No population or revenue estimate.",
       "reasoning": "Monitoring detects a symptom; avoided loss additionally requires a relevant check, delivered alert and timely human or automated response. These are separate dependencies.",
-      "counterpoint": "Short incidents can still be expensive for payments, and a long incident can be harmless on a low-traffic site. Duration alone cannot price value.",
+      "counterpoint": "Exact site count, site exposure times and weighting are unknown. A brief failure can still be expensive. Duration cannot price the impact.",
       "implication": "Sell a specific reliable outcome and define responsibility. Avoid unsupported claims about money saved or prevented downtime.",
       "columns": [
         "Signal",
@@ -1776,9 +2154,9 @@
       "rows": [
         {
           "cells": [
-            "Most recorded incidents are short",
-            "Alerting on every failed request could create noise; confirmation and suppression matter.",
-            "Judge useful alerts and missed events, not just minimum interval."
+            "Events · 1.9 min median",
+            "One-minute HTTP checks, confirmed from a second location. From first failure to first success.",
+            "Failures below one minute excluded. Recovery time cannot identify time spent by staff."
           ],
           "evidence_ids": [
             "E27"
@@ -1786,33 +2164,33 @@
         },
         {
           "cells": [
-            "Long incidents are uncommon by count",
-            "Count share does not equal customer loss or downtime share.",
-            "Prioritization needs business impact and recovery workflow."
+            "Sites · 67.3%",
+            "Share of monitored sites with at least one outage. Each affected site counts once.",
+            "Multiple outages can belong to one site. A site is not a paying organization."
           ],
           "evidence_ids": [
-            "E27"
+            "E34"
           ]
         },
         {
           "cells": [
-            "Sampling boundary",
-            "Sites already using a monitoring vendor are selected; exact site denominator and raw records were not collected.",
-            "No internet-wide outage rate, YoY growth, revenue or TAM is inferred."
+            "Time · 98.74% average uptime",
+            "Online time divided by observed time per site. The vendor reports a sample average.",
+            "Do not combine with event shares or infer the exact number of sites."
           ],
           "evidence_ids": [
-            "E27"
+            "E34"
           ]
         }
       ],
       "chart": {
-        "title": "Duration distribution in the vendor cohort",
+        "title": "Share of recorded outages by recovery time",
         "unit": "%",
         "maximum": 100,
-        "basis": "Oh Dear; 2,826,015 recorded outages, Jan–Nov 2026. Percentage of incidents, not sites or losses. Zero-based bars; small tails retain numeric labels.",
+        "basis": "Oh Dear · 2026 tab · Jan–Nov 2026 · 2,877,729 recorded events. Read 2026-12-20. Values are rounded event shares.",
         "items": [
           {
-            "label": "Under 1 hour",
+            "label": "Within 1 hour",
             "value": 98.8,
             "evidence_ids": [
               "E27"
@@ -1850,9 +2228,9 @@
       "rows": [
         {
           "cells": [
-            "Agency reporting: 20 clients; 15 min/client/month saved; labor USD 30/h",
-            "20 × 15 ÷ 60 × 30 = USD 150/month gross time value",
-            "At USD 79/month, only USD 71 remains before onboarding, checking output and switching costs. Willingness to pay is unknown."
+            "Assume 20 clients, USD 30/hour and USD 79/month for the tool",
+            "15 min saved per client yields USD 150/month, leaving USD 71. Five minutes yields USD 50, a USD 29 shortfall.",
+            "Need 7.9 min/client/month just to cover price before onboarding and review. Actual savings and willingness to pay unknown."
           ],
           "evidence_ids": []
         },
@@ -1932,14 +2310,16 @@
         },
         {
           "cells": [
-            "Read-only mixed-stack reporting",
-            "Preserve installed monitors; reduce consolidation work",
-            "Native reports and tool consolidation may remove the need",
-            "Conditional candidate, not a build recommendation"
+            "Two-provider report",
+            "Retain both tools for one client",
+            "MainWP or WP Client Reports may suffice. Consolidation removes the join.",
+            "Unverified. No build until exports, time lost and budget are established."
           ],
           "evidence_ids": [
-            "E22",
-            "E25"
+            "E25",
+            "E29",
+            "E30",
+            "E31"
           ]
         },
         {
@@ -1981,12 +2361,15 @@
         {
           "cells": [
             "Serviceable job",
-            "A mixed-stack report not adequately solved by native tooling",
-            "Unproven; exclude single-vendor customers already well served"
+            "One client requires both tools and a consolidated report",
+            "Unknown. Exclude cases solved by native reporting, existing plugins or a single provider."
           ],
           "evidence_ids": [
-            "E22",
-            "E25"
+            "E10",
+            "E25",
+            "E29",
+            "E30",
+            "E31"
           ]
         },
         {
@@ -2028,9 +2411,7 @@
             "A green report can falsely imply everything is healthy",
             "Show source time and unknown state; never convert missing data to uptime"
           ],
-          "evidence_ids": [
-            "E28"
-          ]
+          "evidence_ids": []
         },
         {
           "cells": [
@@ -2057,15 +2438,13 @@
             "Maintenance grows with connector versions, not only customer count",
             "Cap supported connectors; version fixtures and test rate limits"
           ],
-          "evidence_ids": [
-            "E23"
-          ]
+          "evidence_ids": []
         },
         {
           "cells": [
             "Onboarding consumes support capacity",
             "Growth can exhaust labor before steady-state break-even",
-            "At 2 h onboarding × 10 new accounts, only 20 of 40 h remain: 120 existing accounts at 10 min each"
+            "40 h less 10 × 2 h leaves 20 h. At 10 min each, capacity is 120 closing accounts including 10 new and 110 retained."
           ],
           "evidence_ids": []
         }

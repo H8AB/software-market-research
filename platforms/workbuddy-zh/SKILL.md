@@ -1,5 +1,5 @@
 ---
-name: h8ab-software-market-research-zh
+name: software-market-research-zh
 display_name: 软件市场决策分析
 display_name_zh: 软件市场决策分析
 display_name_en: Software Market Research
@@ -7,7 +7,7 @@ description: 面向软件开发者调研市场需求、竞争和进入机会，�
 description_zh: 调研软件需求与竞争，判断值不值得做，用图表报告说明切入方向、投入条件与风险。
 description_en: Research software markets and turn public evidence into visual build decisions, entry options and operating scenarios.
 version: "0.6.1"
-author: H8AB
+author: software-market-research contributors
 license: MIT
 examples_zh:
   - 我想做一个面向小团队的网站监控工具，两个人开发，值得做吗？请用中文图表报告说明。
@@ -67,12 +67,11 @@ examples_en:
 
     python3 <技能目录>/scripts/research.py init <新目录> --topic "软件类别" --stage idea --market "目标市场" --language zh
 
-已有软件使用 `--stage existing`。由智能体根据研究填写数据，普通用户不必理解 JSON。然后执行：
+已有软件使用 `--stage existing`。智能体自行填写数据，一次完成校验与导出。
 
-    python3 <技能目录>/scripts/research.py validate <研究目录>/research.json --strict
-    python3 <技能目录>/scripts/research.py render <研究目录>/research.json --out <新报告目录>
+    python3 <技能目录>/scripts/research.py render <研究目录>/research.json --strict
 
-使用新的输出目录，保留用户原文件。交付以 HTML 链接或可打开文件为先，Markdown、证据 CSV 和研究 JSON 为附加材料。没有执行环境时如实说明未生成 HTML，不把文字草稿称作已验证报告。
+默认在研究文件旁自动新建报告目录，保留旧报告。先给结论和 `report` 指向的一个 HTML 链接，再用一句话说清下一步与关键局限。首屏保留日期、样本范围和决定性假设，完整来源置于附录。建议暂停时，先写明什么证据能改变判断。用户无需操作命令或准备资料清单。没有执行环境时如实说明未生成 HTML。
 
 完成前打开实际 HTML，检查图表标签、引用、移动端横向图、默认可见附录、结尾和版本。机械校验只能证明结构与算术，不证明来源独立性或商业可行性。
 

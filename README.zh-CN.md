@@ -1,16 +1,18 @@
-[下载最新完整中文报告](https://github.com/H8AB/software-market-research/releases/latest/download/report.zh-CN.html) · [中英文报告资料包](https://github.com/H8AB/software-market-research/releases/latest/download/market-research-reports.zip)
-
-HTML 内置所有图表、截图、分析与来源，默认完整展示，支持离线阅读和打印。技能安装 ZIP 与报告资料包分别提供。
-
 # Software Market Research
 
-**帮助软件开发者决定：值不值得做；如果值得，怎么做。**
+**帮开发者判断软件值不值得做，下一步怎么做。**
 
-面向 Codex、Claude Code / Claude、WorkBuddy 的开源 Agent Skill。研究已有软件或待开发的产品，把需求、竞争、市场潜力和团队资源转成开发决策，输出简洁、图文结合的 HTML 报告。
+[English](README.md) · [按平台设置](docs/INSTALL.md) · [直接读中文示例](examples/uptime-report/report.zh-CN.md)
 
-**默认直接检索公开信息、完成分析并给结论。** 访谈、私有经营数据与后续实验是可选补充，出报告不以这些条件为前提。结论可以有明确适用条件，但不会把“还需要调研”当作全部交付。
+## 直接说出你的想法
 
-[English](README.md) · [设计与路线（英文）](docs/PLAN.md) · [平台安装（英文）](docs/INSTALL.md) · [报告示例](examples/uptime-report/report.md) · [HTML 示例源码](examples/uptime-report/report.html)
+> 用软件市场调研技能帮我判断，两个人做面向小型代理商的网站监控工具，值得吗？
+
+也可以提供已有产品的公开链接。目标用户、地区和团队情况按需补充。在已打开本项目的智能体中，若尚未启用技能，可直接让它阅读 [SKILL.md](skills/software-market-research/SKILL.md) 后开始。在线调研需要宿主具备浏览能力。智能体负责收集证据、整理数据和生成报告。
+
+**只想看效果**，直接用浏览器打开本地[中文版 HTML](examples/uptime-report/report.zh-CN.html) 或[英文版 HTML](examples/uptime-report/report.en.html)，无需安装。先看结论、适用范围和下一步。想复算时点“成本与假设”，想核对证据时点“来源”。
+
+GitHub 上也可下载[发布版中文报告](https://github.com/H8AB/software-market-research/releases/latest/download/report.zh-CN.html)或[完整资料包](https://github.com/H8AB/software-market-research/releases/latest/download/market-research-reports.zip)。发布版可能早于本地示例，以报告顶部的研究日期为准。
 
 ## 报告回答什么
 
@@ -24,60 +26,40 @@ HTML 默认**图表和分析图解为主、文字为辅**：决策流程图、�
 
 ![公开资料示例报告预览](examples/report-preview.png)
 
-## 快速使用
-
-Python 3.9+ 只用于本地脚本；研究由宿主智能体及其搜索/浏览能力完成。无需本项目专属 API 密钥或付费服务。
-
-```sh
-git clone https://github.com/H8AB/software-market-research.git
-cd software-market-research
-
-# 安装到你选定的项目；已有同名技能时会拒绝覆盖
-python3 tools/install.py codex --project /path/to/your-project
-# Claude Code 使用：python3 tools/install.py claude --project /path/to/your-project
-```
-
-在目标项目开启新会话后，用自然语言调用：
+## 在智能体中使用
 
 > 使用 software-market-research，调研面向国内 10–50 人设计工作室的客户交付管理软件。我是两人开发团队，先判断值不值得做；如果值得，给最小版本、定价假设和首批客户路线。输出简洁、图文结合的中文 HTML 报告，详细证据放附录。
 
-Codex 可用 `$software-market-research`；Claude Code 可用 `/software-market-research`。已有产品任务请提供公开链接与希望解决的市场决策；缺少内部经营数据时只分析公开信息，不猜收入和留存。
+Codex 可用 `$software-market-research`，Claude Code 可用 `/software-market-research`，中文 WorkBuddy 版名为“软件市场决策分析”。首次设置只需选择对应平台，详见[安装说明](docs/INSTALL.md)。
 
-WorkBuddy 使用专用 ZIP；Claude 网页/支持技能的客户端使用 standard ZIP。参见 [安装说明](docs/INSTALL.md)，不要把 Claude Code 的本地文件夹安装当成 Claude 网页上传。
+运行 `python3 tools/package_workbuddy_zh.py`，只选输出指向的 `-share.zip`。若检测到旧包，请保留原件，改用 `--share --out runs/portable` 写入新目录。已有条目只能使用[原标识升级流程](docs/INSTALL.md#updating-an-existing-workbuddy-listing)生成并校验的 `-upgrade.zip`。不要从旧目录按文件名猜测用途。
 
-```sh
-python3 tools/package_skill.py
-# dist/software-market-research-0.6.1-standard.zip
-# dist/software-market-research-0.6.1-workbuddy.zip
-```
+## 可选的本地导出
 
-## 本地报告工具
+[网站监控示例](examples/uptime-scan.zh-CN.json) 对照 25 个公开来源，比较 10 个方案。[复核记录](examples/uptime-validation.md)说明了哪些证据会改变结论。
 
-```sh
-# 新建空白研究任务；as-of 为用户当地日期
+已有完成的研究数据时，可以用 Python 3.9+ 一次校验并导出。
+
+~~~sh
+python3 skills/software-market-research/scripts/research.py render examples/uptime-scan.zh-CN.json --strict
+~~~
+
+打开输出中 `report` 指向的 HTML。重复运行会新建目录，保留旧报告。需要指定目录时加 `--out`。公开检索由智能体完成，脚本本身不会联网调研。
+
+### 可选的命令行示例
+
+[设计和路线](docs/PLAN.md) · [证据与图片约定](skills/software-market-research/references/evidence-contract.md) · [按平台安装](docs/INSTALL.md)
+
+已有项目可直接跳过下载。新建研究目录时可指定地区和语言。
+
+~~~sh
+git clone https://github.com/H8AB/software-market-research.git
+cd software-market-research
 python3 skills/software-market-research/scripts/research.py init runs/my-market \
-  --topic "软件类别" --stage idea --market "目标地区" --as-of 2026-11-28
+  --topic "客户交付软件" --stage idea --market "中国" --language zh
+~~~
 
-# 智能体按证据约定填充 research.json，然后检查并导出
-python3 skills/software-market-research/scripts/research.py validate runs/my-market/research.json
-python3 skills/software-market-research/scripts/research.py render runs/my-market/research.json --out runs/my-market/report
-```
-
-生成 `report.html`、`report.md` 和 `evidence.csv`；原始 `research.json` 是证据索引。`visuals` 存放图解短注、竞品图片和有来源的价格点，图片路径相对 research.json 所在目录。输出目录若含同名文件会拒绝覆盖。`validate --strict` 会把警告视为失败；新建空任务出现警告是预期行为。
-
-随包提供 AI 概念封面和统一图标；示例补有 4 张官网截图，逐张标明来源与日期。概念图不冒充产品界面。图片支持 PNG/JPEG/WebP，自定义插画可替换默认封面。格式见 [视觉内容约定](skills/software-market-research/references/evidence-contract.md)。
-
-脚本**不会自行搜索网页或调用模型**。若宿主只能阅读文件，可以依照技能做文本报告；若无法联网，必须标记离线和资料缺口。
-
-## 试跑案例
-
-[网站监控市场决策示例](examples/uptime-scan.zh-CN.json) 读取了 20 个公开来源、覆盖 8 个产品。它不是完整市场调查，`demo: true`，结论是**不建议两人团队再做同质化通用监控产品**，并解释免费替代、差异和获客条件。报告保留历史用户需求、价格冲突和缺失的规模数据；更窄方向的实验只是可选后续。
-
-```sh
-python3 skills/software-market-research/scripts/research.py validate examples/uptime-scan.json --strict
-python3 skills/software-market-research/scripts/research.py render examples/uptime-scan.json --out runs/example-report
-# 用浏览器打开 runs/example-report/report.html
-```
+让智能体按证据约定填写 `research.json`，再用上面的 `render` 命令导出。需要单独校验时，运行 `python3 skills/software-market-research/scripts/research.py validate runs/my-market/research.json --strict`。草稿缺少证据时会报告警告。
 
 ## 证据与边界
 
@@ -119,6 +101,4 @@ v0.6.0 补充客户付费触发、迁移成本、竞争回应、渠道阻力、�
 
 完整示例现有 19 个章节，新增来源集中度、判断状态、单账户贡献拆解、24 个月交付工时和累计预算曲线。市场筛选、风险链和策略对照采用不同结构；所有情景都标明假设，超容量后的路径以虚线展示。单月盈亏平衡与累计回本分别处理。
 
-[下载中文 WorkBuddy 技能包](https://github.com/H8AB/software-market-research/releases/download/v0.6.1/software-market-research-0.6.1-workbuddy-zh.zip)，显示名为“软件市场决策分析”，默认中文，和开源主版本共用计算及导出代码。市场上传审核与宿主内实际研究验收是不同环节。
-
-中文版 0.6.1 已于 2026 年 11 月 30 日提交 WorkBuddy 审核，名称为“软件市场决策分析”。平台提示预计 7 个工作日内出结果；目前尚未公开上架。[提交记录](platforms/workbuddy-zh/submission.json)。
+[中文 WorkBuddy 版](platforms/workbuddy-zh/SKILL.md)默认用中文回答，和主版本共用计算及导出代码。

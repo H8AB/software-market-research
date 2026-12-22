@@ -4,17 +4,21 @@
 
 A portable Agent Skill for Codex, Claude Code / Claude, and WorkBuddy. It researches public information and turns demand, competition, market potential, distribution, and team constraints into a build decision.
 
-[中文](README.zh-CN.md) · [Install](docs/INSTALL.md) · [Design](docs/PLAN.md) · [Releases](https://github.com/H8AB/software-market-research/releases/latest)
+[中文](README.zh-CN.md) · [Set up your agent](docs/INSTALL.md) · [Releases](https://github.com/H8AB/software-market-research/releases/latest)
 
-[![Selected v0.6.1 figures: delivery capacity, cumulative budget and contribution bridge](examples/report-preview.png)](https://github.com/H8AB/software-market-research/releases/latest)
+## Start with one question
 
-This image is a **selected-figure preview**, not the complete report. Use the HTML downloads below for all analysis and sources.
+> Use software-market-research. Should two developers build an uptime monitor for small agencies?
 
-## Read the complete example
+An idea or a public product link is enough to start. Add a target customer, market or constraint if it matters. In a workspace with this repository, ask the agent to read [SKILL.md](skills/software-market-research/SKILL.md) if the skill isn't enabled. The agent handles research and export. You get a recommendation, a next step and one HTML file. Public research requires a host with browsing access.
 
-**[Download English HTML](https://github.com/H8AB/software-market-research/releases/latest/download/report.en.html)** · **[下载中文 HTML](https://github.com/H8AB/software-market-research/releases/latest/download/report.zh-CN.html)** · **[Complete report bundle](https://github.com/H8AB/software-market-research/releases/latest/download/market-research-reports.zip)**
+**Try the current example locally** · [English HTML](examples/uptime-report/report.en.html) · [中文 HTML](examples/uptime-report/report.zh-CN.html) · [Read on GitHub](examples/uptime-report/report.en.md)
 
-Download the HTML and open it in a browser. It includes all charts, images, analysis and source records offline. The bundle adds both languages, research JSON, original referenced images, Markdown, evidence CSV and SHA-256 checksums. Skill installation ZIPs are separate; they do not contain this research example. Historical versioned reports remain snapshots of earlier releases.
+Open the local HTML directly in a browser. Start with the decision, scope, limits and next step. Jump to **Costs & assumptions** to check the numbers or **Sources** for the full record. No Python or account is needed to read it.
+
+[![Selected example figures](examples/report-preview.png)](examples/uptime-report/report.en.md)
+
+The preview shows selected charts. For a packaged release, download [English HTML](https://github.com/H8AB/software-market-research/releases/latest/download/report.en.html), [中文 HTML](https://github.com/H8AB/software-market-research/releases/latest/download/report.zh-CN.html) or the [offline bundle](https://github.com/H8AB/software-market-research/releases/latest/download/market-research-reports.zip). Releases can predate the working example. Check the research date in the header.
 
 ## Visual analysis, short annotations
 
@@ -36,23 +40,13 @@ A standard report must explain why a buyer would switch, how incumbents already 
 
 Unknown market counts stay unknown. A planning model can still show whether required customers exceed support capacity, how price and workload affect break-even, and the acquisition budget left after onboarding. Assumptions, units and omitted costs are visible. Legacy reports without this analysis remain readable and receive a quick-scan warning.
 
-## Quick start
-
-~~~sh
-git clone https://github.com/H8AB/software-market-research.git
-cd software-market-research
-python3 tools/install.py codex --project /path/to/your-project
-# Claude Code:
-python3 tools/install.py claude --project /path/to/your-project
-~~~
-
-Start a new session in the target project. Invoke $software-market-research in Codex, /software-market-research in Claude Code, or ask for the skill by name.
+## Use with an agent
 
 > Research client-delivery software for 10–50-person design studios in the UK. We are a two-person team. Is it worth building? If so, identify a wedge, minimum product, pricing hypothesis, and first-customer route. Deliver a visual HTML decision report with charts, a flowchart, a mind map, and concise annotations.
 
-Repository documentation and the default example are English-first. Reports follow the requested language; a separate Chinese example is included.
+In Codex use `$software-market-research`, in Claude Code use `/software-market-research`, or ask your host for the skill by name. Choose just your host in [setup instructions](docs/INSTALL.md). Reports follow the requested language.
 
-## Packages
+## Packages for maintainers
 
 ~~~sh
 python3 tools/package_skill.py
@@ -62,33 +56,34 @@ Upload the standard ZIP through Claude's custom-skill flow, or install the canon
 
 The packages share one skill source. Client installation behavior for WorkBuddy and Claude has not yet been acceptance-tested; package checks do not establish host behavior.
 
-The [Chinese WorkBuddy edition](platforms/workbuddy-zh/SKILL.md) defaults to Chinese and shares the canonical Python runtime. Build it with `python3 tools/package_workbuddy_zh.py`, or download [the Chinese package](https://github.com/H8AB/software-market-research/releases/download/v0.6.1/software-market-research-0.6.1-workbuddy-zh.zip). Its marketplace identifier is `h8ab-software-market-research-zh`; it is distinct from the English-first standard package. Version 0.6.1 was submitted to WorkBuddy on November 30, 2026 and is **in review, not publicly listed**. See the [submission record](platforms/workbuddy-zh/submission.json).
+The [Chinese WorkBuddy edition](platforms/workbuddy-zh/SKILL.md) uses the same Python runtime. Run `python3 tools/package_workbuddy_zh.py` and use the printed `-share.zip` from `dist/share/`. No account or registration record is needed. If you have older builds, follow the [isolated build instructions](docs/INSTALL.md#workbuddy).
 
-## Run the example
+Maintaining an existing listing? Use the [private upgrade procedure](docs/INSTALL.md#updating-an-existing-workbuddy-listing) to preserve its registered identifier. Keep that archive separate from public downloads.
 
-Python 3.9+, standard library only. The host agent performs research; the scripts do not search the web or call a model.
+## Optional local export
+
+The [current example](examples/uptime-scan.json) covers 10 alternatives for small teams and agencies. [Review the evidence](examples/uptime-validation.md) behind the conditional stop decision. For a fresh export of completed data, one command validates and renders with Python 3.9+ and the standard library.
 
 ~~~sh
-python3 skills/software-market-research/scripts/research.py validate examples/uptime-scan.json --strict
-python3 skills/software-market-research/scripts/research.py render examples/uptime-scan.json --out runs/monitoring
+python3 skills/software-market-research/scripts/research.py render examples/uptime-scan.json --strict
 ~~~
 
-Open runs/monitoring/report-v0.6.1.en.html. The [public-source example](examples/uptime-scan.json) compares eight monitoring alternatives across solo developers, small SaaS teams and agencies. It recommends against an undifferentiated general monitoring product under the stated two-person-team assumptions. The report defines five buyer jobs, compares entry alternatives, explains buyer value and workload units, and audits four vendor-published cases (one related-party). It also finds that the obvious agency wedge already has suppliers. This is a targeted demonstration, not a full market census.
+Open the path in `report`. The default output is a new folder beside the JSON. Repeating the command preserves earlier reports. Supply `--out` for a specific destination. For a new topic, ask your agent the question directly. The scripts alone can create a draft and render completed research, but do no web research.
 
-The 19-section example now includes source-concentration and claim-status charts, a contribution bridge, 24-month delivery/budget trajectories, qualification gates, risk chains and entry-option lanes. In a controlled planning comparison, raising price reaches monthly break-even in the same month that delivery capacity is breached. Reducing onboarding load avoids that breach, but accumulated investment remains unrecovered within the modeled horizon. These are explicitly assumed scenarios, not observed demand or forecasts. Full monthly rows and cost boundaries remain visible in the appendix.
+### Optional command-line example
 
-For Chinese, render examples/uptime-scan.zh-CN.json into a different directory. The generated filename ends in .zh-CN.html.
+[Project design](docs/PLAN.md) · [Evidence and images](skills/software-market-research/references/evidence-contract.md) · [Host setup](docs/INSTALL.md)
 
-## Start new research
+Skip the first two commands if you already have the project. Pick a new folder for each research draft.
 
 ~~~sh
+git clone https://github.com/H8AB/software-market-research.git
+cd software-market-research
 python3 skills/software-market-research/scripts/research.py init runs/my-market \
   --topic "Software category" --stage idea --market "UK" --language en
 ~~~
 
-Have the host agent populate research.json using the [evidence contract](skills/software-market-research/references/evidence-contract.md), then validate and render it.
-
-The output includes a versioned HTML report, report.html, detailed Markdown, and evidence CSV. PNG/JPEG/WebP assets are embedded for offline use. Existing output files and installed skills are not overwritten.
+Have the agent complete `research.json` before rendering. To check it separately, run `python3 skills/software-market-research/scripts/research.py validate runs/my-market/research.json --strict`. Expect warnings on an empty draft.
 
 ## Evidence and limitations
 
@@ -107,7 +102,7 @@ python3 tools/package_skill.py
 python3 tools/package_workbuddy_zh.py
 ~~~
 
-After changing the renderer or sample, run `python3 tools/build_examples.py` and `python3 tools/build_preview.py`. The latter creates the current preview SVG from the same chart functions; rasterize it to `examples/report-preview.png` for the repository image. See [scenario dynamics](skills/software-market-research/references/scenario-dynamics.md) for equations and chart semantics.
+Run `python3 tools/build_examples.py` to refresh only the nine unversioned files. Use `--check current` to compare fresh renders and `--check snapshots` to verify historical HTML against [reviewed SHA-256 pins](examples/uptime-snapshots.json). Plain `--check` runs both. Refresh the pins only when deliberately archiving a release. The current bundle uses verified unversioned files and records the research date separately from the renderer version. Use `python3 tools/package_reports.py --out runs/current` for a local build. Refresh the preview SVG with `python3 tools/build_preview.py` if the selected charts change. See [scenario dynamics](skills/software-market-research/references/scenario-dynamics.md) for equations and chart semantics.
 
 CI exercises Linux and Windows with Python 3.9 and 3.12. [Behavioral acceptance cases](tests/behavioral-cases.json) are manual cases, not completed automated model evaluations.
 

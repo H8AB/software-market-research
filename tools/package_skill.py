@@ -11,18 +11,36 @@ SKILL = ROOT / "skills" / "software-market-research"
 VERSION = json.loads((SKILL / "assets" / "version.json").read_text(encoding="utf-8"))["version"]
 
 
+def skill_files(root):
+    """Package only reviewed runtime resources, never a recursive workspace dump."""
+    files = (
+        "LICENSE", "SKILL.md", "agents/openai.yaml",
+        "assets/report-cover.png", "assets/research-template.json",
+        "assets/version.json", "assets/visual-provenance.json",
+        "references/decision-depth.md", "references/evidence-contract.md",
+        "references/market-sizing.md", "references/report-completeness.md",
+        "references/research-playbook.md", "references/scenario-dynamics.md",
+        "scripts/analysis_depth.py", "scripts/decision_dynamics.py",
+        "scripts/report_depth.py", "scripts/report_diagrams.py",
+        "scripts/report_dossier.py", "scripts/report_dynamics.py",
+        "scripts/report_html.py", "scripts/research.py",
+    )
+    paths = sorted(root / name for name in files)
+    for path in paths:
+        if root.is_symlink() or path.parent.is_symlink() or path.is_symlink() or not path.is_file():
+            raise ValueError("Expected a regular skill file: " + path.relative_to(root).as_posix())
+    return paths
+
+
 def build(out):
     out = Path(out)
+    paths = skill_files(SKILL)
     out.mkdir(parents=True, exist_ok=True)
-    paths = sorted(p for p in SKILL.rglob("*") if p.is_file()
-                   and "__pycache__" not in p.parts and p.suffix != ".pyc")
     results = []
     for platform in ("standard", "workbuddy"):
         target = out / f"software-market-research-{VERSION}-{platform}.zip"
         with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as archive:
             for path in paths:
-                if path.is_symlink():
-                    raise ValueError("Skill packages must not contain symlinks")
                 data = path.read_bytes()
                 if path.suffix in ('.md', '.json', '.yaml', '.yml', '.py', '.txt') or path.name == 'LICENSE':
                     data = data.replace(b'\r\n', b'\n')

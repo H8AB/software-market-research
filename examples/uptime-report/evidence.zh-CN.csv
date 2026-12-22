@@ -1,29 +1,35 @@
 ﻿id,kind,dimension,observation,period,limitations,source_id,source_url
-E1,fact,competition,免费套餐列有 50 个监控与 5 分钟间隔；付费 Solo 提供更短间隔。,网页观察日 2026-11-28,以套餐页为准；不据此判断告警准确率。,S1,https://uptimerobot.com/pricing/
-E2,fact,competition,个人项目免费档列出 10 个监控/心跳和 1 个状态页。,网页观察日 2026-11-28,免费资格按厂商表述；不是使用或付费规模证据。,S2,https://betterstack.com/pricing
-E3,fact,competition,Starter 标价 USD 30/月；年付 USD 300/年，折合 25/月。,网页观察日 2026-11-28,两种计费方式分开记录；税费和额外功能费用未在结账页验证。,S3,https://www.openstatus.dev/pricing
-E4,fact,competition,项目提供可自行部署的监控工具与 Docker 部署说明。,网页观察日 2026-11-28,自托管仍需承担服务器、升级、备份与维护成本，未量化。,S4,https://github.com/louislam/uptime-kuma
-E5,fact,demand,请求者描述与朋友共管服务时，希望限制其他人的监控和通知修改权限。,2021-07-30 原始请求；2026-01-13 置顶维护说明；2026-11-28 访问,这是 2021 年起的公开请求，有明显自选择偏差；不能推出当下目标客群占比或付费需求。,S5,https://github.com/louislam/uptime-kuma/issues/128
-E6,fact,risks,同页免费功能列表与后面的 SSL 付费说明出现口径差异。,网页观察日 2026-11-28,未对登录后功能和套餐配置做验证，应在采购或对比前再核实。,S1,https://uptimerobot.com/pricing/
-E7,fact,competition,访问时套餐对比表列出 Solo 起价 USD 108/年；页面基础 Solo 档含 10 个监控。,网页观察日 2026-11-28,年付折算为 USD 9/月；与其他产品的配额不同，税费与结账总价未核实。,S1,https://uptimerobot.com/pricing/
-E8,fact,competition,访问时官方定价 FAQ 列出免费 Hobby 档：1 个监控、1 个状态页，最短 10 分钟检查间隔。,网页观察日 2026-11-28,公开套餐描述，不代表登录实测；与付费 Starter 的配额和功能不同。,S3,https://www.openstatus.dev/pricing
-E9,fact,competition,代理商方案包括限定客户访问范围、网站分组与按客户路由告警。,2026-11-29,公开描述；未验证体验质量、采用规模或实际经济价值。,S6,https://ohdear.app/for/web-agencies
-E10,fact,competition,客户月报可设置品牌样式与接收人；保留服务商品牌标记。,2026-11-29,公开描述；未验证体验质量、采用规模或实际经济价值。,S7,https://ohdear.app/features/client-reporting
-E11,fact,competition,Team 宣传最多 100 个品牌状态页；Scale 宣传不限数量。,2026-11-29,公开描述；未验证体验质量、采用规模或实际经济价值。,S8,https://uptimerobot.com/agency/
-E12,fact,competition,Starter 列出 15 个监控与 5 位成员；付费档增加配额、更短检测间隔和访问控制。,2026-11-29,公开描述；未验证体验质量、采用规模或实际经济价值。,S9,https://instatus.com/pricing
-E13,fact,competition,公开页 Hobby 为 29 美元/月；免费档含 100 订阅者、25 组件；更高档提供受众和治理功能。,2026-11-29,公开描述；未验证体验质量、采用规模或实际经济价值。,S10,https://www.atlassian.com/software/statuspage/pricing
-E14,fact,demand,用户提出由多地点远程执行器向中心汇总检测的诉求。,2021-07-19 request; accessed 2026-11-29,与权限讨论来自同一生态的历史诉求；无法据此估计普及率或预算。,S11,https://github.com/louislam/uptime-kuma/issues/84
-E15,fact,demand,具名创始人描述未及时发现 API 故障后采用监控；其他创业产品的状态页影响了选择。,Case updated 2026-08-10; accessed 2026-11-29,厂商选取的客户叙述，非独立收益核验或付费证明。,S12,https://betterstack.com/customers/clearmyinbox/
-E16,fact,risks,服务商披露网络事故引发单区域误报，并建议使用多区域监控。,Incident 2026-10-21; accessed 2026-11-29,一次事故说明一种运行风险，不能代表该厂商整体误报率。,S13,https://status.betterstack.com/incident/1097882
-E17,fact,risks,2026 年 1 月维护者说明正在考虑认证架构调整，并面临审核和维护约束。,Maintainer note 2026-01-13; accessed 2026-11-29,路线意向不等于功能已交付，也不是可靠上线时间。,S5,https://github.com/louislam/uptime-kuma/issues/128
-E18,fact,risks,代理商 FAQ 区分为客户提供监控与通过合作模式转售监控平台。,2026-11-29,产品定位说明，不是法律意见或已确认的集成协议。,S8,https://uptimerobot.com/agency/
-E19,fact,competition,响应者许可显示 34 与 29 美元月度金额及账期切换；页面另列附加收费。,2026-11-29,不同账期的许可金额，不等于完整团队总报价。,S2,https://betterstack.com/pricing
-E20,fact,competition,付费套餐列出不限团队成员；高档提供私有检测点，另列去品牌选项费用。,2026-11-29,公开描述；未验证体验质量、采用规模或实际经济价值。,S3,https://www.openstatus.dev/pricing
-E21,fact,competition,当前仓库文档列出多个状态页与域名映射。,2026-11-29,公开描述；未验证体验质量、采用规模或实际经济价值。,S4,https://github.com/louislam/uptime-kuma
-E22,fact,competition,套餐按监控网站数分档，包含不限用户；功能组合覆盖代理商运营。,2026-11-29,公开描述；未验证体验质量、采用规模或实际经济价值。,S14,https://ohdear.app/pricing
-E23,fact,competition,Checkly 提供 API、Playwright 监控，按运行量计量，并提供监控即代码工具。,2026-11-29,Current product and quota structure; billing-toggle totals are not an equivalent-cost quote.,S15,https://www.checklyhq.com/pricing/
-E24,fact,demand,TrueLayer 案例称，选择 Checkly 的原因包括 Terraform 自动化与按标签路由 PagerDuty；监控投入时间据称减少 60%。,2026-11-29,"Vendor-selected customer story; reported outcomes, no independent invoice or causal audit.",S16,https://www.checklyhq.com/case-study/truelayer/
-E25,fact,demand,Consensys 案例称，将合成监控整合到 Checkly，并保留自托管可观测系统；相关监控账单据称下降 40%。,2026-11-29,Vendor-selected enterprise case; not representative of small teams.,S17,https://www.checklyhq.com/case-study/consensys/
-E26,fact,competition,UptimeRobot 文档已提供智能体辅助设置，并说明免费方案可商用：50 个监控、5 分钟间隔。,2026-11-29,"Published/updated 2026-07-29; setup flow inspected as documentation, not executed.",S18,https://uptimerobot.com/blog/your-ai-agent-can-now-set-up-uptime-monitoring-no-signup-required/
-E27,fact,demand,"Oh Dear 公布的 2026 年 1—11 月受监控样本包含 2,826,015 次故障：98.8% 在 1 小时内结束，0.8% 持续 1—6 小时，0.4% 超过 6 小时。",2026-01 to 2026-11,"Vendor monitored-site cohort, January–November 2026; selected population, unaudited raw data, not a census or spending dataset.",S19,https://ohdear.app/uptime-statistics
-E28,fact,demand,There There 案例描述：内部健康检查正常，但服务器从外部不可达；页面披露了双方共同创始人的关联。,2026-11-29,Related-party example: the quoted Spatie founder is also an Oh Dear co-founder. Not independent buyer validation.,S20,https://ohdear.app/case-studies/there-there
+E1,fact,competition,免费档列出 50 个监控、每 5 分钟检测，允许个人及商业使用。Solo 为 60 秒。,2026-12-20,页面配额，未实测性能和资格。,S1,https://uptimerobot.com/pricing/
+E2,fact,competition,个人项目免费档列出 10 个监控/心跳和 1 个状态页。,2026-12-20,免费资格按厂商表述；不是使用或付费规模证据。,S2,https://betterstack.com/pricing
+E3,fact,competition,Starter 标价 USD 30/月；年付 USD 300/年，折合 25/月。,2026-12-20,两种计费方式分开记录；税费和额外功能费用未在结账页验证。,S3,https://www.openstatus.dev/pricing
+E4,fact,competition,项目提供可自行部署的监控工具与 Docker 部署说明。,2026-12-20,自托管仍需承担服务器、升级、备份与维护成本，未量化。,S4,https://github.com/louislam/uptime-kuma
+E5,fact,demand,2021-07-30 一位与朋友共管服务的用户提出角色权限请求，希望朋友能新增监控，不能改删他人监控或修改通知。,2021-07-30,仅一条权限请求。无法验证代理商白标报告需求、普遍性或购买意愿。,S5,https://github.com/louislam/uptime-kuma/issues/128
+E6,fact,risks,免费档列表出现 SSL 和域名到期条目，对比文字提示 SSL 监控需要付费。,2026-12-20,图标或检查类型差异可能造成歧义，免费资格未确认。,S1,https://uptimerobot.com/pricing/
+E7,fact,competition,访问时套餐对比表列出 Solo 起价 USD 108/年；页面基础 Solo 档含 10 个监控。,2026-12-20,年付折算为 USD 9/月；与其他产品的配额不同，税费与结账总价未核实。,S1,https://uptimerobot.com/pricing/
+E8,fact,competition,访问时官方定价 FAQ 列出免费 Hobby 档：1 个监控、1 个状态页，最短 10 分钟检查间隔。,2026-12-20,公开套餐描述，不代表登录实测；与付费 Starter 的配额和功能不同。,S3,https://www.openstatus.dev/pricing
+E9,fact,competition,Oh Dear 列出按站点授权访客、标签分组和分站点路由。,2026-12-20,未实测客户隔离或使用情况。,S6,https://ohdear.app/for/web-agencies
+E10,fact,competition,按监控项启用上月月报，最多 5 位收件人。可加标志和品牌色，仍有厂商署名。,2026-12-20,可定制品牌，完整白标、实际送达与跨平台合并均未验证。,S7,https://ohdear.app/features/client-reporting
+E11,fact,competition,UptimeRobot 的 Team 最多 100 个白标状态页，Scale 不限数量。,2026-12-20,状态页不能证明具备客户月报流程。,S8,https://uptimerobot.com/agency/
+E12,fact,competition,Instatus 免费档列出 15 个监控、5 名团队成员、2 名值班人员。Pro 每团队按月 20 美元，年付月均 15 美元。,2026-12-20,核对页首及年付对照，未核实附加费用与结算。,S9,https://instatus.com/pricing
+E13,fact,competition,公开页 Hobby 为 29 美元/月；免费档含 100 订阅者、25 组件；更高档提供受众和治理功能。,2026-12-20,公开描述；未验证体验质量、采用规模或实际经济价值。,S10,https://www.atlassian.com/software/statuspage/pricing
+E14,fact,demand,#84 请求多地远程执行检测，汇入同一个 Uptime Kuma 实例。,2021-07-19,与 #128 同一项目。多地检测不能推出多厂商汇总或代理商购买行为。,S11,https://github.com/louislam/uptime-kuma/issues/84
+E15,fact,demand,Better Stack 案例中，一位独立创始人称从账单发现 API 故障已持续约两周，参考同行状态页后添加了三个监控和一个状态页。,案例日期未知,厂商选例。损失、付款与采用率均未验证。,S12,https://betterstack.com/customers/clearmyinbox/
+E16,fact,risks,服务商披露网络事故引发单区域误报，并建议使用多区域监控。,2026-10-21,一次事故说明一种运行风险，不能代表该厂商整体误报率。,S13,https://status.betterstack.com/incident/1097882
+E17,fact,risks,#128 显示 Open，首帖有 348 个赞、37 个火箭。1 月 11 日时间线标为受 BetterAuth #6200 阻塞，1 月 13 日置顶说明关联 #6200、#6276 并提到评审工作量。,2026-01-11 至 13 日更新，2026-12-20 状态与表态,与 E5 同帖，表态可重叠、可变，不能相加计客户。未确认交付日期或实测功能。,S5,https://github.com/louislam/uptime-kuma/issues/128
+E18,fact,risks,代理商 FAQ 区分为客户提供监控与通过合作模式转售监控平台。,2026-12-20,产品定位说明，不是法律意见或已确认的集成协议。,S8,https://uptimerobot.com/agency/
+E19,fact,competition,Better Stack Responder 每许可月付 34 美元，年付月均 29 美元。,2026-12-20,监控额度和附加项需另算。,S2,https://betterstack.com/pricing
+E20,fact,competition,付费套餐列出不限团队成员；高档提供私有检测点，另列去品牌选项费用。,2026-12-20,公开描述；未验证体验质量、采用规模或实际经济价值。,S3,https://www.openstatus.dev/pricing
+E21,fact,competition,当前仓库文档列出多个状态页与域名映射。,2026-12-20,公开描述；未验证体验质量、采用规模或实际经济价值。,S4,https://github.com/louislam/uptime-kuma
+E22,fact,competition,Oh Dear 的 Freelance、Studio、Agency 分别列出 10、25、50 个站点或服务器，用户数不限。,2026-12-20,仅使用配额，未确认完整报价。,S14,https://ohdear.app/pricing
+E23,fact,competition,"Checkly Starter 每月列出 25,000 次 API 和 3,000 次浏览器执行，支持 Playwright 和代码化检测。",2026-12-20,运行类型和计费规则不同，未估算等价总价。,S15,https://www.checklyhq.com/pricing/
+E24,fact,demand,TrueLayer 案例称，选择 Checkly 的原因包括 Terraform 自动化与按标签路由 PagerDuty；监控投入时间据称减少 60%。,案例统计期未核实,厂商自选案例，未独立核查账单及因果关系。,S16,https://www.checklyhq.com/case-study/truelayer/
+E25,fact,demand,Consensys 案例称，将合成监控整合到 Checkly，并保留自托管可观测系统；相关监控账单据称下降 40%。,案例统计期未核实,厂商选取的企业案例，不能代表小团队。,S17,https://www.checklyhq.com/case-study/consensys/
+E26,fact,competition,UptimeRobot 介绍经邮件确认的智能体配置。商业免费使用受公平使用规则约束，50 个监控，每 5 分钟一次。,页面更新于 2026-07-29,与 E1 同一厂商，未配置或注册。,S18,https://uptimerobot.com/blog/your-ai-agent-can-now-set-up-uptime-monitoring-no-signup-required/
+E27,fact,demand,"Oh Dear 受监测样本共记录 2,877,729 次故障。其中 98.8% 在一小时内恢复，0.8% 历时 1–6 小时，0.4% 超过六小时。故障恢复时长中位数为 1.9 分钟。",2026-01 – 2026-11,2026-12-20 核对 2026 标签。每分钟 HTTP 检查，异地复核，从首次失败计至首次成功，排除不足一分钟的故障。占比经过舍入，无原始日志。,S19,https://ohdear.app/uptime-statistics
+E28,fact,demand,There There 案例描述：内部健康检查正常，但服务器从外部不可达；页面披露了双方共同创始人的关联。,案例统计期未核实,文中 Spatie 创始人兼任 Oh Dear 联合创始人，存在关联，不能用于独立购买验证。,S20,https://ohdear.app/case-studies/there-there
+E29,fact,competition,MainWP 免费插件列出 Uptime Robot、Better Uptime、NodePing 或 Site24x7。Pro Reports 支持品牌报告，可列可用率、事件数和响应时间。,2026-12-20,未确认同一客户报告可同时导入多个来源。,S21,https://mainwp.com/mainwp-uptime-monitoring/
+E30,fact,demand,一名 MainWP 用户询问两家服务各监控五个站点。回复称当时只能查看选中 API 的列表，两家仍可分别告警。,2022-01-29 – 2022-01-30,历史单帖涉及两组站点，未证明同一客户合并报告、现行限制或预算。,S22,https://community.mainwp.com/t/using-multiple-uptime-monitoring-services/4470
+E31,fact,competition,WP Client Reports 的 Pro 版列出品牌定制、每周或每月定时发送及 Uptime Robot 和 Pingdom 集成。,2026-12-20,开发者说明，未证实同时对账。,S23,https://wordpress.org/plugins/wp-client-reports/
+E32,fact,demand,一位评论者自述通过邮件向客户汇报一个月的维护工作，包括更新和可用率。,2020-02-17,一条自选评论，使用情况、付费、节省工时和双来源汇总均无独立核实。,S24,https://wordpress.org/support/topic/amazing-reports-lots-of-integrations/
+E33,fact,potential,Inspry 的 WordPress 维护服务标价 $199/月，包含更新、安全检查、备份、可用性监控和月度工作报告。,2026-12-20,服务包报价，未验证成交、软件预算或工作报告是否包含可用率。,S25,https://www.inspry.com/wordpress-services/wordpress-maintenance-and-support/
+E34,fact,demand,同一份 Oh Dear 样本中，67.3% 的受监测站点至少出现一次故障。厂商报告的站点平均可用率为 98.74%。,2026-01 – 2026-11,发生比例按站点计，可用率按在线时长占观测时长计算。站点总数和平均权重未核实，不能外推所有网站或代理商。,S19,https://ohdear.app/uptime-statistics

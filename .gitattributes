@@ -3,3 +3,4 @@
 *.jpg binary
 *.webp binary
 *.zip binary
+platforms/workbuddy-zh/submission.json export-ignore

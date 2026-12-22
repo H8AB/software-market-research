@@ -6,3 +6,9 @@ dist/
 runs/
 .env
 .env.*
+
+# Keep marketplace administration outside the source tree.
+/platforms/workbuddy-zh/submission.json
+/workbuddy-zh-manifest.json
+*workbuddy-zh-upgrade.zip
+workbuddy-zh-upgrade-manifest.json

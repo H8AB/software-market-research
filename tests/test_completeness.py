@@ -71,6 +71,13 @@ class CompletenessTests(unittest.TestCase):
             bundle=Path(tmp)/'extracted'/'market-research-reports'
             for lang in ['en','zh-CN']:
                 data=research.load(bundle/f'research.{lang}.json')
+                self.assertEqual(data['meta']['as_of'], manifest['as_of'])
+                source = 'uptime-scan.json' if lang == 'en' else 'uptime-scan.zh-CN.json'
+                self.assertEqual((bundle/f'research.{lang}.json').read_bytes(), (ROOT/'examples'/source).read_bytes())
                 output=Path(tmp)/('regenerated-'+lang)
                 research.render(data,output,bundle)
                 self.assertEqual((output/'report.html').read_bytes(),(bundle/f'report.{lang}.html').read_bytes())
+                for stem, ext in [('report', 'html'), ('report', 'md'), ('evidence', 'csv')]:
+                    name = f'{stem}.{lang}.{ext}'
+                    self.assertEqual((bundle/name).read_bytes(), (ROOT/'examples/uptime-report'/name).read_bytes())
+                    self.assertEqual((output/f'{stem}.{ext}').read_bytes(), (bundle/name).read_bytes())

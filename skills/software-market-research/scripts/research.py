@@ -442,9 +442,10 @@ class Report:
     def __init__(self):
         self.markdown, self.html = [], []
 
-    def heading(self, value, level=2):
+    def heading(self, value, level=2, anchor=None):
         self.markdown.append("#" * level + " " + md(value) + "\n")
-        self.html.append(f"<h{level}>" + html.escape(value) + f"</h{level}>")
+        target = f' id="{html.escape(anchor)}"' if anchor else ''
+        self.html.append(f"<h{level}{target}>" + html.escape(value) + f"</h{level}>")
 
     def para(self, value, links=()):
         self.markdown.append((md(value) + " " + " ".join(f"[{md(label)}](<{url}>)" for label, url in links)).rstrip() + "\n")
@@ -563,17 +564,17 @@ def render(data, out, source_dir=None):
                    f"{exp['cost_days']} person-days (estimate)", "Claims: " + ", ".join(exp["claim_ids"])])
     r.heading(tr("反证与重新考虑条件", "Counterarguments and revisit triggers"))
     r.bullets(decision["counterarguments"] + decision["revisit_triggers"])
-    r.heading(tr("未知项与采样限制", "Gaps and sampling limitations"))
+    r.heading(tr("未知项与采样限制", "Gaps and sampling limitations"), anchor="limitations")
     r.bullets(data["gaps"])
-    r.heading(tr("判断台账", "Claim ledger"))
+    r.heading(tr("判断台账", "Claim ledger"), anchor="claims")
     for claim in data['claims']:
         r.para(f"[{claim['id']}] {claim['status']} / {claim['confidence']} — {claim['text']}", links(claim['evidence_ids']))
         r.para(claim['confidence_reason'] + " " + claim['implication'])
-    r.heading(tr("证据台账", "Evidence ledger"))
+    r.heading(tr("证据台账", "Evidence ledger"), anchor="evidence")
     for e in data["evidence"]:
         r.para(f"[{e['id']}] {e['kind']} / {e['dimension']} / {e['period']} — {e['observation']}", links([e["id"]]))
         r.para(e["limitations"])
-    r.heading(tr("来源台账", "Sources"))
+    r.heading(tr("来源台账", "Sources"), anchor="sources")
     for s in data["sources"]:
         r.para(f"[{s['id']}] {s['title']} · {s['publisher']} · {s['source_type']} · accessed {s['accessed_at']} · published {s['published_at'] or 'unknown'}", [(s["id"], s["url"])])
         r.para(s["note"])
@@ -609,7 +610,7 @@ def main(argv=None):
     init.add_argument("directory")
     init.add_argument("--topic", required=True)
     init.add_argument("--stage", choices=("idea", "existing"), default="idea")
-    init.add_argument("--market", action="append", required=True)
+    init.add_argument("--market", action="append", help="Repeat for multiple markets. Defaults to the template scope.")
     init.add_argument("--as-of", default=dt.date.today().isoformat(), help="Date in the user's timezone (YYYY-MM-DD)")
     init.add_argument("--language", choices=("zh", "en"), default="en")
     for command in ("validate", "render"):
@@ -617,12 +618,12 @@ def main(argv=None):
         p.add_argument("file")
         p.add_argument("--strict", action="store_true", help="Fail on warnings as well as errors")
         if command == "render":
-            p.add_argument("--out", required=True)
+            p.add_argument("--out", help="Defaults to a fresh report folder beside the input JSON")
     args = parser.parse_args(argv)
     try:
         if args.command == "init":
             data = load(SKILL_DIR / "assets" / "research-template.json")
-            data["meta"].update(topic=args.topic, stage=args.stage, markets=args.market,
+            data["meta"].update(topic=args.topic, stage=args.stage, markets=args.market or data["meta"]["markets"],
                                 as_of=args.as_of, language=args.language)
             checks = validate(data)
             if checks.errors:
@@ -635,11 +636,27 @@ def main(argv=None):
             return 0
         data = load(args.file)
         checks = validate(data)
-        print(json.dumps({"errors": checks.errors, "warnings": checks.warnings}, ensure_ascii=False, indent=2))
-        if checks.errors or (args.strict and checks.warnings):
-            return 1
+        failed = bool(checks.errors or (args.strict and checks.warnings))
+        if args.command == 'validate' or failed:
+            print(json.dumps({"errors": checks.errors, "warnings": checks.warnings}, ensure_ascii=False, indent=2))
+            return int(failed)
         if args.command == "render":
-            print(json.dumps({"outputs": render(data, args.out, Path(args.file).resolve().parent)}, ensure_ascii=False))
+            source = Path(args.file).resolve()
+            if args.out:
+                out = Path(args.out)
+            else:
+                # Reserve a fresh directory even when two runs start together.
+                number = 1
+                while True:
+                    out = source.parent / ('report' if number == 1 else f'report-{number}')
+                    try:
+                        out.mkdir()
+                        break
+                    except FileExistsError:
+                        number += 1
+            outputs = render(data, out, source.parent)
+            print(json.dumps({"report": str((out / 'report.html').resolve()), "outputs": outputs,
+                              "errors": checks.errors, "warnings": checks.warnings}, ensure_ascii=False))
         return 0
     except (OSError, ValueError, OverflowError, RecursionError) as exc:
         print("Error: " + str(exc), file=sys.stderr)

@@ -28,3 +28,4 @@ jobs:
       - run: python tools/package_reports.py
       - run: python tools/build_examples.py --check
       - run: python tools/package_workbuddy_zh.py
+      - run: python tools/package_workbuddy_zh.py --check

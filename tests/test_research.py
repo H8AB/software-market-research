@@ -1,5 +1,6 @@
 import copy
 import csv
+from datetime import date, timedelta
 import importlib.util
 import json
 from pathlib import Path
@@ -51,10 +52,36 @@ class ResearchTests(unittest.TestCase):
         self.assertTrue(research.validate(self.data).errors)
 
     def test_dates_follow_snapshot_boundary(self):
-        self.data['sources'][0]['accessed_at'] = '2026-11-30'
-        self.assertTrue(research.validate(self.data).errors)
-        self.data['sources'][0]['accessed_at'] = '2026-02-30'
-        self.assertTrue(research.validate(self.data).errors)
+        # Freeze the clock used by init. Validation itself uses the saved as_of,
+        # so neither the machine date nor a refresh of the example can move it.
+        class FrozenDate(date):
+            @classmethod
+            def today(cls):
+                return cls(2024, 2, 29)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            run = Path(tmp) / 'boundary'
+            args = ['research.py', 'init', str(run), '--topic', 'Dates', '--market', 'Global']
+            with patch.object(research.dt, 'date', FrozenDate), patch.object(sys, 'argv', args), patch('builtins.print'):
+                self.assertEqual(research.main(), 0)
+            data = research.load(run / 'research.json')
+
+        today = FrozenDate.today()
+        self.assertEqual(data['meta']['as_of'], today.isoformat())
+        source = dict(id='S1', title='Calendar fixture', publisher='Example', source_type='official',
+                      url='https://example.org/', published_at=None, note='Date boundary test')
+        data['sources'] = [source]
+        for offset in (-1, 0, 1):
+            with self.subTest(offset=offset):
+                source['accessed_at'] = (today + timedelta(days=offset)).isoformat()
+                expected = ['S1: access date is after research as_of'] if offset > 0 else []
+                self.assertEqual(research.validate(data).errors, expected)
+        source['accessed_at'] = '2024-02-30'
+        self.assertEqual(research.validate(data).errors, ['sources[0].accessed_at: expected YYYY-MM-DD'])
+        source.update(accessed_at=today.isoformat(), published_at=today.isoformat())
+        self.assertEqual(research.validate(data).errors, [])
+        source['published_at'] = (today + timedelta(days=1)).isoformat()
+        self.assertEqual(research.validate(data).errors, ['S1: publication date is after access date'])
 
     def test_malformed_inputs_return_errors(self):
         for payload in (None, [], {'meta': []}):
