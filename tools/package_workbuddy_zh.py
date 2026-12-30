@@ -157,8 +157,8 @@ def build(out=None, *, share=False, registration=None, check=False):
     payload['references/start-here.zh-CN.md'] = (
         guide + '\n\n[研究与证据约定](evidence-contract.md)\n').encode('utf-8')
     payload['agents/openai.yaml']=(
-        'interface:\n  display_name: "软件市场决策分析"\n'
-        '  short_description: "用公开资料判断软件值不值得做，生成图表决策报告"\n'
+        'interface:\n  display_name: "软件市场分析专家"\n'
+        '  short_description: "先验证客户是否愿意换，再检查投入和交付能力"\n'
         f'  default_prompt: "使用 ${name} 调研这个软件市场，输出中文图表报告，说明是否值得做和怎样切入。"\n'
     ).encode('utf-8')
     for reference in re.findall(r'@((?:references|scripts)/[\w./-]+)',entry):
@@ -172,7 +172,7 @@ def build(out=None, *, share=False, registration=None, check=False):
             info.external_attr=0o100644<<16
             archive.writestr(info,raw)
     raw = buffer.getvalue()
-    metadata = dict(purpose=purpose, name=name, display_name='软件市场决策分析',
+    metadata = dict(purpose=purpose, name=name, display_name='软件市场分析专家',
                     version=version, package=target.name, sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw))
     record = (json.dumps(metadata, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
     if check or target.exists() or manifest.exists():

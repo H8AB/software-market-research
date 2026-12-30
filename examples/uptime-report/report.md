@@ -621,6 +621,8 @@ At the same assumed 10 new accounts/month and 3% monthly churn, both the current
 | Monthly contribution / account | USD 19.13 |
 | First delivery capacity breach | M15 |
 | First nonnegative month before breach | Not reached within horizon |
+| First cumulative recovery before breach | Not reached within horizon |
+| Hours short at first breach | 0.37 h |
 | First cumulative recovery, unconstrained | Not reached within horizon |
 | Peak cumulative deficit, unconstrained | USD 156,280.82 |
 | End cumulative balance, unconstrained | USD -156,280.82 |
@@ -669,6 +671,8 @@ Rows after a capacity breach are unconstrained extrapolations. Balances include 
 | Monthly contribution / account | USD 67.63 |
 | First delivery capacity breach | M15 |
 | First nonnegative month before breach | Not reached within horizon |
+| First cumulative recovery before breach | Not reached within horizon |
+| Hours short at first breach | 0.37 h |
 | First cumulative recovery, unconstrained | Not reached within horizon |
 | Peak cumulative deficit, unconstrained | USD 58,841.36 |
 | End cumulative balance, unconstrained | USD -39,355.56 |
@@ -717,6 +721,8 @@ Rows after a capacity breach are unconstrained extrapolations. Balances include 
 | Monthly contribution / account | USD 67.63 |
 | First delivery capacity breach | Not reached within horizon |
 | First nonnegative month before breach | M14 |
+| First cumulative recovery before breach | Not reached within horizon |
+| Hours short at first breach | — |
 | First cumulative recovery, unconstrained | Not reached within horizon |
 | Peak cumulative deficit, unconstrained | USD 52,717.58 |
 | End cumulative balance, unconstrained | USD -28,555.56 |

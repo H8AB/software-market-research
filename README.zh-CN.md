@@ -1,4 +1,4 @@
-# Software Market Research
+# 软件市场分析专家
 
 **帮开发者判断软件值不值得做，下一步怎么做。**
 
@@ -6,7 +6,9 @@
 
 ## 直接说出你的想法
 
-> 用软件市场调研技能帮我判断，两个人做面向小型代理商的网站监控工具，值得吗？
+> 我们两个人想做跨境电商退款对账工具。访谈了 8 家店，5 家每周手工核账，只有 1 家愿意试用。先做插件还是继续用表格验证？
+
+先观察是否有反复发生的损失，再确认谁能批准付款。先给愿意试用的店铺做一次脱敏表格对账，比较漏单和耗时，再判断是否投入开发。完整报告还会区分每月收支转正和团队现有人手能否撑到回本。
 
 也可以提供已有产品的公开链接。目标用户、地区和团队情况按需补充。在已打开本项目的智能体中，若尚未启用技能，可直接让它阅读 [SKILL.md](skills/software-market-research/SKILL.md) 后开始。在线调研需要宿主具备浏览能力。智能体负责收集证据、整理数据和生成报告。
 
@@ -30,7 +32,7 @@ HTML 默认**图表和分析图解为主、文字为辅**：决策流程图、�
 
 > 使用 software-market-research，调研面向国内 10–50 人设计工作室的客户交付管理软件。我是两人开发团队，先判断值不值得做；如果值得，给最小版本、定价假设和首批客户路线。输出简洁、图文结合的中文 HTML 报告，详细证据放附录。
 
-Codex 可用 `$software-market-research`，Claude Code 可用 `/software-market-research`，中文 WorkBuddy 版名为“软件市场决策分析”。首次设置只需选择对应平台，详见[安装说明](docs/INSTALL.md)。
+Codex 可用 `$software-market-research`，Claude Code 可用 `/software-market-research`，中文 WorkBuddy 版名为“软件市场分析专家”。首次设置只需选择对应平台，详见[安装说明](docs/INSTALL.md)。
 
 运行 `python3 tools/package_workbuddy_zh.py`，只选输出指向的 `-share.zip`。若检测到旧包，请保留原件，改用 `--share --out runs/portable` 写入新目录。已有条目只能使用[原标识升级流程](docs/INSTALL.md#updating-an-existing-workbuddy-listing)生成并校验的 `-upgrade.zip`。不要从旧目录按文件名猜测用途。
 

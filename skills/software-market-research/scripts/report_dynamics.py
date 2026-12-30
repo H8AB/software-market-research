@@ -158,6 +158,8 @@ def dynamics_html(data, section, cite, zh=False):
         body += '<article style="--scenario:'+PALETTE[i]+'"><h3>'+e(scenario['name'])+'</h3><dl>'
         for label, value in [(tr('首次超交付容量', 'First delivery breach'), month(result['first_capacity_breach'])),
                              (tr('容量内首次月收支非负', 'First nonnegative month before breach'), month(result['feasible_positive_month'])),
+                             (tr('容量内首次累计回本', 'First recovery before breach'), month(result['feasible_recovery_month'])),
+                             (tr('首次超限时缺少工时', 'Hours short at first breach'), f"{result['first_capacity_gap']:.2f} h" if result['first_capacity_breach'] else '—'),
                              (tr('期末模型账户数', 'Modeled accounts at horizon'), f'{result["end_active"]:.1f}'),
                              (tr('未约束累计余额' if result['first_capacity_breach'] else '累计模型余额', 'Unconstrained cumulative balance' if result['first_capacity_breach'] else 'Cumulative modeled balance'), f'{econ["currency"]} {result["end_balance"]:,.0f}')]:
             body += '<div><dt>'+e(label)+'</dt><dd>'+e(value)+'</dd></div>'

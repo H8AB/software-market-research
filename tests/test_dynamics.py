@@ -41,6 +41,23 @@ class DynamicsTests(unittest.TestCase):
         self.assertIsNone(lean['recovery_month'])
         self.assertAlmostEqual(lean['end_balance']-result['end_balance'],24*10*1.5*30)
 
+    def test_paid_pilot_capacity_and_recovery(self):
+        econ = dict(payment_fee_rate=0, variable_cost_per_account=20, base_support_minutes=60,
+                    hourly_support_cost=50, monthly_fixed_cost=1200, monthly_support_hours=20)
+        scenario = dict(price=199, monthly_new_accounts=5, onboarding_hours=1,
+                        acquisition_cost=0, monthly_churn=0)
+        model = dict(months=12, upfront_cost=3000)
+        result = simulate(econ, model, scenario)
+        self.assertEqual([r['hours'] for r in result['rows'][:4]], [10,15,20,25])
+        self.assertEqual(result['first_capacity_breach'], 4)
+        self.assertEqual(result['first_capacity_gap'], 5)
+        self.assertEqual(result['feasible_positive_month'], 3)
+        self.assertEqual(result['recovery_month'], 6)
+        self.assertIsNone(result['feasible_recovery_month'])
+        for hours, month in [(9, None), (34, None), (35, 6), (65, 6)]:
+            result = simulate(dict(econ, monthly_support_hours=hours), model, scenario)
+            self.assertEqual(result['feasible_recovery_month'], month)
+
     def test_churn_extremes_and_zero_acquisition(self):
         scenario=copy.deepcopy(self.model['scenarios'][0])
         scenario['monthly_churn']=1

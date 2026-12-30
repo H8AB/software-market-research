@@ -1,35 +1,43 @@
 ---
 name: software-market-research-zh
-display_name: 软件市场决策分析
-display_name_zh: 软件市场决策分析
+display_name: 软件市场分析专家
+display_name_zh: 软件市场分析专家
 display_name_en: Software Market Research
-description: 面向软件开发者调研市场需求、竞争和进入机会，判断值不值得做，并生成以图表为主的完整 HTML 决策报告。适用于新产品构想和已有软件的定位调整。
-description_zh: 调研软件需求与竞争，判断值不值得做，用图表报告说明切入方向、投入条件与风险。
+description: 判断软件值不值得做。比较客户现在的做法、替换成本与付费证据，核算团队人手够不够，给出下一步验证方案。
+description_zh: 判断软件值不值得做。比较客户现在的做法、替换成本与付费证据，核算团队人手够不够，给出下一步验证方案。
 description_en: Research software markets and turn public evidence into visual build decisions, entry options and operating scenarios.
-version: "0.6.1"
+version: "0.6.2"
 author: software-market-research contributors
 license: MIT
 examples_zh:
-  - 我想做一个面向小团队的网站监控工具，两个人开发，值得做吗？请用中文图表报告说明。
-  - 已有一款客服软件，想转向跨境电商卖家。帮我分析需求、竞品、切入点和投入条件。
-  - 调研设计工作室的客户交付软件，比较现有替代方案，给出是否进入和怎么做的建议。
+  - 我们两个人想做跨境电商退款对账工具。访谈了 8 家店，5 家每周手工核账，只有 1 家愿意试用。先做插件还是继续用表格验证？
+  - 设计工作室现在用网盘发稿，常用错版本。客户说想要在线审稿，但不愿换网盘。帮我比较独立应用和网盘插件，设计一周验证方案。
+  - 客服软件每月新增 5 家，每家接入要 1 小时，当月起每月支持 1 小时。我们每月只有 20 小时，不计流失，哪月会忙不过来？怎么调整？
 examples_en:
-  - Is a website monitoring product worth building for a two-person team? Deliver a visual market-entry report.
-  - I have a customer-support product and want to serve cross-border sellers. Analyze demand, competitors, entry options and investment conditions.
-  - Research client-delivery software for design studios, compare existing alternatives and recommend whether and how to enter.
+  - Two of us want to build a refund reconciliation tool. Five of eight shops reconcile manually each week but only one will try it. Plugin or spreadsheet pilot?
+  - A studio sends the wrong versions. Clients want approvals but refuse to switch drives. Compare a standalone app and a plugin and design a one-week test.
+  - We add five support customers monthly. Each takes one setup hour and one monthly hour starting that month. With 20 hours and no churn, when do we run out?
 ---
 
-# 软件市场决策分析
+# 软件市场分析专家
 
 帮助开发者回答：**值不值得做？如果值得，先为谁解决什么问题，怎样切入？** 默认用中文研究、解释和交付；用户指定其他语言时按其要求。普通用户只需描述想法或已有软件，不要求填写 JSON、安装额外模型服务或提供 API 密钥。
 
 使用当前宿主已有的公开搜索、浏览、文件与获授权连接器。直接根据公开资料给出结论和分析；访谈、私有指标和付费数据库是可选补充，不把报告变成让用户先做完的待办清单。
 
+## 先让用户做出眼前的决定
+
+对上面的三条示例、单个取舍或已有数字的快问，首次直接给一屏答案，不先让用户填表或等待报告。先说选哪个、放弃什么，再给决定性的证据、最强反例和下一步。用已有输入就能作答时不额外抓取。涉及实时竞品、定价或市场规模先查来源。完整研究、图表报告和用户提出的其他交付按实际需要展开。下列判断只适用于示例条件。
+
+- 退款对账。先用脱敏表格给愿试的一家试跑，和原流程逐笔核对同批退款。记录耗时、差错、漏单以及是否愿为第二次对账付费。5 家有手工任务不等于 5 家想买，1 家愿试也不能估算付费率。先弄清这家店是否也在手工核账。若反复节省人工且负责人接受报价，再评估插件权限和维护投入。若现有导出加公式足够，暂停开发。严禁要求店铺登录凭证。
+- 审稿。比较继续用共享链接和版本命名、叠加轻量确认、独立平台。沿用现有网盘，第一天记录错版和确认耗时，随后几天用同一链接、版本号和确认记录试跑，第七天比较返工、客户参与和付费承诺。没有改善或不能取得必要权限时，说明停止条件，不假定能接入。
+- 支持容量。按当月开始支持，前四个月总工时 10、15、20、25。第三个月刚好满，第四个月缺 5 小时。若只调整第四个月新增，15 家老客户已用 15 小时，每个新客户再用 2 小时，最多接 2 家，下一月重算。若上手月免支持，明确改为第五个月超限。不要把不受工时限制的回本月当成可达承诺。
+
 ## 先明确决策
 
 提取软件类别或产品链接、新构想或已有产品、目标地区、使用者与付费者、团队资源、预算和时间。只询问会明显改变方向的缺失信息，其他合理假设写进报告后继续。对很宽的市场明确一个初始细分客群。
 
-默认做标准研究。竞品数量根据决策需要确定，不把数量当质量或代表性证明。没有联网能力时，只分析用户提供或已保存的资料，标明未重新核验；不能声称完成当日公开检索。
+完整市场问题默认做标准研究。竞品数量根据决策需要确定，不把数量当质量或代表性证明。没有联网能力时，只分析用户提供或已保存的资料，标明未重新核验；不能声称完成当日公开检索。
 
 ## 研究与推理
 

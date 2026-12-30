@@ -70,7 +70,11 @@ def simulate(econ, model, scenario):
     first_positive = next((r['month'] for r in rows if r['operating_balance'] >= 0), None)
     recover = next((r['month'] for r in rows if r['cumulative_balance'] >= 0), None)
     valid_rows = [r for r in rows if first_breach is None or r['month'] < first_breach]
+    gap = (rows[first_breach - 1]['hours'] - econ['monthly_support_hours']
+           if first_breach is not None else 0.0)
+    feasible_recovery = next((r['month'] for r in valid_rows if r['cumulative_balance'] >= 0), None)
     return dict(rows=rows, contribution=contribution, first_capacity_breach=first_breach,
+                feasible_recovery_month=feasible_recovery, first_capacity_gap=gap,
                 first_positive_month=first_positive, recovery_month=recover,
                 feasible_positive_month=next((r['month'] for r in valid_rows if r['operating_balance'] >= 0), None),
                 peak_deficit=max([model['upfront_cost']] + [-r['cumulative_balance'] for r in rows]),
@@ -100,6 +104,8 @@ def append_dynamics(report, data, tr):
             [tr('每账户月贡献', 'Monthly contribution / account'), money(result['contribution'])],
             [tr('首次超过交付容量', 'First delivery capacity breach'), month(result['first_capacity_breach'])],
             [tr('超限前首次月度收支非负', 'First nonnegative month before breach'), month(result['feasible_positive_month'])],
+            [tr('容量内首次累计回本', 'First cumulative recovery before breach'), month(result['feasible_recovery_month'])],
+            [tr('首次超限时缺少工时', 'Hours short at first breach'), f"{result['first_capacity_gap']:.2f} h" if result['first_capacity_breach'] else '—'],
             [tr('不限制容量的首次累计回本', 'First cumulative recovery, unconstrained'), month(result['recovery_month'])],
             [tr('不限制容量的最大累计缺口', 'Peak cumulative deficit, unconstrained'), money(result['peak_deficit'])],
             [tr('不限制容量的期末累计余额', 'End cumulative balance, unconstrained'), money(result['end_balance'])]])
