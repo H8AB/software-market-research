@@ -80,7 +80,7 @@ def icon(name):
     return '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + PATHS.get(name, PATHS['search']) + '</svg>'
 
 
-def decision_html(data, appendix, warnings, media):
+def decision_html(data, appendix, warnings, media, brief_pages=None):
     zh = data['meta']['language'] == 'zh'
     def t(a, b):
         return a if zh else b
@@ -135,6 +135,7 @@ def decision_html(data, appendix, warnings, media):
                          if meta['coverage'] == 'offline' else t('资料覆盖有限', 'Limited coverage')) + '</b>'
     body += '</div>'
     body += decision_overview(data, zh)
+    overview = body
     analysis = data.get('analysis') or {}
     jumps = [('contents', t('完整目录', 'Contents'))]
     if visuals.get('comparison'):
@@ -248,6 +249,13 @@ def decision_html(data, appendix, warnings, media):
     .intro-note{font-size:15px;color:#405572}
     .scope-strip{font-size:12px;color:#4c6381;justify-content:flex-start;gap:6px 16px}
     .scope-strip b{font-size:11px;color:#82612b}
+    .workload{background:#fff;padding:18px 24px;border-radius:12px;border:1px solid #dbe4ef;margin:16px 0;break-inside:avoid}
+    .workload h2,.workload p{margin:4px 0}.workload p{font-size:13px;color:#445e77}
+    .lane{margin:14px 0;display:grid;grid-template-columns:1fr 2fr 1.4fr;gap:18px;align-items:center;overflow-wrap:anywhere}
+    .lane div{background:#e5edf6;border-radius:2px}.lane b{height:11px;display:block;position:relative;background:#277469;border-radius:2px}
+    .lane i{position:absolute;right:-2px;top:-3px;width:4px;height:17px;background:#ae4917}
+    @media(max-width:800px){.lane{grid-template-columns:1fr;gap:6px}.workload{padding:14px}.lane span{font-size:13px}}
+    @media print{.lane *{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
     .decision-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:16px}
     .decision-overview article{min-width:0;padding:20px 24px;background:white;border:1px solid #dbe4ef;border-radius:12px;break-inside:avoid}
     .decision-overview .next-action{background:#e6effc;border-color:#d4e2f5}
@@ -274,5 +282,13 @@ def decision_html(data, appendix, warnings, media):
     body = body.replace('<!--CONTENTS-->', '<nav id="contents" class="contents" aria-label="Contents"><strong>' + t('完整报告目录', 'CONTENTS / COMPLETE REPORT') + '</strong><div>' + ''.join('<a href="#' + anchor + '"><span>' + str(i + 1).zfill(2) + '</span> ' + esc(title) + '</a>' for i, (anchor, title) in enumerate(contents)) + '</div><p>' + t('图表、完整分析和来源均在本文件中，无需联网加载。', 'Charts, complete analysis and source records are included in this file; no network loading required.') + '</p></nav>')
     body += '<a class="back-link" href="#decision">↑ ' + t('返回结论', 'Back to decision') + '</a>'
     body += '<p class="report-end">' + t('报告结束 · 完整来源与检索记录见上方', 'END OF REPORT · complete sources and search records above') + ' · v' + REPORT_VERSION + '</p>'
-    return '<!doctype html><html lang="' + meta['language'] + '"><head><meta charset="utf-8"><meta name="report-version" content="' + REPORT_VERSION + '"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>' + esc(meta['topic'] + ' | v' + REPORT_VERSION + ' | Visual Decision Brief') + '</title><style>' + css + '</style></head><body><main>' + body + '</main></body></html>'
+    shell = '<!doctype html><html lang="' + meta['language'] + '"><head><meta charset="utf-8"><meta name="report-version" content="' + REPORT_VERSION + '"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>' + esc(meta['topic'] + ' | v' + REPORT_VERSION + ' | Visual Decision Brief') + '</title><style>' + css + '</style></head><body><main>'
+    end = '</main></body></html>'
+    if brief_pages is not None:
+        note = t('查看完整报告、假设与来源', 'Open the full report, assumptions and sources')
+        if warnings:
+            overview += '<p>' + esc(t('数据检查提示见完整报告', 'See full report for data warnings')) + '</p>'
+        overview += '<a class="back-link" href="report.html">' + note + ' →</a>'
+        brief_pages.append(shell + overview + end)
+    return shell + body + end
 

@@ -3,7 +3,7 @@ name: software-market-research
 description: Research software markets for developers deciding what to build, whether to enter a category, or how to reposition an existing product. Analyze public evidence on demand, competition, market potential, distribution, and implementation constraints, then produce a visual HTML build-decision report.
 license: MIT
 metadata:
-  version: "0.6.2"
+  version: "0.6.3"
 ---
 
 # Software Market Research
@@ -13,6 +13,10 @@ Answer two questions: **Is this worth building? If so, how should the team start
 Use the host's existing search, browsing, files, and authorized connectors. Do not require a particular model, tool name, API key, paid database, interview, or private metric. Deliver a recommendation and analysis directly from public evidence. Distinguish research judgment from demonstrated commercial results.
 
 The repository is English-first. Match the report language to the user's request; do not translate identifiers or enum values.
+
+## Report design
+
+Open reports with a short decision, a labeled comparison or timeline, and one next action. Pair charts with brief interpretation and units. Put long evidence and methods in the appendix. Never plot missing values as zero or invent scores. Keep quick answers brief. The generated brief.html links to report.html. Keep both in the same folder and include the complete report with all sources.
 
 ## First use
 

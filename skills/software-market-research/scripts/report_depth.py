@@ -24,6 +24,42 @@ def capacity_chart(result, zh=False):
     return ''.join(parts) + '</figure>'
 
 
+def capacity_strip(data, zh=False):
+    """Show when workload first crosses the limit without implying realized sales."""
+    model = data.get("dynamics")
+    if not model:
+        return ""
+    from decision_dynamics import simulate
+    econ = data["analysis"]["economics"]
+    months = model["months"]
+    hours = econ["monthly_support_hours"]
+    title = "现有人手能支持多久？" if zh else "How long can the team keep up?"
+    caption = (f"假设每月可用 {hours:g} 小时 · 未来 {months} 个月 · 实线为首次超限前的月份" if zh else
+               f"{hours:g} available hours per month · {months} months · solid bars stop before the first breach")
+    parts = [f'<section class="workload"><h2>{title}</h2><p>{caption}</p>']
+    for scenario in model["scenarios"]:
+        result = simulate(econ, model, scenario)
+        breach = result["first_capacity_breach"]
+        count = months if breach is None else breach - 1
+        if breach:
+            gap = result["first_capacity_gap"]
+            tag = (f"第 {breach} 月首次超限，缺 {gap:.2f} 小时" if zh else
+                   f"First breach in M{breach} · {gap:.2f} h short")
+            if gap < 0.005:
+                tag = (f"第 {breach} 月首次超限，缺口不足 0.01 小时" if zh else
+                       f"First breach in M{breach} · under 0.01 h short")
+        else:
+            tag = "期内未超限" if zh else "No breach in range"
+        width = 100 * count / months
+        mark = '<i></i>' if breach else ''
+        parts.append(f'<div class="lane"><strong>{escape(scenario["name"])}</strong>'
+                     f'<div aria-hidden="true"><b style="width:{width:.5f}%">{mark}</b></div>'
+                     f'<span>{tag}</span></div>')
+    note = ("工时包含新客接入和持续支持。超限后须调整人手或接单量，再评估回本时间。" if zh else
+            "Hours include onboarding and support. Revisit staffing or intake before relying on post-breach payback.")
+    return "".join(parts) + f'<p>{note}</p></section>'
+
+
 def decision_overview(data, zh=False):
     """Surface the first decision gate and its constraints before the long report."""
     def t(cn, en):
@@ -61,6 +97,7 @@ def decision_overview(data, zh=False):
                      + capacity_chart(result, zh) + '</article>')
 
     body = '<div class="decision-overview">' + ''.join(cards) + '</div>' if cards else ''
+    body += capacity_strip(data, zh)
     limits = analysis.get('limits') or next(iter(data['gaps']), '')
     if limits:
         body += '<p class="decision-limits"><strong>' + t('判断边界', 'Limits') + '</strong> ' + escape(limits) + '</p>'

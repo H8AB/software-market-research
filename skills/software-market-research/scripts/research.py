@@ -470,7 +470,7 @@ def render(data, out, source_dir=None):
     from report_html import REPORT_VERSION
     locale = "zh-CN" if data["meta"]["language"] == "zh" else "en"
     versioned_html = f"report-v{REPORT_VERSION}.{locale}.html"
-    names = ("report.md", "report.html", "evidence.csv", versioned_html)
+    names = ("report.md", "report.html", "evidence.csv", versioned_html, "brief.html")
     if any((out / name).exists() for name in names):
         raise ValueError("Output files already exist; use a fresh --out directory")
     from report_html import load_media, decision_html
@@ -589,7 +589,9 @@ def render(data, out, source_dir=None):
     out.mkdir(parents=True, exist_ok=True)
     (out / "report.md").write_bytes("\n".join(r.markdown).encode("utf-8"))
     # Include the complete audit trail in ordinary visible document flow.
-    page = decision_html(data, "\n".join(detail_blocks + r.html[audit_start:]), checks.warnings, media)
+    briefs = []
+    page = decision_html(data, "\n".join(detail_blocks + r.html[audit_start:]), checks.warnings, media, brief_pages=briefs)
+    (out / "brief.html").write_bytes(briefs[0].encode("utf-8"))
     (out / "report.html").write_bytes(page.encode("utf-8"))
     (out / versioned_html).write_bytes(page.encode("utf-8"))
     def cell(value):
@@ -655,7 +657,7 @@ def main(argv=None):
                     except FileExistsError:
                         number += 1
             outputs = render(data, out, source.parent)
-            print(json.dumps({"report": str((out / 'report.html').resolve()), "outputs": outputs,
+            print(json.dumps({"report": str((out / 'report.html').resolve()), "brief": str((out / "brief.html").resolve()), "outputs": outputs,
                               "errors": checks.errors, "warnings": checks.warnings}, ensure_ascii=False))
         return 0
     except (OSError, ValueError, OverflowError, RecursionError) as exc:
